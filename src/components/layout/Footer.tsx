@@ -1,0 +1,64 @@
+import Link from 'next/link';
+import { Github, Twitter, Linkedin } from 'lucide-react';
+import { Logo } from './Logo';
+
+export function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-background border-t border-border/40 text-muted-foreground">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <Logo />
+            <p className="mt-2 text-sm">
+              Data-Driven Feedback for Better Music.
+            </p>
+            <div className="mt-4 flex space-x-4">
+              <Link href="#" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                <Github className="h-6 w-6" />
+                <span className="sr-only">GitHub</span>
+              </Link>
+              <Link href="#" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                <Twitter className="h-6 w-6" />
+                <span className="sr-only">Twitter</span>
+              </Link>
+              <Link href="#" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                <Linkedin className="h-6 w-6" />
+                <span className="sr-only">LinkedIn</span>
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-8 md:col-span-2 md:grid-cols-3">
+            <div>
+              <h6 className="font-headline text-foreground font-semibold mb-3">Product</h6>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/pricing" className="hover:text-primary transition-colors">Pricing</Link></li>
+                <li><Link href="/how-it-works" className="hover:text-primary transition-colors">How It Works</Link></li>
+                <li><Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h6 className="font-headline text-foreground font-semibold mb-3">Company</h6>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
+                <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
+                <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+              </ul>
+            </div>
+             <div>
+              <h6 className="font-headline text-foreground font-semibold mb-3">Dashboards</h6>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/dashboard/artist" className="hover:text-primary transition-colors">Artist Dashboard</Link></li>
+                <li><Link href="/dashboard/listener" className="hover:text-primary transition-colors">Listener Dashboard</Link></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
+          <p>&copy; {currentYear} AudioFocus. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
