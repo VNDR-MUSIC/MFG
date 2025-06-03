@@ -1,17 +1,81 @@
+
+'use client';
+
+import { useState, useEffect } from 'react';
 import { AppLayout } from "@/components/layout/AppLayout";
 import { SongUploadForm } from "@/components/dashboard/SongUploadForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ListMusic, MessageSquare, DollarSign, UserCircle } from "lucide-react";
+import { ListMusic, MessageSquare, DollarSign, UserCircle, Loader2 } from "lucide-react";
+import { useAuth } from '@/context/AuthContext';
+import { db } from '@/lib/firebase';
+import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
+
+interface Song {
+  id: string;
+  songTitle: string;
+  status: string;
+  feedbackCount: number;
+  genre: string;
+  submittedAt: Timestamp;
+}
 
 export default function ArtistDashboardPage() {
-  // Placeholder data - replace with actual data fetching
-  const songs = [
-    { id: "1", title: "Sunset Groove", status: "Feedback Received", feedbackCount: 15 },
-    { id: "2", title: "Midnight Echoes", status: "Under Review", feedbackCount: 0 },
-    { id: "3", title: "City Lights", status: "Draft", feedbackCount: 0 },
-  ];
+  const { currentUser } = useAuth();
+  const { toast } = useToast();
+  const [songs, setSongs] = useState<Song[]>([]);
+  const [isLoadingSongs, setIsLoadingSongs] = useState(true);
+  const [userName, setUserName] = useState('Your Name');
+
+  useEffect(() => {
+    if (currentUser) {
+      setUserName(currentUser.displayName || currentUser.email || 'Your Name');
+      const fetchSongs = async () => {
+        setIsLoadingSongs(true);
+        try {
+          const songsCollectionRef = collection(db, "songs");
+          const q = query(
+            songsCollectionRef,
+            where("artistId", "==", currentUser.uid),
+            orderBy("submittedAt", "desc")
+          );
+          const querySnapshot = await getDocs(q);
+          const fetchedSongs = querySnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data(),
+          })) as Song[];
+          setSongs(fetchedSongs);
+        } catch (error) {
+          console.error("Error fetching songs:", error);
+          toast({
+            title: "Error",
+            description: "Could not fetch your songs. Please try again later.",
+            variant: "destructive",
+          });
+        } finally {
+          setIsLoadingSongs(false);
+        }
+      };
+      fetchSongs();
+    } else {
+      setIsLoadingSongs(false);
+       // Optionally redirect or show a message if no user is logged in
+    }
+  }, [currentUser, toast]);
+
+  const getFeedbackSummary = (song: Song) => {
+    // This is a placeholder. In a real app, you'd fetch actual feedback counts or summaries.
+    if (song.status === "Feedback Received" && song.feedbackCount > 0) {
+        return `${song.feedbackCount} comments`;
+    }
+    if (song.status === "Under Review") {
+        return "Awaiting feedback";
+    }
+    return "No feedback yet";
+  };
+
 
   return (
     <AppLayout>
@@ -28,7 +92,7 @@ export default function ArtistDashboardPage() {
                     <ListMusic className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">3</div>
+                    <div className="text-2xl font-bold">{isLoadingSongs ? <Loader2 className="h-6 w-6 animate-spin" /> : songs.length}</div>
                     <p className="text-xs text-muted-foreground">songs submitted</p>
                 </CardContent>
             </Card>
@@ -38,8 +102,9 @@ export default function ArtistDashboardPage() {
                     <MessageSquare className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">15</div>
-                    <p className="text-xs text-muted-foreground">total comments on "Sunset Groove"</p>
+                    {/* This needs actual data aggregation */}
+                    <div className="text-2xl font-bold">{songs.reduce((acc, song) => acc + (song.feedbackCount || 0), 0)}</div>
+                    <p className="text-xs text-muted-foreground">total comments across all songs</p>
                 </CardContent>
             </Card>
             <Card className="bg-card">
@@ -48,6 +113,7 @@ export default function ArtistDashboardPage() {
                     <DollarSign className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
+                    {/* Placeholder - needs integration with a credit system */}
                     <div className="text-2xl font-bold">$25.00</div>
                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/pricing">Add Credits</Link></Button>
                 </CardContent>
@@ -58,7 +124,7 @@ export default function ArtistDashboardPage() {
                     <UserCircle className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">Your Name</div>
+                    <div className="text-2xl font-bold truncate" title={userName}>{userName}</div>
                      <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/dashboard/artist/profile">Edit Profile</Link></Button>
                 </CardContent>
             </Card>
@@ -70,18 +136,24 @@ export default function ArtistDashboardPage() {
 
         <section>
           <h2 className="font-headline text-3xl font-semibold mb-6">Your Submitted Songs</h2>
-          {songs.length > 0 ? (
+          {isLoadingSongs ? (
+            <div className="flex justify-center items-center h-40">
+              <Loader2 className="h-12 w-12 animate-spin text-primary" />
+            </div>
+          ) : songs.length > 0 ? (
             <div className="space-y-4">
               {songs.map((song) => (
                 <Card key={song.id} className="bg-card flex flex-col md:flex-row justify-between items-start md:items-center p-4 gap-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">{song.title}</h3>
-                    <p className="text-sm text-muted-foreground">Status: <span className={`font-medium ${song.status === "Feedback Received" ? "text-green-400" : "text-yellow-400"}`}>{song.status}</span></p>
-                    {song.feedbackCount > 0 && <p className="text-sm text-muted-foreground">Feedback: {song.feedbackCount} comments</p>}
+                    <h3 className="text-xl font-semibold text-foreground">{song.songTitle}</h3>
+                     <p className="text-sm text-muted-foreground">Genre: {song.genre}</p>
+                    <p className="text-sm text-muted-foreground">Status: <span className={`font-medium ${song.status === "Feedback Received" ? "text-green-400" : (song.status === "submitted" ? "text-blue-400" : "text-yellow-400")}`}>{song.status}</span></p>
+                    <p className="text-sm text-muted-foreground">Feedback: {getFeedbackSummary(song)}</p>
+                    <p className="text-xs text-muted-foreground">Submitted: {new Date(song.submittedAt.seconds * 1000).toLocaleDateString()}</p>
                   </div>
-                  <div className="flex gap-2 mt-2 md:mt-0">
-                    <Button variant="outline" size="sm">View Details</Button>
-                    {song.status === "Feedback Received" && <Button size="sm">View Feedback</Button>}
+                  <div className="flex gap-2 mt-2 md:mt-0 self-start md:self-center">
+                    <Button variant="outline" size="sm" disabled>View Details</Button>
+                    {song.status === "Feedback Received" && <Button size="sm" disabled>View Feedback</Button>}
                   </div>
                 </Card>
               ))}
@@ -89,7 +161,7 @@ export default function ArtistDashboardPage() {
           ) : (
             <Card className="bg-card p-8 text-center">
               <p className="text-muted-foreground mb-4">You haven&apos;t submitted any songs yet.</p>
-              <Button>Submit Your First Song</Button>
+              <Button onClick={() => document.getElementById('songTitle')?.focus()}>Submit Your First Song</Button>
             </Card>
           )}
         </section>
