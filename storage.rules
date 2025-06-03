@@ -1,0 +1,23 @@
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Song files
+    // - Users can write (upload, update, delete) files only within their own user-specific folder.
+    // - Users can read files only from their own user-specific folder.
+    // - Access for listeners to these files for review purposes would typically be handled
+    //   by using the publicly accessible downloadURL (which includes a security token)
+    //   that was saved to Firestore when the song was uploaded.
+    match /songs/{userId}/{allPaths=**} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Example for future features like user profile pictures:
+    // match /user-profiles/{userId}/{fileName} {
+    //   allow read: if request.auth != null; // Allow all authenticated users to read profile pics
+    //   allow write: if request.auth != null && request.auth.uid == userId; // Only owner can write
+    // }
+  }
+}
