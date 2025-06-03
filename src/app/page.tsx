@@ -1,30 +1,18 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen">
       <Navbar />
       <main className="flex-grow relative flex flex-col items-center justify-center text-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://placehold.co/1920x1080.png"
-            alt="Abstract music background"
-            data-ai-hint="abstract music"
-            layout="fill"
-            objectFit="cover"
-            quality={80}
-            priority
-          />
-          <div className="absolute inset-0 bg-black/70"></div>
-        </div>
-        
+        {/* The video background from RootLayout will be behind this content */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-3xl mx-auto">
           <h1 className="font-headline text-5xl md:text-7xl font-bold text-primary mb-6 animate-fade-in-down">
             AudioFocus
