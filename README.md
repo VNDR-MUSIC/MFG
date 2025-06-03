@@ -1,4 +1,4 @@
-# Firebase Studio
+# SongSmith Analytics
 
 This is a NextJS starter in Firebase Studio.
 

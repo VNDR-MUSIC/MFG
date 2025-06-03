@@ -15,7 +15,7 @@ export default function HomePage() {
         {/* The video background from RootLayout will be behind this content */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-3xl mx-auto">
           <h1 className="font-headline text-5xl md:text-7xl font-bold text-primary mb-6 animate-fade-in-down">
-            AudioFocus
+            SongSmith Analytics
           </h1>
           <p className="text-xl md:text-2xl text-foreground mb-10 max-w-xl animate-fade-in-up">
             Unlock Your Music's Potential with Data-Driven Insights and AI-Powered Feedback.

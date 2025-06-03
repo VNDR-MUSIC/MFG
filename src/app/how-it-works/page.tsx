@@ -14,7 +14,7 @@ const UserPlus = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const artistSteps = [
-  { id: 1, title: "Sign Up & Create Profile", description: "Join AudioFocus and set up your artist profile with your genre and style preferences.", icon: UserPlus },
+  { id: 1, title: "Sign Up & Create Profile", description: "Join SongSmith Analytics and set up your artist profile with your genre and style preferences.", icon: UserPlus },
   { id: 2, title: "Submit Your Song", description: "Upload your track (MP3, WAV) and choose a feedback package that suits your needs.", icon: Music },
   { id: 3, title: "Target Your Audience", description: "Optionally, specify listener demographics for focused feedback (premium feature).", icon: Users },
   { id: 4, title: "Receive Feedback", description: "Our curated listeners review your song. Get detailed written feedback and an AI-powered summary.", icon: Send },
@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
     <AppLayout>
       <div className="space-y-12">
         <section className="text-center">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">How AudioFocus Works</h1>
+          <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">How SongSmith Analytics Works</h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
             Simple steps to get valuable feedback on your music or to help artists by sharing your opinion.
           </p>

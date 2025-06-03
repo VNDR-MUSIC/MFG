@@ -6,8 +6,8 @@ import { VideoBackground } from '@/components/layout/VideoBackground';
 import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
-  title: 'AudioFocus - Data-Driven Feedback for Better Music',
-  description: 'AudioFocus provides AI-powered feedback and analytics for musicians.',
+  title: 'SongSmith Analytics - Data-Driven Feedback for Better Music',
+  description: 'SongSmith Analytics provides AI-powered feedback and analytics for musicians.',
 };
 
 const VIDEO_URL = "https://videos.pexels.com/video-files/8088615/8088615-uhd_2732_1440_25fps.mp4";
