@@ -1,0 +1,44 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection
+    // - Users can read their own document.
+    // - Users can create their own document (e.g., during signup).
+    // - Users can update their own profile, but not critical fields like createdAt.
+    // - Deletion of user profiles is disallowed for general safety.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId
+                    && !(request.resource.data.createdAt is timestamp && request.resource.data.createdAt != resource.data.createdAt); // Prevent updating createdAt
+      allow delete: if false;
+    }
+
+    // Songs collection
+    // - Authenticated users can create songs if artistId matches their uid.
+    // - Artists can read their own songs.
+    // - Artists can update their own songs (e.g., status), but not artistId or submittedAt.
+    // - Deletion of songs is disallowed for general safety.
+    match /songs/{songId} {
+      allow create: if request.auth != null 
+                    && request.resource.data.artistId == request.auth.uid
+                    && request.resource.data.submittedAt == request.time; // Ensure submittedAt is server timestamp
+      
+      allow read: if request.auth != null && resource.data.artistId == request.auth.uid;
+      
+      allow update: if request.auth != null && resource.data.artistId == request.auth.uid
+                    && !(request.resource.data.artistId != resource.data.artistId) // Cannot change artistId
+                    && !(request.resource.data.submittedAt is timestamp && request.resource.data.submittedAt != resource.data.submittedAt); // Cannot change submittedAt
+      
+      allow delete: if false;
+
+      // Future rules for listeners to read assigned songs or feedback would go here.
+    }
+
+    // By default, deny all reads and writes to any other collections or paths.
+    // This is implicitly handled if no 'allow' statements match a path.
+  }
+}
