@@ -1,7 +1,9 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { VideoBackground } from '@/components/layout/VideoBackground';
+import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
   title: 'AudioFocus - Data-Driven Feedback for Better Music',
@@ -24,10 +26,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <VideoBackground videoUrl={VIDEO_URL}>
-          {children}
-        </VideoBackground>
-        <Toaster />
+        <AuthProvider>
+          <VideoBackground videoUrl={VIDEO_URL}>
+            {children}
+          </VideoBackground>
+          <Toaster />
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,36 +1,50 @@
+
 'use client';
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, LogIn, UserPlus } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/context/AuthContext';
+import { useToast } from '@/hooks/use-toast';
 
-const navLinks = [
+const baseNavLinks = [
   { href: '/how-it-works', label: 'How It Works', icon: Users },
   { href: '/pricing', label: 'Pricing', icon: BarChart },
   { href: '/ai-summary', label: 'AI Summary', icon: Music },
 ];
 
-const authLinks = [
-  { href: '/login', label: 'Login', icon: LogIn },
-  { href: '/signup', label: 'Sign Up', icon: UserPlus, primary: true },
-];
+const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
+  <>
+    <NavLinkItem href="/login" label="Login" icon={LogIn} mobile={mobile} />
+    <NavLinkItem href="/signup" label="Sign Up" icon={UserPlus} primary mobile={mobile} />
+  </>
+);
 
-export function Navbar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const LoggedInLinks = ({ handleLogout, mobile }: { handleLogout: () => void; mobile?: boolean }) => (
+  <>
+    <NavLinkItem href="/dashboard/artist" label="Dashboard" icon={LayoutDashboard} mobile={mobile} />
+    <Button
+      variant={mobile ? 'ghost' : 'ghost'}
+      onClick={handleLogout}
+      className={cn(
+        "justify-start w-full md:w-auto text-base",
+        mobile && "text-foreground hover:bg-accent/10"
+      )}
+    >
+      <LogOut className="mr-2 h-5 w-5" />
+      Logout
+    </Button>
+  </>
+);
+
+const NavLinkItem = ({ href, label, icon: Icon, primary = false, mobile = false, onClick }: { href: string; label: string; icon: React.ElementType; primary?: boolean; mobile?: boolean; onClick?: () => void; }) => {
   const pathname = usePathname();
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-
-  const NavLinkItem = ({ href, label, icon: Icon, primary = false, mobile = false }: { href: string; label: string; icon: React.ElementType; primary?: boolean; mobile?: boolean; }) => (
+  return (
     <Button
       variant={primary && !mobile ? 'default' : 'ghost'}
       asChild
@@ -41,7 +55,7 @@ export function Navbar() {
         mobile && primary && "bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-2",
         mobile && !primary && "text-foreground hover:bg-accent/10"
       )}
-      onClick={() => setIsMobileMenuOpen(false)}
+      onClick={onClick}
     >
       <Link href={href} className="flex items-center gap-2">
         <Icon className="h-5 w-5" />
@@ -49,9 +63,39 @@ export function Navbar() {
       </Link>
     </Button>
   );
+}
+
+export function Navbar() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const { currentUser, logout, loading } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const handleLogout = async () => {
+    setIsMobileMenuOpen(false);
+    try {
+      await logout();
+      toast({ title: "Logged Out", description: "You have been successfully logged out." });
+      router.push('/'); 
+    } catch (error) {
+      toast({ title: "Logout Failed", description: "Could not log out. Please try again.", variant: "destructive" });
+    }
+  };
   
-  if (!isMounted) {
-    return null; 
+  if (!isMounted || loading) { // Show nothing or a loader until auth state is confirmed
+    return (
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Logo />
+          {/* Optional: Add a skeleton loader here */}
+        </div>
+      </header>
+    );
   }
 
   return (
@@ -59,13 +103,11 @@ export function Navbar() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
         <nav className="hidden md:flex items-center space-x-2 lg:space-x-4">
-          {navLinks.map((link) => (
-            <NavLinkItem key={link.href} {...link} />
+          {baseNavLinks.map((link) => (
+            <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
           ))}
           <div className="w-px h-6 bg-border mx-2"></div>
-          {authLinks.map((link) => (
-             <NavLinkItem key={link.href} {...link} />
-          ))}
+          {currentUser ? <LoggedInLinks handleLogout={handleLogout} /> : <LoggedOutLinks />}
         </nav>
         <div className="md:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -80,13 +122,11 @@ export function Navbar() {
                 <div className="mb-4">
                   <Logo />
                 </div>
-                {navLinks.map((link) => (
-                  <NavLinkItem key={link.href} {...link} mobile={true} />
+                {baseNavLinks.map((link) => (
+                  <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
                 ))}
                 <hr className="my-4 border-border" />
-                {authLinks.map((link) => (
-                  <NavLinkItem key={link.href} {...link} mobile={true}/>
-                ))}
+                {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} /> : <LoggedOutLinks mobile={true} />}
               </div>
             </SheetContent>
           </Sheet>
