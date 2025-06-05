@@ -110,7 +110,7 @@ export default function PricingPage() {
                 <ul className="space-y-3">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-0.5 shrink-0" />
+                      <CheckCircle className="h-5 w-5 text-primary mr-2 mt-0.5 shrink-0" />
                       <span>{feature}</span>
                     </li>
                   ))}

@@ -76,6 +76,19 @@ export default function ArtistDashboardPage() {
     return "No feedback yet";
   };
 
+  const getStatusClassName = (status: string) => {
+    switch (status.toLowerCase()) {
+      case 'feedback received':
+        return 'text-primary'; // Magenta
+      case 'submitted':
+        return 'text-accent'; // Violet
+      case 'under review':
+        return 'text-foreground'; // Default text color, more prominent than muted
+      default:
+        return 'text-muted-foreground';
+    }
+  }
+
 
   return (
     <AppLayout>
@@ -147,7 +160,7 @@ export default function ArtistDashboardPage() {
                   <div>
                     <h3 className="text-xl font-semibold text-foreground">{song.songTitle}</h3>
                      <p className="text-sm text-muted-foreground">Genre: {song.genre}</p>
-                    <p className="text-sm text-muted-foreground">Status: <span className={`font-medium ${song.status === "Feedback Received" ? "text-green-400" : (song.status === "submitted" ? "text-blue-400" : "text-yellow-400")}`}>{song.status}</span></p>
+                    <p className="text-sm text-muted-foreground">Status: <span className={`font-medium ${getStatusClassName(song.status)}`}>{song.status}</span></p>
                     <p className="text-sm text-muted-foreground">Feedback: {getFeedbackSummary(song)}</p>
                     <p className="text-xs text-muted-foreground">Submitted: {new Date(song.submittedAt.seconds * 1000).toLocaleDateString()}</p>
                   </div>
