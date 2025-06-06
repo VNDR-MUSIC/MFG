@@ -1,9 +1,56 @@
+
+'use client';
+
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Logo } from './Logo';
+import { Button } from '@/components/ui/button'; // Added for potential styling, but using a simple button/text
+import { auth } from '@/lib/firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+
+// --- DEVELOPMENT ONLY: DEV LOGIN ---
+// IMPORTANT: Replace these with your actual dev account credentials.
+// This account MUST exist in your Firebase Authentication.
+const DEV_EMAIL = 'dev@example.com';
+const DEV_PASSWORD = 'password123'; 
+// --- END DEVELOPMENT ONLY ---
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleDevLogin = async () => {
+    // This check is redundant if the button is only rendered in dev, but good for safety.
+    if (process.env.NODE_ENV !== 'development') {
+        toast({ title: "Error", description: "Dev login is only available in development mode.", variant: "destructive" });
+        return;
+    }
+    if (!DEV_EMAIL || !DEV_PASSWORD || DEV_EMAIL === 'dev@example.com') {
+        toast({ 
+            title: "Dev Login Not Configured", 
+            description: "Please configure actual developer credentials in Footer.tsx.", 
+            variant: "destructive",
+            duration: 5000,
+        });
+        return;
+    }
+    try {
+      await signInWithEmailAndPassword(auth, DEV_EMAIL, DEV_PASSWORD);
+      toast({ title: "Dev Login Success", description: `Logged in as ${DEV_EMAIL}.` });
+      router.push('/dashboard/artist');
+    } catch (error: any) {
+      toast({ 
+        title: "Dev Login Failed", 
+        description: `Ensure dev account (${DEV_EMAIL}) exists and credentials are correct. ${error.message}`, 
+        variant: "destructive",
+        duration: 7000,
+      });
+      console.error("Dev login error:", error);
+    }
+  };
 
   return (
     <footer className="bg-background border-t border-border/40 text-muted-foreground">
@@ -57,6 +104,20 @@ export function Footer() {
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
           <p>&copy; {currentYear} SongSmith Analytics. All rights reserved.</p>
+          {process.env.NODE_ENV === 'development' && (
+            <div className="mt-4">
+              <button
+                onClick={handleDevLogin}
+                className="text-xs text-muted-foreground hover:text-primary transition-colors underline"
+                title={`Login as ${DEV_EMAIL} (DEV ONLY - Ensure this account is configured and exists in Firebase Auth)`}
+              >
+                Dev Quick Login
+              </button>
+              <p className="text-xs text-muted-foreground/70 mt-1">
+                (Note: Replace placeholder credentials in Footer.tsx with your actual dev account.)
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </footer>
