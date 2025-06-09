@@ -7,7 +7,7 @@ import { SongUploadForm } from "@/components/dashboard/SongUploadForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle, CreditCard } from "lucide-react";
+import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle, CreditCard, EyeIcon } from "lucide-react";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
@@ -71,19 +71,20 @@ export default function ArtistDashboardPage() {
   }, [currentUser, userRole, authLoading, toast]);
 
   const getFeedbackSummary = (song: Song) => {
-    if (song.status === "Feedback Received" && song.feedbackCount > 0) {
-        return `${song.feedbackCount} comments`;
+    if (song.feedbackCount > 0) {
+        return `${song.feedbackCount} comment${song.feedbackCount === 1 ? '' : 's'}`;
     }
-    if (song.status === "Under Review") {
+    if (song.status === "Under Review" || song.status === "submitted") {
         return "Awaiting feedback";
     }
     return "No feedback yet";
   };
 
   const getStatusClassName = (status: string) => {
+    if (status.toLowerCase().includes('feedback') && !status.toLowerCase().includes('awaiting')) {
+        return 'text-primary';
+    }
     switch (status.toLowerCase()) {
-      case 'feedback received':
-        return 'text-primary'; 
       case 'submitted':
         return 'text-accent'; 
       case 'under review':
@@ -208,7 +209,7 @@ export default function ArtistDashboardPage() {
             <div className="space-y-4">
               {songs.map((song) => (
                 <Card key={song.id} className="bg-card flex flex-col md:flex-row justify-between items-start md:items-center p-4 gap-4">
-                  <div>
+                  <div className="flex-grow">
                     <h3 className="text-lg font-semibold text-foreground">{song.songTitle}</h3>
                      <p className="text-xs text-muted-foreground">Genre: {song.genre}</p>
                     <p className="text-xs text-muted-foreground">Status: <span className={`font-medium ${getStatusClassName(song.status)}`}>{song.status}</span></p>
@@ -216,8 +217,11 @@ export default function ArtistDashboardPage() {
                     <p className="text-xs text-muted-foreground">Submitted: {new Date(song.submittedAt.seconds * 1000).toLocaleDateString()}</p>
                   </div>
                   <div className="flex gap-2 mt-2 md:mt-0 self-start md:self-center">
-                    <Button variant="outline" size="sm" disabled>View Details</Button>
-                    {song.status === "Feedback Received" && <Button size="sm" disabled>View Feedback</Button>}
+                    <Button asChild variant="outline" size="sm">
+                        <Link href={`/dashboard/artist/songs/${song.id}`}>
+                            <EyeIcon className="mr-2 h-4 w-4" /> View Details & Feedback
+                        </Link>
+                    </Button>
                   </div>
                 </Card>
               ))}

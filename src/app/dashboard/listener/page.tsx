@@ -6,19 +6,20 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MailCheck, History, Music, UserCircle, Settings, Loader2, AlertTriangle } from "lucide-react";
+import { MailCheck, History, Music, UserCircle, Settings, Loader2, AlertTriangle, PlayCircle } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
-import { collection, query, getDocs, orderBy, Timestamp } from 'firebase/firestore';
+import { collection, query, getDocs, orderBy, Timestamp, where } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
 interface SongInvite {
   id: string;
   songTitle: string;
-  artistName: string;
+  artistName: string; // This should ideally be artistDisplayName from the song document
   genre: string;
   submittedAt: Timestamp;
+  status: string;
 }
 
 const reviewHistoryStatic = [
@@ -41,18 +42,26 @@ export default function ListenerDashboardPage() {
         setIsLoadingInvites(true);
         try {
           const songsCollectionRef = collection(db, "songs");
-          const q = query(songsCollectionRef, orderBy("submittedAt", "desc")); // Simplified for now
+          // For now, let's assume listeners are invited to all 'submitted' or 'under review' songs.
+          // In a real system, there would be a specific 'invites' subcollection or field.
+          const q = query(
+            songsCollectionRef, 
+            where("status", "in", ["submitted", "Under Review"]), // Example filter
+            orderBy("submittedAt", "desc")
+          );
           const querySnapshot = await getDocs(q);
           const fetchedSongs = querySnapshot.docs.map(doc => {
             const data = doc.data();
             return {
               id: doc.id,
               songTitle: data.songTitle,
-              artistName: data.artistDisplayName || 'Unknown Artist',
+              artistName: data.artistDisplayName || 'Unknown Artist', // Use stored artistDisplayName
               genre: data.genre,
               submittedAt: data.submittedAt,
+              status: data.status,
             } as SongInvite;
           });
+          // TODO: Filter out songs already reviewed by this listener
           setSongInvites(fetchedSongs);
         } catch (error) {
           console.error("Error fetching song invites:", error);
@@ -108,7 +117,6 @@ export default function ListenerDashboardPage() {
             <Button asChild variant="outline">
               <Link href="/dashboard/neutral">Back to Main Dashboard</Link>
             </Button>
-             {/* This link would ideally go to a page to "Become a Listener" */}
             <Button asChild>
               <Link href="/dashboard/listener/preferences">Update Preferences</Link>
             </Button>
@@ -193,9 +201,14 @@ export default function ListenerDashboardPage() {
                     <p className="text-xs text-muted-foreground">
                       Submitted: {new Date(invite.submittedAt.seconds * 1000).toLocaleDateString()}
                     </p>
+                    <p className="text-xs text-muted-foreground">Status: {invite.status}</p>
                   </CardContent>
                   <CardFooter>
-                    <Button disabled size="sm">Listen & Review (Coming Soon)</Button>
+                    <Button asChild size="sm">
+                        <Link href={`/dashboard/listener/review/${invite.id}`}>
+                            <PlayCircle className="mr-2 h-4 w-4"/> Listen & Review
+                        </Link>
+                    </Button>
                   </CardFooter>
                 </Card>
               ))}
