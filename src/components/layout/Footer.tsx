@@ -13,8 +13,8 @@ import { useToast } from '@/hooks/use-toast';
 // --- DEVELOPMENT ONLY: DEV LOGIN ---
 // IMPORTANT: Replace these with your actual dev account credentials.
 // This account MUST exist in your Firebase Authentication.
-const DEV_EMAIL = 'dev@example.com';
-const DEV_PASSWORD = 'password123'; 
+const DEV_EMAIL = 'support@vndrmusic.com';
+const DEV_PASSWORD = 'Vainn7777!'; 
 // --- END DEVELOPMENT ONLY ---
 
 export function Footer() {

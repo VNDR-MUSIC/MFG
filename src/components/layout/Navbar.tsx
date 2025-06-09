@@ -11,6 +11,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
+import { ConnectButton } from '@rainbow-me/rainbowkit';
 
 const baseNavLinks = [
   { href: '/how-it-works', label: 'How It Works', icon: Users },
@@ -96,12 +97,11 @@ export function Navbar() {
     }
   };
   
-  if (!isMounted || loading) { // Show nothing or a loader until auth state is confirmed
+  if (!isMounted || loading) { 
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo />
-          {/* Optional: Add a skeleton loader here */}
         </div>
       </header>
     );
@@ -111,14 +111,26 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
-        <nav className="hidden md:flex items-center space-x-2 lg:space-x-4">
+        <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
           {baseNavLinks.map((link) => (
             <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
           ))}
-          <div className="w-px h-6 bg-border mx-2"></div>
+          <div className="w-px h-6 bg-border mx-1"></div>
           {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
+          <div className="ml-2">
+            <ConnectButton 
+              accountStatus={{smallScreen: 'avatar', largeScreen: 'full'}}
+              showBalance={{smallScreen: false, largeScreen: true}}
+              chainStatus={{smallScreen: 'icon', largeScreen: 'full'}}
+            />
+          </div>
         </nav>
-        <div className="md:hidden">
+        <div className="md:hidden flex items-center gap-2">
+          <ConnectButton 
+            accountStatus="avatar"
+            showBalance={false}
+            chainStatus="icon"
+          />
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">

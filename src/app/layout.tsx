@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { VideoBackground } from '@/components/layout/VideoBackground';
 import { AuthProvider } from '@/context/AuthContext';
+import { Web3Providers } from '@/components/providers/Web3Providers';
 
 export const metadata: Metadata = {
   title: 'SongSmith Analytics - Data-Driven Feedback for Better Music',
@@ -27,9 +28,11 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased" suppressHydrationWarning={true}>
         <AuthProvider>
-          <VideoBackground videoUrl={VIDEO_URL}>
-            {children}
-          </VideoBackground>
+          <Web3Providers>
+            <VideoBackground videoUrl={VIDEO_URL}>
+              {children}
+            </VideoBackground>
+          </Web3Providers>
           <Toaster />
         </AuthProvider>
       </body>
