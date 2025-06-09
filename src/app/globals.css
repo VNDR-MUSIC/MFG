@@ -22,8 +22,8 @@
     --muted: 280 3% 22%;
     --muted-foreground: 0 0% 60%;
 
-    --accent: 267 100% 44%; /* Violet #6000DF */
-    --accent-foreground: 0 0% 100%;
+    --accent: 51 100% 50%; /* Gold #FFD700 */
+    --accent-foreground: 0 0% 15%; /* Dark Gray for contrast on Gold */
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -44,8 +44,8 @@
     --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 327 100% 44%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 267 100% 44%;
-    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-accent: 51 100% 50%; /* Gold #FFD700 */
+    --sidebar-accent-foreground: 0 0% 15%; /* Dark Gray for contrast on Gold */
     --sidebar-border: 280 3% 25%;
     --sidebar-ring: 327 100% 44%;
   }
@@ -69,8 +69,8 @@
     --muted: 280 3% 22%;
     --muted-foreground: 0 0% 60%;
 
-    --accent: 267 100% 44%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 51 100% 50%; /* Gold #FFD700 */
+    --accent-foreground: 0 0% 15%; /* Dark Gray for contrast on Gold */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
@@ -89,8 +89,8 @@
     --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 327 100% 44%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 267 100% 44%;
-    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-accent: 51 100% 50%; /* Gold #FFD700 */
+    --sidebar-accent-foreground: 0 0% 15%; /* Dark Gray for contrast on Gold */
     --sidebar-border: 280 3% 25%;
     --sidebar-ring: 327 100% 44%;
   }
