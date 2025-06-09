@@ -7,19 +7,26 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { UploadCloud, Music, Tag, Type, Loader2 } from 'lucide-react';
+import { UploadCloud, Music, Tag, Type, Loader2, Info } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { storage, db } from '@/lib/firebase';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import Image from "next/image";
+import Link from "next/link";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+
+
+const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
+const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
 
 const genres = ["Pop", "Rock", "Hip Hop", "Electronic", "R&B", "Country", "Jazz", "Classical", "Other"];
 const feedbackTiers = [
-  { id: "focus-group", name: "Focus Group" },
-  { id: "premium-review", name: "Premium Review" },
-  { id: "ar-special", name: "A&R Special" },
+  { id: "focus-group", name: "Focus Group (49 VSD)" },
+  { id: "premium-review", name: "Premium Review (99 VSD)" },
+  { id: "ar-special", name: "A&R Special (199 VSD)" },
 ];
 
 export function SongUploadForm() {
@@ -35,19 +42,17 @@ export function SongUploadForm() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
-      // Basic validation for file type and size (optional)
       const file = e.target.files[0];
       if (!['audio/mpeg', 'audio/wav', 'audio/mp3'].includes(file.type)) {
         toast({ title: "Invalid File Type", description: "Please upload an MP3 or WAV file.", variant: "destructive" });
         setSongFile(null);
-        e.target.value = ''; // Clear the input
+        e.target.value = ''; 
         return;
       }
-      // Example: Max 10MB file size
       if (file.size > 10 * 1024 * 1024) {
         toast({ title: "File Too Large", description: "Maximum file size is 10MB.", variant: "destructive" });
         setSongFile(null);
-        e.target.value = ''; // Clear the input
+        e.target.value = ''; 
         return;
       }
       setSongFile(file);
@@ -60,7 +65,6 @@ export function SongUploadForm() {
     setSongFile(null);
     setLyrics('');
     setTier('');
-    // Reset file input visually if possible (depends on browser/component)
     const fileInput = document.getElementById('songFile') as HTMLInputElement;
     if (fileInput) {
         fileInput.value = '';
@@ -85,33 +89,23 @@ export function SongUploadForm() {
     setIsLoading(true);
 
     try {
-      // 1. Upload file to Firebase Storage
       const filePath = `songs/${currentUser.uid}/${Date.now()}_${songFile.name}`;
       const storageRef = ref(storage, filePath);
       const uploadTask = uploadBytesResumable(storageRef, songFile);
-
-      // Optional: Monitor upload progress
-      // uploadTask.on('state_changed', (snapshot) => {
-      //   const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-      //   console.log('Upload is ' + progress + '% done');
-      // });
-
-      await uploadTask; // Wait for upload to complete
-
+      await uploadTask; 
       const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
 
-      // 2. Save song metadata to Firestore
       await addDoc(collection(db, "songs"), {
         artistId: currentUser.uid,
         artistDisplayName: currentUser.displayName || 'Anonymous Artist',
         songTitle: songTitle.trim(),
         genre,
         songFileUrl: downloadURL,
-        storagePath: filePath, // Store path for potential future management (e.g., deletion)
+        storagePath: filePath, 
         lyrics: lyrics.trim(),
         tier,
         submittedAt: serverTimestamp(),
-        status: "submitted", // Initial status
+        status: "submitted", 
         feedbackCount: 0,
       });
 
@@ -134,7 +128,7 @@ export function SongUploadForm() {
           Submit Your Song
         </CardTitle>
         <CardDescription>
-          Upload your track (MP3 or WAV, max 10MB) and provide details to get valuable feedback.
+          Upload your track (MP3 or WAV, max 10MB) and provide details to get valuable feedback. Payments are made using VSD Tokens.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -204,7 +198,7 @@ export function SongUploadForm() {
           </div>
 
            <div className="space-y-2">
-            <Label htmlFor="tier">Feedback Tier</Label>
+            <Label htmlFor="tier">Feedback Tier (Paid with VSD Tokens)</Label>
             <Select onValueChange={setTier} value={tier} required disabled={isLoading}>
               <SelectTrigger id="tier">
                 <SelectValue placeholder="Select feedback tier" />
@@ -215,6 +209,18 @@ export function SongUploadForm() {
                 ))}
               </SelectContent>
             </Select>
+            <Alert variant="default" className="mt-2 bg-card border-input">
+                <Info className="h-4 w-4 text-accent" />
+                <AlertDescription className="text-xs text-muted-foreground flex items-center gap-2">
+                    Song submissions require VSD Tokens.
+                    <Button variant="link" size="sm" asChild className="p-0 h-auto text-xs">
+                        <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
+                            <Image src={VSD_LOGO_URL} alt="VSD Token" width={14} height={14} className="rounded-full"/>
+                            Purchase VSD Tokens
+                        </Link>
+                    </Button>
+                </AlertDescription>
+            </Alert>
           </div>
         </form>
       </CardContent>

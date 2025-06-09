@@ -4,8 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Star, Zap } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
-// Placeholder icons if not in lucide-react
+const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
+const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
+
 const Users = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -18,7 +21,8 @@ const Users = (props: React.SVGProps<SVGSVGElement>) => (
 const pricingTiers = [
   {
     name: "Focus Group",
-    price: "$49",
+    price: "49",
+    priceUnit: "VSD",
     pricePeriod: "/ song",
     description: "Get feedback from a targeted group of listeners.",
     features: [
@@ -34,7 +38,8 @@ const pricingTiers = [
   },
   {
     name: "Premium Review",
-    price: "$99",
+    price: "99",
+    priceUnit: "VSD",
     pricePeriod: "/ song",
     description: "In-depth analysis and AI-powered insights.",
     features: [
@@ -52,7 +57,8 @@ const pricingTiers = [
   },
   {
     name: "A&R Special",
-    price: "$199",
+    price: "199",
+    priceUnit: "VSD",
     pricePeriod: "/ song",
     description: "Direct feedback from industry professionals.",
     features: [
@@ -78,7 +84,7 @@ export default function PricingPage() {
             Find Your Perfect Plan
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Transparent pricing for every stage of your music career. No hidden fees, just valuable insights.
+            Transparent pricing using VSD tokens for every stage of your music career. No hidden fees, just valuable insights.
           </p>
         </section>
 
@@ -102,7 +108,11 @@ export default function PricingPage() {
                 <CardTitle className="font-headline text-3xl text-center">{tier.name}</CardTitle>
                 <CardDescription className="text-center text-muted-foreground h-12">{tier.description}</CardDescription>
                 <div className="text-center mt-4">
-                  <span className="text-4xl font-bold text-foreground">{tier.price}</span>
+                  <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
+                    <Image src={VSD_LOGO_URL} alt="VSD Token" width={32} height={32} className="rounded-full group-hover:opacity-80 transition-opacity"/>
+                    <span className="text-4xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price}</span>
+                    <span className="text-2xl font-semibold text-foreground group-hover:text-primary transition-colors ml-1">{tier.priceUnit}</span>
+                  </Link>
                   <span className="text-muted-foreground">{tier.pricePeriod}</span>
                 </div>
               </CardHeader>
@@ -130,6 +140,19 @@ export default function PricingPage() {
             <p className="text-muted-foreground mb-6 max-w-lg mx-auto">We also offer monthly subscriptions and custom packages for labels and management teams. Get in touch to discuss your needs.</p>
             <Button asChild variant="secondary" size="lg">
                 <Link href="/contact">Contact Sales</Link>
+            </Button>
+        </section>
+
+         <section className="text-center mt-12">
+            <h3 className="font-headline text-2xl font-semibold mb-3">What are VSD Tokens?</h3>
+            <p className="text-muted-foreground mb-4 max-w-md mx-auto">
+              All plans are paid using VSD Tokens. Click below to learn more and purchase VSD Tokens.
+            </p>
+            <Button asChild>
+              <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
+                <Image src={VSD_LOGO_URL} alt="VSD Token" width={20} height={20} className="mr-2 rounded-full"/>
+                Purchase VSD Tokens
+              </Link>
             </Button>
         </section>
 

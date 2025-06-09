@@ -7,11 +7,15 @@ import { SongUploadForm } from "@/components/dashboard/SongUploadForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ListMusic, MessageSquare, DollarSign, UserCircle, Loader2, AlertTriangle } from "lucide-react";
+import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle } from "lucide-react";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import Image from "next/image";
+
+const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
+const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
 
 interface Song {
   id: string;
@@ -164,12 +168,18 @@ export default function ArtistDashboardPage() {
             </Card>
             <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Credits / Balance</CardTitle>
-                    <DollarSign className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-sm font-medium">VSD Token Balance</CardTitle>
+                     <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="group">
+                        <Image src={VSD_LOGO_URL} alt="VSD Token" width={20} height={20} className="rounded-full group-hover:opacity-80 transition-opacity"/>
+                    </Link>
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">$25.00</div>
-                    <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/pricing">Add Credits</Link></Button>
+                    <div className="text-2xl font-bold">Manage VSD Balance</div>
+                    <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
+                      <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
+                        Purchase VSD Tokens
+                      </Link>
+                    </Button>
                 </CardContent>
             </Card>
             <Card className="bg-card">
