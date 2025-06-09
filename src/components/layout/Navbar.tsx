@@ -59,7 +59,7 @@ const NavLinkItem = ({ href, label, icon: Icon, primary = false, mobile = false,
       variant={primary && !mobile ? 'default' : 'ghost'}
       asChild
       className={cn(
-        "justify-start w-full md:w-auto text-sm", // Changed text-base to text-sm
+        "justify-start w-full md:w-auto text-sm", 
         pathname === href && !primary && "bg-accent text-accent-foreground",
         primary && !mobile && "bg-primary hover:bg-primary/90 text-primary-foreground",
         mobile && primary && "bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-2",
@@ -68,7 +68,7 @@ const NavLinkItem = ({ href, label, icon: Icon, primary = false, mobile = false,
       onClick={onClick}
     >
       <Link href={href} className="flex items-center gap-2">
-        <Icon className="h-4 w-4" /> {/* Icon size potentially reduced to h-4 w-4 */}
+        <Icon className="h-4 w-4" /> 
         {label}
       </Link>
     </Button>
@@ -100,7 +100,7 @@ export function Navbar() {
   if (!isMounted || loading) { 
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-14 items-center justify-between px-4 sm:px-6 lg:px-8"> {/* Reduced height to h-14 */}
+        <div className="container mx-auto flex h-12 items-center justify-between px-4 sm:px-6 lg:px-8"> {/* Reduced height to h-12 */}
           <Logo />
         </div>
       </header>
@@ -109,13 +109,13 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-14 items-center justify-between px-4 sm:px-6 lg:px-8"> {/* Reduced height to h-14 */}
+      <div className="container mx-auto flex h-12 items-center justify-between px-4 sm:px-6 lg:px-8"> {/* Reduced height to h-12 */}
         <Logo />
-        <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+        <nav className="hidden md:flex items-center space-x-1"> {/* Reduced space-x */}
           {baseNavLinks.map((link) => (
             <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
           ))}
-          <div className="w-px h-5 bg-border mx-1"></div> {/* Reduced height of separator */}
+          <div className="w-px h-5 bg-border mx-1"></div>
           {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
           <div className="ml-2">
             <ConnectButton 
@@ -134,19 +134,19 @@ export function Navbar() {
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />} {/* Reduced icon size */}
+                {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />} {/* Reduced icon size */}
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-xs bg-background p-6">
-              <div className="flex flex-col space-y-3"> {/* Reduced space-y */}
-                <div className="mb-4">
+            <SheetContent side="right" className="w-full max-w-xs bg-background p-4"> {/* Reduced p-6 to p-4 */}
+              <div className="flex flex-col space-y-2"> {/* Reduced space-y-3 to space-y-2 */}
+                <div className="mb-3"> {/* Reduced mb-4 to mb-3 */}
                   <Logo />
                 </div>
                 {baseNavLinks.map((link) => (
                   <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
                 ))}
-                <hr className="my-3 border-border" /> {/* Reduced margin */}
+                <hr className="my-2 border-border" /> {/* Reduced my-3 to my-2 */}
                 {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
               </div>
             </SheetContent>
