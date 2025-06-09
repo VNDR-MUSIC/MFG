@@ -2,7 +2,7 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Star, Zap } from "lucide-react";
+import { CheckCircle, Star, Zap, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -21,8 +21,8 @@ const Users = (props: React.SVGProps<SVGSVGElement>) => (
 const pricingTiers = [
   {
     name: "Focus Group",
-    price: "49",
-    priceUnit: "VSD",
+    usdPrice: "5",
+    vsdPrice: "49",
     pricePeriod: "/ song",
     description: "Get feedback from a targeted group of listeners.",
     features: [
@@ -38,8 +38,8 @@ const pricingTiers = [
   },
   {
     name: "Premium Review",
-    price: "99",
-    priceUnit: "VSD",
+    usdPrice: "10",
+    vsdPrice: "99",
     pricePeriod: "/ song",
     description: "In-depth analysis and AI-powered insights.",
     features: [
@@ -57,8 +57,8 @@ const pricingTiers = [
   },
   {
     name: "A&R Special",
-    price: "199",
-    priceUnit: "VSD",
+    usdPrice: "20",
+    vsdPrice: "199",
     pricePeriod: "/ song",
     description: "Direct feedback from industry professionals.",
     features: [
@@ -84,7 +84,7 @@ export default function PricingPage() {
             Find Your Perfect Plan
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            Transparent pricing using VSD tokens for every stage of your music career. No hidden fees, just valuable insights.
+            Choose your preferred payment method: USD via Stripe or VSD Tokens. Transparent pricing for every stage of your music career.
           </p>
         </section>
 
@@ -107,16 +107,30 @@ export default function PricingPage() {
                 </div>
                 <CardTitle className="font-headline text-3xl text-center">{tier.name}</CardTitle>
                 <CardDescription className="text-center text-muted-foreground h-12">{tier.description}</CardDescription>
-                <div className="text-center mt-4">
-                  <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
-                    <Image src={VSD_LOGO_URL} alt="VSD Token" width={32} height={32} className="rounded-full group-hover:opacity-80 transition-opacity"/>
-                    <span className="text-4xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price}</span>
-                    <span className="text-2xl font-semibold text-foreground group-hover:text-primary transition-colors ml-1">{tier.priceUnit}</span>
-                  </Link>
-                  <span className="text-muted-foreground">{tier.pricePeriod}</span>
+                
+                <div className="text-center mt-6 space-y-3">
+                  {/* USD Price Option */}
+                  <div className="flex items-center justify-center gap-2">
+                    <ShoppingCart className="h-6 w-6 text-muted-foreground" />
+                    <span className="text-3xl font-bold text-foreground">${tier.usdPrice}</span>
+                    <span className="text-xl font-semibold text-foreground">USD</span>
+                    <span className="text-sm text-muted-foreground self-end pb-1">{tier.pricePeriod} (via Stripe)</span>
+                  </div>
+                  
+                  <div className="text-center text-sm text-muted-foreground my-2">OR</div>
+
+                  {/* VSD Token Price Option */}
+                  <div className="flex items-center justify-center">
+                    <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
+                      <Image src={VSD_LOGO_URL} alt="VSD Token" width={28} height={28} className="rounded-full group-hover:opacity-80 transition-opacity"/>
+                      <span className="text-3xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.vsdPrice}</span>
+                      <span className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors ml-1">VSD</span>
+                      <span className="text-sm text-muted-foreground self-end pb-1">{tier.pricePeriod}</span>
+                    </Link>
+                  </div>
                 </div>
               </CardHeader>
-              <CardContent className="flex-grow">
+              <CardContent className="flex-grow mt-4">
                 <ul className="space-y-3">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start">
@@ -146,7 +160,7 @@ export default function PricingPage() {
          <section className="text-center mt-12">
             <h3 className="font-headline text-2xl font-semibold mb-3">What are VSD Tokens?</h3>
             <p className="text-muted-foreground mb-4 max-w-md mx-auto">
-              All plans are paid using VSD Tokens. Click below to learn more and purchase VSD Tokens.
+              VSD Tokens are a cryptocurrency used on our platform. Click below to learn more and purchase VSD Tokens to use for song submissions.
             </p>
             <Button asChild>
               <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer">

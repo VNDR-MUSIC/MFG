@@ -7,7 +7,7 @@ import { SongUploadForm } from "@/components/dashboard/SongUploadForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle } from "lucide-react";
+import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle, CreditCard } from "lucide-react";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
@@ -174,7 +174,7 @@ export default function ArtistDashboardPage() {
                     </Link>
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">Manage VSD Balance</div>
+                    <div className="text-2xl font-bold">Manage VSD Tokens</div>
                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
                       <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
                         Purchase VSD Tokens
@@ -182,14 +182,14 @@ export default function ArtistDashboardPage() {
                     </Button>
                 </CardContent>
             </Card>
-            <Card className="bg-card">
+             <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Profile</CardTitle>
-                    <UserCircle className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-sm font-medium">Payment Methods</CardTitle>
+                    <CreditCard className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold truncate" title={userName}>{userName}</div>
-                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/dashboard/artist/profile">Edit Profile</Link></Button>
+                    <div className="text-md font-semibold">Stripe / VSD Tokens</div>
+                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="#">Manage (Coming Soon)</Link></Button>
                 </CardContent>
             </Card>
         </div>
