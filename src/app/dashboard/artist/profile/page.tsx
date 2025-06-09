@@ -7,16 +7,16 @@ export default function ArtistProfilePage() {
     <AppLayout>
       <div className="space-y-8">
         <section>
-          <h1 className="font-headline text-4xl font-bold text-primary mb-2">Artist Profile</h1>
-          <p className="text-muted-foreground text-lg">Manage your profile information.</p>
+          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Artist Profile</h1>
+          <p className="text-muted-foreground text-base">Manage your profile information.</p>
         </section>
 
         <Card className="bg-card">
           <CardHeader>
-            <CardTitle>Edit Profile</CardTitle>
+            <CardTitle className="text-xl">Edit Profile</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               Profile editing functionality is coming soon. Here you will be able to update your display name, contact information, and other artist-specific details.
             </p>
             {/* Placeholder for form elements */}
@@ -26,5 +26,3 @@ export default function ArtistProfilePage() {
     </AppLayout>
   );
 }
-
-    

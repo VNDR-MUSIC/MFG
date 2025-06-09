@@ -34,15 +34,15 @@ export default function HowItWorksPage() {
     <AppLayout>
       <div className="space-y-12">
         <section className="text-center">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">How SongSmith Analytics Works</h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">How SongSmith Analytics Works</h1>
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
             Simple steps to get valuable feedback on your music or to help artists by sharing your opinion.
           </p>
         </section>
 
         <section>
-          <h2 className="font-headline text-3xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
-            <Music className="h-8 w-8 text-accent" /> For Artists
+          <h2 className="font-headline text-2xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
+            <Music className="h-7 w-7 text-accent" /> For Artists
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {artistSteps.map((step) => (
@@ -50,13 +50,13 @@ export default function HowItWorksPage() {
                 <CardHeader>
                   <div className="flex items-center gap-4">
                     <div className="p-3 bg-primary/10 rounded-full">
-                      <step.icon className="h-8 w-8 text-primary" />
+                      <step.icon className="h-7 w-7 text-primary" />
                     </div>
-                    <CardTitle className="font-headline text-xl">{step.title}</CardTitle>
+                    <CardTitle className="font-headline text-lg">{step.title}</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">{step.description}</p>
+                  <p className="text-muted-foreground text-sm">{step.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -64,8 +64,8 @@ export default function HowItWorksPage() {
         </section>
 
         <section>
-          <h2 className="font-headline text-3xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
-            <Headphones className="h-8 w-8 text-accent" /> For Listeners
+          <h2 className="font-headline text-2xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
+            <Headphones className="h-7 w-7 text-accent" /> For Listeners
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {listenerSteps.map((step) => (
@@ -73,13 +73,13 @@ export default function HowItWorksPage() {
                 <CardHeader>
                   <div className="flex items-center gap-4">
                      <div className="p-3 bg-accent/10 rounded-full">
-                      <step.icon className="h-8 w-8 text-accent" />
+                      <step.icon className="h-7 w-7 text-accent" />
                     </div>
-                    <CardTitle className="font-headline text-xl">{step.title}</CardTitle>
+                    <CardTitle className="font-headline text-lg">{step.title}</CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">{step.description}</p>
+                  <p className="text-muted-foreground text-sm">{step.description}</p>
                 </CardContent>
               </Card>
             ))}

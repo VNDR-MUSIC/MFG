@@ -77,7 +77,7 @@ export default function ListenerDashboardPage() {
     return (
       <AppLayout>
         <div className="flex justify-center items-center h-[60vh]">
-          <Loader2 className="h-16 w-16 animate-spin text-primary" />
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
         </div>
       </AppLayout>
     );
@@ -87,8 +87,8 @@ export default function ListenerDashboardPage() {
      return (
         <AppLayout>
             <div className="text-center py-10">
-                <h1 className="font-headline text-3xl font-bold text-primary mb-4">Access Denied</h1>
-                <p className="text-muted-foreground mb-6">Please log in to view the listener dashboard.</p>
+                <h1 className="font-headline text-2xl font-bold text-primary mb-4">Access Denied</h1>
+                <p className="text-muted-foreground mb-6 text-sm">Please log in to view the listener dashboard.</p>
                 <Button asChild><Link href="/login">Login</Link></Button>
             </div>
         </AppLayout>
@@ -99,9 +99,9 @@ export default function ListenerDashboardPage() {
     return (
       <AppLayout>
         <div className="flex flex-col items-center justify-center text-center py-10">
-          <AlertTriangle className="h-16 w-16 text-destructive mb-4" />
-          <h1 className="font-headline text-3xl font-bold text-destructive mb-2">Listener Access Only</h1>
-          <p className="text-muted-foreground mb-6 max-w-md">
+          <AlertTriangle className="h-12 w-12 text-destructive mb-4" />
+          <h1 className="font-headline text-2xl font-bold text-destructive mb-2">Listener Access Only</h1>
+          <p className="text-muted-foreground mb-6 max-w-md text-sm">
             This dashboard is for listeners. To review songs, please ensure you have a listener account or update your role.
           </p>
           <div className="space-x-4">
@@ -122,35 +122,35 @@ export default function ListenerDashboardPage() {
     <AppLayout>
       <div className="space-y-8">
         <section>
-          <h1 className="font-headline text-4xl font-bold text-primary mb-2">Listener Dashboard</h1>
-          <p className="text-muted-foreground text-lg">Review new music and track your feedback history.</p>
+          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Listener Dashboard</h1>
+          <p className="text-muted-foreground text-base">Review new music and track your feedback history.</p>
         </section>
 
          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Pending Invites</CardTitle>
-                    <MailCheck className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Pending Invites</CardTitle>
+                    <MailCheck className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{isLoadingInvites ? <Loader2 className="h-6 w-6 animate-spin"/> : songInvites.length}</div>
+                    <div className="text-xl font-bold">{isLoadingInvites ? <Loader2 className="h-5 w-5 animate-spin"/> : songInvites.length}</div>
                     <p className="text-xs text-muted-foreground">songs awaiting your feedback</p>
                 </CardContent>
             </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Songs Reviewed</CardTitle>
-                    <History className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Songs Reviewed</CardTitle>
+                    <History className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{reviewHistoryStatic.length}</div>
+                    <div className="text-xl font-bold">{reviewHistoryStatic.length}</div>
                     <p className="text-xs text-muted-foreground">total songs reviewed (static)</p>
                 </CardContent>
             </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Preferred Genres</CardTitle>
-                    <Music className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Preferred Genres</CardTitle>
+                    <Music className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
                     <div className="flex flex-wrap gap-1">
@@ -163,53 +163,53 @@ export default function ListenerDashboardPage() {
             </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Listener Profile</CardTitle>
-                    <UserCircle className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Listener Profile</CardTitle>
+                    <UserCircle className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold truncate" title={userName}>{userName}</div>
+                    <div className="text-xl font-bold truncate" title={userName}>{userName}</div>
                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/dashboard/listener/profile">View Profile</Link></Button>
                 </CardContent>
             </Card>
         </div>
 
         <section>
-          <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
-            <MailCheck className="h-7 w-7 mr-3 text-accent" /> Review Invites
+          <h2 className="font-headline text-2xl font-semibold mb-6 flex items-center">
+            <MailCheck className="h-6 w-6 mr-3 text-accent" /> Review Invites
           </h2>
           {isLoadingInvites ? (
              <div className="flex justify-center items-center h-40">
-              <Loader2 className="h-12 w-12 animate-spin text-primary" />
+              <Loader2 className="h-10 w-10 animate-spin text-primary" />
             </div>
           ) : songInvites.length > 0 ? (
             <div className="space-y-4">
               {songInvites.map((invite) => (
                 <Card key={invite.id} className="bg-card">
                   <CardHeader>
-                    <CardTitle className="font-headline text-xl">{invite.songTitle}</CardTitle>
-                    <CardDescription>by {invite.artistName} - Genre: {invite.genre}</CardDescription>
+                    <CardTitle className="font-headline text-lg">{invite.songTitle}</CardTitle>
+                    <CardDescription className="text-sm">by {invite.artistName} - Genre: {invite.genre}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       Submitted: {new Date(invite.submittedAt.seconds * 1000).toLocaleDateString()}
                     </p>
                   </CardContent>
                   <CardFooter>
-                    <Button disabled>Listen & Review (Coming Soon)</Button>
+                    <Button disabled size="sm">Listen & Review (Coming Soon)</Button>
                   </CardFooter>
                 </Card>
               ))}
             </div>
           ) : (
             <Card className="bg-card p-8 text-center">
-              <p className="text-muted-foreground mb-4">No pending review invites at the moment. Check back soon!</p>
+              <p className="text-muted-foreground mb-4 text-sm">No pending review invites at the moment. Check back soon!</p>
             </Card>
           )}
         </section>
 
         <section>
-          <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
-            <History className="h-7 w-7 mr-3 text-accent" /> Review History (Static Data)
+          <h2 className="font-headline text-2xl font-semibold mb-6 flex items-center">
+            <History className="h-6 w-6 mr-3 text-accent" /> Review History (Static Data)
           </h2>
           {reviewHistoryStatic.length > 0 ? (
             <div className="space-y-4">
@@ -217,10 +217,10 @@ export default function ListenerDashboardPage() {
                 <Card key={review.id} className="bg-card p-4">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="text-lg font-semibold text-foreground">{review.songTitle}</h3>
-                      <p className="text-sm text-muted-foreground">by {review.artistName}</p>
+                      <h3 className="text-base font-semibold text-foreground">{review.songTitle}</h3>
+                      <p className="text-xs text-muted-foreground">by {review.artistName}</p>
                     </div>
-                    <Badge variant="outline">Rated: {review.yourRating}/5</Badge>
+                    <Badge variant="outline" className="text-xs">Rated: {review.yourRating}/5</Badge>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">Reviewed on: {review.dateReviewed}</p>
                 </Card>
@@ -228,7 +228,7 @@ export default function ListenerDashboardPage() {
             </div>
           ) : (
              <Card className="bg-card p-8 text-center">
-              <p className="text-muted-foreground">Your review history is empty. Start reviewing songs to see them here.</p>
+              <p className="text-muted-foreground text-sm">Your review history is empty. Start reviewing songs to see them here.</p>
             </Card>
           )}
         </section>

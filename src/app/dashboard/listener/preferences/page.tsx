@@ -8,16 +8,16 @@ export default function ListenerPreferencesPage() {
     <AppLayout>
       <div className="space-y-8">
         <section>
-          <h1 className="font-headline text-4xl font-bold text-primary mb-2">Listener Preferences</h1>
-          <p className="text-muted-foreground text-lg">Manage your music genre preferences to receive relevant review invites.</p>
+          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Listener Preferences</h1>
+          <p className="text-muted-foreground text-base">Manage your music genre preferences to receive relevant review invites.</p>
         </section>
 
         <Card className="bg-card">
           <CardHeader>
-            <CardTitle>Edit Preferences</CardTitle>
+            <CardTitle className="text-xl">Edit Preferences</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground mb-4">
+            <p className="text-muted-foreground mb-4 text-sm">
               Genre selection and other preference settings will be available here soon. This will help us match you with songs you'll enjoy reviewing.
             </p>
             {/* Placeholder for genre selection form */}
@@ -28,5 +28,3 @@ export default function ListenerPreferencesPage() {
     </AppLayout>
   );
 }
-
-    

@@ -100,14 +100,14 @@ export default function HomePage() {
       <main className="flex-grow relative flex flex-col items-center text-center overflow-x-hidden"> {/* Added overflow-x-hidden */}
         {/* Hero Section */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-3xl mx-auto pt-20 pb-16 md:pt-32 md:pb-24">
-          <h1 className="font-headline text-5xl md:text-7xl font-bold text-primary mb-6 animate-fade-in-down">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold text-primary mb-6 animate-fade-in-down">
             SongSmith Analytics
           </h1>
-          <p className="text-xl md:text-2xl text-foreground mb-10 max-w-xl animate-fade-in-up">
+          <p className="text-lg md:text-xl text-foreground mb-10 max-w-xl animate-fade-in-up">
             Unlock Your Music's Potential with Data-Driven Insights and AI-Powered Feedback.
           </p>
           <Button asChild size="lg" className="animate-fade-in-up animation-delay-300 group">
-            <Link href="/signup" className="text-lg px-8 py-4">
+            <Link href="/signup" className="text-base px-8 py-3">
               Join the Beta
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -118,10 +118,10 @@ export default function HomePage() {
         <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm rounded-xl shadow-2xl my-12 md:my-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
-              <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">
                 What is a Song Focus Group?
               </h2>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
                 SongSmith Analytics connects you with real listeners to gather authentic feedback on your music. Our platform then uses AI to distill this feedback into actionable insights, helping you create better songs.
               </p>
             </div>
@@ -131,9 +131,9 @@ export default function HomePage() {
                   <CardHeader className="pb-4">
                     <div className="flex items-center gap-4 mb-3">
                       <div className="p-3 bg-primary/10 rounded-full">
-                        <step.icon className="h-7 w-7 text-primary" />
+                        <step.icon className="h-6 w-6 text-primary" />
                       </div>
-                      <CardTitle className="font-headline text-xl text-left">{step.title}</CardTitle>
+                      <CardTitle className="font-headline text-lg text-left">{step.title}</CardTitle>
                     </div>
                     <div className="aspect-video relative rounded-md overflow-hidden mb-2">
                       <Image 
@@ -146,7 +146,7 @@ export default function HomePage() {
                     </div>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <CardDescription className="text-left text-base">{step.description}</CardDescription>
+                    <CardDescription className="text-left text-sm">{step.description}</CardDescription>
                   </CardContent>
                 </Card>
               ))}
@@ -158,10 +158,10 @@ export default function HomePage() {
         <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm rounded-xl shadow-2xl my-12 md:my-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
-              <h2 className="font-headline text-4xl md:text-5xl font-bold text-accent mb-4">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold text-accent mb-4">
                 Unlock Your Music's Full Potential
               </h2>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
                 SongSmith Analytics is designed for a wide range of music creators and professionals. Discover how our platform can help you achieve your goals.
               </p>
             </div>
@@ -171,9 +171,9 @@ export default function HomePage() {
                   <CardHeader className="pb-4">
                      <div className="flex items-center gap-4 mb-3">
                         <div className="p-3 bg-accent/10 rounded-full">
-                          <useCase.icon className="h-7 w-7 text-accent" />
+                          <useCase.icon className="h-6 w-6 text-accent" />
                         </div>
-                       <CardTitle className="font-headline text-xl text-left">{useCase.title}</CardTitle>
+                       <CardTitle className="font-headline text-lg text-left">{useCase.title}</CardTitle>
                     </div>
                     <div className="aspect-video relative rounded-md overflow-hidden mb-2">
                       <Image 
@@ -186,14 +186,14 @@ export default function HomePage() {
                     </div>
                   </CardHeader>
                   <CardContent className="flex-grow">
-                    <CardDescription className="text-left text-base">{useCase.description}</CardDescription>
+                    <CardDescription className="text-left text-sm">{useCase.description}</CardDescription>
                   </CardContent>
                 </Card>
               ))}
             </div>
              <div className="text-center mt-12 md:mt-16">
                 <Button asChild size="lg" className="group">
-                    <Link href="/pricing" className="text-lg px-8 py-4">
+                    <Link href="/pricing" className="text-base px-8 py-3">
                         Explore Plans & Get Started
                         <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                     </Link>

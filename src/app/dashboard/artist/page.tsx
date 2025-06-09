@@ -97,7 +97,7 @@ export default function ArtistDashboardPage() {
     return (
       <AppLayout>
         <div className="flex justify-center items-center h-[60vh]">
-          <Loader2 className="h-16 w-16 animate-spin text-primary" />
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
         </div>
       </AppLayout>
     );
@@ -107,8 +107,8 @@ export default function ArtistDashboardPage() {
      return (
         <AppLayout>
             <div className="text-center py-10">
-                <h1 className="font-headline text-3xl font-bold text-primary mb-4">Access Denied</h1>
-                <p className="text-muted-foreground mb-6">Please log in to view the artist dashboard.</p>
+                <h1 className="font-headline text-2xl font-bold text-primary mb-4">Access Denied</h1>
+                <p className="text-muted-foreground mb-6 text-sm">Please log in to view the artist dashboard.</p>
                 <Button asChild><Link href="/login">Login</Link></Button>
             </div>
         </AppLayout>
@@ -119,9 +119,9 @@ export default function ArtistDashboardPage() {
     return (
       <AppLayout>
         <div className="flex flex-col items-center justify-center text-center py-10">
-          <AlertTriangle className="h-16 w-16 text-destructive mb-4" />
-          <h1 className="font-headline text-3xl font-bold text-destructive mb-2">Artist Access Only</h1>
-          <p className="text-muted-foreground mb-6 max-w-md">
+          <AlertTriangle className="h-12 w-12 text-destructive mb-4" />
+          <h1 className="font-headline text-2xl font-bold text-destructive mb-2">Artist Access Only</h1>
+          <p className="text-muted-foreground mb-6 max-w-md text-sm">
             This dashboard is for artists. To submit songs and view feedback, please ensure you have an artist account or upgrade your role.
           </p>
           <div className="space-x-4">
@@ -141,40 +141,40 @@ export default function ArtistDashboardPage() {
     <AppLayout>
       <div className="space-y-8">
         <section>
-          <h1 className="font-headline text-4xl font-bold text-primary mb-2">Artist Dashboard</h1>
-          <p className="text-muted-foreground text-lg">Manage your song submissions and view feedback.</p>
+          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Artist Dashboard</h1>
+          <p className="text-muted-foreground text-base">Manage your song submissions and view feedback.</p>
         </section>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Submissions</CardTitle>
-                    <ListMusic className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Total Submissions</CardTitle>
+                    <ListMusic className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{isLoadingSongs ? <Loader2 className="h-6 w-6 animate-spin" /> : songs.length}</div>
+                    <div className="text-xl font-bold">{isLoadingSongs ? <Loader2 className="h-5 w-5 animate-spin" /> : songs.length}</div>
                     <p className="text-xs text-muted-foreground">songs submitted</p>
                 </CardContent>
             </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Feedback Received</CardTitle>
-                    <MessageSquare className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Feedback Received</CardTitle>
+                    <MessageSquare className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{songs.reduce((acc, song) => acc + (song.feedbackCount || 0), 0)}</div>
+                    <div className="text-xl font-bold">{songs.reduce((acc, song) => acc + (song.feedbackCount || 0), 0)}</div>
                     <p className="text-xs text-muted-foreground">total comments across all songs</p>
                 </CardContent>
             </Card>
             <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">VSD Token Balance</CardTitle>
+                    <CardTitle className="text-xs font-medium">VSD Token Balance</CardTitle>
                      <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="group">
-                        <Image src={VSD_LOGO_URL} alt="VSD Token" width={20} height={20} className="rounded-full group-hover:opacity-80 transition-opacity"/>
+                        <Image src={VSD_LOGO_URL} alt="VSD Token" width={18} height={18} className="rounded-full group-hover:opacity-80 transition-opacity"/>
                     </Link>
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">Manage VSD Tokens</div>
+                    <div className="text-xl font-bold">Manage VSD Tokens</div>
                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
                       <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
                         Purchase VSD Tokens
@@ -184,11 +184,11 @@ export default function ArtistDashboardPage() {
             </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Payment Methods</CardTitle>
-                    <CreditCard className="h-5 w-5 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Payment Methods</CardTitle>
+                    <CreditCard className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-md font-semibold">Stripe / VSD Tokens</div>
+                    <div className="text-sm font-semibold">Stripe / VSD Tokens</div>
                      <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="#">Manage (Coming Soon)</Link></Button>
                 </CardContent>
             </Card>
@@ -199,20 +199,20 @@ export default function ArtistDashboardPage() {
         </section>
 
         <section>
-          <h2 className="font-headline text-3xl font-semibold mb-6">Your Submitted Songs</h2>
+          <h2 className="font-headline text-2xl font-semibold mb-6">Your Submitted Songs</h2>
           {isLoadingSongs ? (
             <div className="flex justify-center items-center h-40">
-              <Loader2 className="h-12 w-12 animate-spin text-primary" />
+              <Loader2 className="h-10 w-10 animate-spin text-primary" />
             </div>
           ) : songs.length > 0 ? (
             <div className="space-y-4">
               {songs.map((song) => (
                 <Card key={song.id} className="bg-card flex flex-col md:flex-row justify-between items-start md:items-center p-4 gap-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">{song.songTitle}</h3>
-                     <p className="text-sm text-muted-foreground">Genre: {song.genre}</p>
-                    <p className="text-sm text-muted-foreground">Status: <span className={`font-medium ${getStatusClassName(song.status)}`}>{song.status}</span></p>
-                    <p className="text-sm text-muted-foreground">Feedback: {getFeedbackSummary(song)}</p>
+                    <h3 className="text-lg font-semibold text-foreground">{song.songTitle}</h3>
+                     <p className="text-xs text-muted-foreground">Genre: {song.genre}</p>
+                    <p className="text-xs text-muted-foreground">Status: <span className={`font-medium ${getStatusClassName(song.status)}`}>{song.status}</span></p>
+                    <p className="text-xs text-muted-foreground">Feedback: {getFeedbackSummary(song)}</p>
                     <p className="text-xs text-muted-foreground">Submitted: {new Date(song.submittedAt.seconds * 1000).toLocaleDateString()}</p>
                   </div>
                   <div className="flex gap-2 mt-2 md:mt-0 self-start md:self-center">
@@ -224,7 +224,7 @@ export default function ArtistDashboardPage() {
             </div>
           ) : (
             <Card className="bg-card p-8 text-center">
-              <p className="text-muted-foreground mb-4">You haven&apos;t submitted any songs yet.</p>
+              <p className="text-muted-foreground mb-4 text-sm">You haven&apos;t submitted any songs yet.</p>
               <Button onClick={() => document.getElementById('songTitle')?.focus()}>Submit Your First Song</Button>
             </Card>
           )}

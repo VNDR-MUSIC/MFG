@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -49,21 +50,21 @@ export default function AiSummaryPage() {
     <AppLayout>
       <div className="max-w-2xl mx-auto space-y-8">
         <section className="text-center">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4 flex items-center justify-center gap-3">
-            <Sparkles className="h-10 w-10" /> AI Feedback Summarizer
+          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4 flex items-center justify-center gap-3">
+            <Sparkles className="h-8 w-8" /> AI Feedback Summarizer
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground">
+          <p className="text-base md:text-lg text-muted-foreground">
             Paste your collected focus group feedback and let our AI provide a concise summary.
           </p>
         </section>
 
         <Card className="bg-card shadow-xl">
           <CardHeader>
-            <CardTitle className="font-headline text-2xl">Enter Feedback Details</CardTitle>
+            <CardTitle className="font-headline text-xl">Enter Feedback Details</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6" id="ai-summary-form">
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="songTitle">Song Title</Label>
                 <Input
                   id="songTitle"
@@ -75,7 +76,7 @@ export default function AiSummaryPage() {
                   disabled={isLoading}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="feedbackText">Focus Group Feedback</Label>
                 <Textarea
                   id="feedbackText"
@@ -93,7 +94,7 @@ export default function AiSummaryPage() {
             <Button
               type="submit"
               form="ai-summary-form"
-              className="w-full text-lg py-3"
+              className="w-full text-base py-3"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -121,11 +122,11 @@ export default function AiSummaryPage() {
         {summary && (
           <Card className="bg-card shadow-xl">
             <CardHeader>
-              <CardTitle className="font-headline text-2xl">AI Generated Summary</CardTitle>
+              <CardTitle className="font-headline text-xl">AI Generated Summary</CardTitle>
               <CardDescription>For song: "{songTitle}"</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="prose prose-invert max-w-none text-foreground whitespace-pre-wrap">
+              <div className="prose prose-invert max-w-none text-foreground whitespace-pre-wrap text-sm">
                 <p>{summary.summary}</p>
               </div>
             </CardContent>

@@ -123,20 +123,20 @@ export function SongUploadForm() {
   return (
     <Card className="w-full max-w-2xl mx-auto bg-card shadow-xl">
       <CardHeader>
-        <CardTitle className="font-headline text-3xl flex items-center">
-          <UploadCloud className="h-8 w-8 mr-3 text-primary" />
+        <CardTitle className="font-headline text-2xl flex items-center">
+          <UploadCloud className="h-7 w-7 mr-3 text-primary" />
           Submit Your Song
         </CardTitle>
-        <CardDescription>
+        <CardDescription className="text-sm">
           Upload your track (MP3 or WAV, max 10MB) and provide details to get valuable feedback. Payments are made using VSD Tokens.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6" id="song-upload-form">
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="songTitle">Song Title</Label>
             <div className="relative">
-              <Music className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Music className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 id="songTitle"
                 type="text"
@@ -144,18 +144,18 @@ export function SongUploadForm() {
                 value={songTitle}
                 onChange={(e) => setSongTitle(e.target.value)}
                 required
-                className="pl-10"
+                className="pl-9"
                 disabled={isLoading}
               />
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="genre">Genre</Label>
             <div className="relative">
-              <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                <Select onValueChange={setGenre} value={genre} disabled={isLoading}>
-                <SelectTrigger id="genre" className="pl-10">
+                <SelectTrigger id="genre" className="pl-9">
                   <SelectValue placeholder="Select genre" />
                 </SelectTrigger>
                 <SelectContent>
@@ -167,7 +167,7 @@ export function SongUploadForm() {
             </div>
           </div>
           
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="songFile">Song File (MP3, WAV - Max 10MB)</Label>
             <Input
               id="songFile"
@@ -178,26 +178,26 @@ export function SongUploadForm() {
               className="file:text-primary file:font-semibold file:bg-primary/10 hover:file:bg-primary/20 file:rounded-md file:border-0"
               disabled={isLoading}
             />
-            {songFile && <p className="text-sm text-muted-foreground mt-1">Selected: {songFile.name}</p>}
+            {songFile && <p className="text-xs text-muted-foreground mt-1">Selected: {songFile.name}</p>}
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="lyrics">Lyrics (Optional)</Label>
             <div className="relative">
-              <Type className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
+              <Type className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Textarea
                 id="lyrics"
                 placeholder="Paste your song lyrics here..."
                 value={lyrics}
                 onChange={(e) => setLyrics(e.target.value)}
                 rows={6}
-                className="pl-10"
+                className="pl-9"
                 disabled={isLoading}
               />
             </div>
           </div>
 
-           <div className="space-y-2">
+           <div className="space-y-1.5">
             <Label htmlFor="tier">Feedback Tier (Paid with VSD Tokens)</Label>
             <Select onValueChange={setTier} value={tier} required disabled={isLoading}>
               <SelectTrigger id="tier">
@@ -228,7 +228,7 @@ export function SongUploadForm() {
         <Button 
             type="submit" 
             form="song-upload-form" 
-            className="w-full text-lg py-3" 
+            className="w-full text-base py-3" 
             disabled={isLoading || !currentUser}
         >
           {isLoading ? (

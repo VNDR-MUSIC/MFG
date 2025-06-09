@@ -1,3 +1,4 @@
+
 import { AppLayout } from "@/components/layout/AppLayout";
 import {
   Accordion,
@@ -47,10 +48,10 @@ export default function FaqPage() {
     <AppLayout>
       <div className="max-w-3xl mx-auto">
         <section className="text-center mb-12">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4 flex items-center justify-center gap-3">
-             <HelpCircle className="h-10 w-10" /> Frequently Asked Questions
+          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4 flex items-center justify-center gap-3">
+             <HelpCircle className="h-8 w-8" /> Frequently Asked Questions
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground">
+          <p className="text-base md:text-lg text-muted-foreground">
             Find answers to common questions about SongSmith Analytics services and platform.
           </p>
         </section>
@@ -58,10 +59,10 @@ export default function FaqPage() {
         <Accordion type="single" collapsible className="w-full">
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`} className="border-b-border/50">
-              <AccordionTrigger className="text-left font-headline text-lg hover:no-underline hover:text-primary py-6">
+              <AccordionTrigger className="text-left font-headline text-base hover:no-underline hover:text-primary py-5">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground pb-6 text-base">
+              <AccordionContent className="text-muted-foreground pb-5 text-sm">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>
@@ -69,8 +70,8 @@ export default function FaqPage() {
         </Accordion>
 
         <section className="mt-16 text-center">
-            <h2 className="font-headline text-2xl font-semibold mb-3">Still have questions?</h2>
-            <p className="text-muted-foreground">If you can't find the answer you're looking for, feel free to <a href="/contact" className="text-primary hover:underline">contact our support team</a>.</p>
+            <h2 className="font-headline text-xl font-semibold mb-3">Still have questions?</h2>
+            <p className="text-muted-foreground text-sm">If you can't find the answer you're looking for, feel free to <a href="/contact" className="text-primary hover:underline">contact our support team</a>.</p>
         </section>
       </div>
     </AppLayout>

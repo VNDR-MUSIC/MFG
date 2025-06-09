@@ -69,12 +69,12 @@ export default function ContactPage() {
     <AppLayout>
       <div className="grid md:grid-cols-2 gap-12 items-start">
         <div className="space-y-6">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary">Get in Touch</h1>
-          <p className="text-lg text-muted-foreground">
+          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary">Get in Touch</h1>
+          <p className="text-base text-muted-foreground">
             Have questions about our services, partnerships, or just want to say hello? 
             Fill out the form, and our team will get back to you as soon as possible.
           </p>
-          <div className="space-y-4 text-muted-foreground">
+          <div className="space-y-3 text-muted-foreground text-sm">
             <p><strong>Support Hours:</strong> Monday - Friday, 9 AM - 5 PM (EST)</p>
             <p><strong>Email:</strong> <a href="mailto:support@songsmithanalytics.com" className="text-primary hover:underline">support@songsmithanalytics.com</a></p>
             <p>For frequently asked questions, please visit our <a href="/faq" className="text-primary hover:underline">FAQ page</a>.</p>
@@ -92,32 +92,32 @@ export default function ContactPage() {
 
         <Card className="bg-card shadow-xl">
           <CardHeader>
-            <CardTitle className="font-headline text-3xl">Send Us a Message</CardTitle>
+            <CardTitle className="font-headline text-2xl">Send Us a Message</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6" id="contact-form">
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="name">Full Name</Label>
                  <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="name" type="text" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} required className="pl-10" disabled={isLoading}/>
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="name" type="text" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} required className="pl-9" disabled={isLoading}/>
                 </div>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="email">Email Address</Label>
                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="pl-10" disabled={isLoading}/>
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="pl-9" disabled={isLoading}/>
                 </div>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="subject">Subject</Label>
                  <div className="relative">
-                    <MessageSquare className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="subject" type="text" placeholder="e.g., Question about Premium Plan" value={subject} onChange={(e) => setSubject(e.target.value)} required className="pl-10" disabled={isLoading}/>
+                    <MessageSquare className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="subject" type="text" placeholder="e.g., Question about Premium Plan" value={subject} onChange={(e) => setSubject(e.target.value)} required className="pl-9" disabled={isLoading}/>
                 </div>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="message">Message</Label>
                 <Textarea
                   id="message"
@@ -132,7 +132,7 @@ export default function ContactPage() {
             </form>
           </CardContent>
           <CardFooter>
-             <Button type="submit" form="contact-form" className="w-full text-lg py-3" disabled={isLoading}>
+             <Button type="submit" form="contact-form" className="w-full text-base py-3" disabled={isLoading}>
                 {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
