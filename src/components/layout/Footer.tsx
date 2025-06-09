@@ -9,15 +9,18 @@ import { auth } from '@/lib/firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import Image from 'next/image';
 
 // --- DEVELOPMENT ONLY: DEV LOGIN ---
 // IMPORTANT: Replace these with your actual dev account credentials.
 // This account MUST exist in your Firebase Authentication.
-const ACTUAL_DEV_EMAIL = 'support@vndrmusic.com'; // User has changed this
-const ACTUAL_DEV_PASSWORD = 'Vainn7777!'; // User has changed this
-const PLACEHOLDER_DEV_EMAIL = 'dev@example.com'; // Original placeholder
-const PLACEHOLDER_DEV_PASSWORD = 'password123'; // Original placeholder
+const ACTUAL_DEV_EMAIL = 'support@vndrmusic.com'; 
+const ACTUAL_DEV_PASSWORD = 'Vainn7777!'; 
+const PLACEHOLDER_DEV_EMAIL = 'dev@example.com'; 
+const PLACEHOLDER_DEV_PASSWORD = 'password123'; 
 // --- END DEVELOPMENT ONLY ---
+
+const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -29,11 +32,18 @@ export function Footer() {
         toast({ title: "Error", description: "Dev login is only available in development mode.", variant: "destructive" });
         return;
     }
-    // Check if the configured credentials are still the original placeholders
-    if (!ACTUAL_DEV_EMAIL || !ACTUAL_DEV_PASSWORD || ACTUAL_DEV_EMAIL === PLACEHOLDER_DEV_EMAIL || ACTUAL_DEV_PASSWORD === PLACEHOLDER_DEV_PASSWORD) {
+    
+    const isUsingPlaceholderCredentials = 
+      !ACTUAL_DEV_EMAIL || 
+      !ACTUAL_DEV_PASSWORD || 
+      ACTUAL_DEV_EMAIL === '' || // Check for empty string
+      ACTUAL_DEV_EMAIL.toLowerCase() === PLACEHOLDER_DEV_EMAIL.toLowerCase() || 
+      ACTUAL_DEV_PASSWORD === PLACEHOLDER_DEV_PASSWORD;
+
+    if (isUsingPlaceholderCredentials) {
         toast({
             title: "Dev Login Not Configured",
-            description: "Please update placeholder developer credentials in Footer.tsx with your actual Firebase dev account.",
+            description: `Please update ACTUAL_DEV_EMAIL (currently: '${ACTUAL_DEV_EMAIL || 'not set'}') and ACTUAL_DEV_PASSWORD in Footer.tsx with your actual Firebase dev account.`,
             variant: "destructive",
             duration: 7000,
         });
@@ -42,7 +52,7 @@ export function Footer() {
     try {
       await signInWithEmailAndPassword(auth, ACTUAL_DEV_EMAIL, ACTUAL_DEV_PASSWORD);
       toast({ title: "Dev Login Success", description: `Logged in as ${ACTUAL_DEV_EMAIL}.` });
-      router.push('/dashboard/artist'); // Or any other desired redirect
+      router.push('/dashboard/artist'); 
     } catch (error: any) {
       toast({
         title: "Dev Login Failed",
@@ -105,6 +115,10 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
+          <div className="mb-4 flex flex-col items-center justify-center space-y-2">
+            <Image src={VSD_LOGO_URL} alt="VSD Network Logo" width={32} height={32} className="rounded-full" />
+            <p className="text-xs">Powered by: VSD Network</p>
+          </div>
           <p>&copy; {currentYear} SongSmith Analytics. All rights reserved.</p>
           {process.env.NODE_ENV === 'development' && (
             <div className="mt-4">
