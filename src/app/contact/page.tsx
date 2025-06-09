@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useState } from "react";
 import { Mail, User, MessageSquare, Loader2 } from "lucide-react";
 import Image from "next/image";
@@ -148,5 +148,3 @@ export default function ContactPage() {
     </AppLayout>
   );
 }
-
-    

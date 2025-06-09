@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Logo } from './Logo';
-import { Button } from '@/components/ui/button'; // Added for potential styling, but using a simple button/text
+import { Button } from '@/components/ui/button';
 import { auth } from '@/lib/firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
@@ -13,8 +13,10 @@ import { useToast } from '@/hooks/use-toast';
 // --- DEVELOPMENT ONLY: DEV LOGIN ---
 // IMPORTANT: Replace these with your actual dev account credentials.
 // This account MUST exist in your Firebase Authentication.
-const DEV_EMAIL = 'support@vndrmusic.com';
-const DEV_PASSWORD = 'Vainn7777!'; 
+const ACTUAL_DEV_EMAIL = 'support@vndrmusic.com'; // User has changed this
+const ACTUAL_DEV_PASSWORD = 'Vainn7777!'; // User has changed this
+const PLACEHOLDER_DEV_EMAIL = 'dev@example.com'; // Original placeholder
+const PLACEHOLDER_DEV_PASSWORD = 'password123'; // Original placeholder
 // --- END DEVELOPMENT ONLY ---
 
 export function Footer() {
@@ -23,28 +25,28 @@ export function Footer() {
   const { toast } = useToast();
 
   const handleDevLogin = async () => {
-    // This check is redundant if the button is only rendered in dev, but good for safety.
     if (process.env.NODE_ENV !== 'development') {
         toast({ title: "Error", description: "Dev login is only available in development mode.", variant: "destructive" });
         return;
     }
-    if (!DEV_EMAIL || !DEV_PASSWORD || DEV_EMAIL === 'dev@example.com') {
-        toast({ 
-            title: "Dev Login Not Configured", 
-            description: "Please configure actual developer credentials in Footer.tsx.", 
+    // Check if the configured credentials are still the original placeholders
+    if (!ACTUAL_DEV_EMAIL || !ACTUAL_DEV_PASSWORD || ACTUAL_DEV_EMAIL === PLACEHOLDER_DEV_EMAIL || ACTUAL_DEV_PASSWORD === PLACEHOLDER_DEV_PASSWORD) {
+        toast({
+            title: "Dev Login Not Configured",
+            description: "Please update placeholder developer credentials in Footer.tsx with your actual Firebase dev account.",
             variant: "destructive",
-            duration: 5000,
+            duration: 7000,
         });
         return;
     }
     try {
-      await signInWithEmailAndPassword(auth, DEV_EMAIL, DEV_PASSWORD);
-      toast({ title: "Dev Login Success", description: `Logged in as ${DEV_EMAIL}.` });
-      router.push('/dashboard/artist');
+      await signInWithEmailAndPassword(auth, ACTUAL_DEV_EMAIL, ACTUAL_DEV_PASSWORD);
+      toast({ title: "Dev Login Success", description: `Logged in as ${ACTUAL_DEV_EMAIL}.` });
+      router.push('/dashboard/artist'); // Or any other desired redirect
     } catch (error: any) {
-      toast({ 
-        title: "Dev Login Failed", 
-        description: `Ensure dev account (${DEV_EMAIL}) exists and credentials are correct. ${error.message}`, 
+      toast({
+        title: "Dev Login Failed",
+        description: `Ensure dev account (${ACTUAL_DEV_EMAIL}) exists and credentials in Footer.tsx are correct. ${error.message}`,
         variant: "destructive",
         duration: 7000,
       });
@@ -109,12 +111,12 @@ export function Footer() {
               <button
                 onClick={handleDevLogin}
                 className="text-xs text-muted-foreground hover:text-primary transition-colors underline"
-                title={`Login as ${DEV_EMAIL} (DEV ONLY - Ensure this account is configured and exists in Firebase Auth)`}
+                title={`Login as ${ACTUAL_DEV_EMAIL} (DEV ONLY - Ensure this account is configured in Footer.tsx and Firebase Auth)`}
               >
                 Dev Quick Login
               </button>
               <p className="text-xs text-muted-foreground/70 mt-1">
-                (Note: Replace placeholder credentials in Footer.tsx with your actual dev account.)
+                (Note: Ensure configured credentials in Footer.tsx match your Firebase dev account.)
               </p>
             </div>
           )}
