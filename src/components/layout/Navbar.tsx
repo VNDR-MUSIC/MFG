@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -25,22 +25,31 @@ const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
   </>
 );
 
-const LoggedInLinks = ({ handleLogout, mobile }: { handleLogout: () => void; mobile?: boolean }) => (
-  <>
-    <NavLinkItem href="/dashboard/artist" label="Dashboard" icon={LayoutDashboard} mobile={mobile} />
-    <Button
-      variant={mobile ? 'ghost' : 'ghost'}
-      onClick={handleLogout}
-      className={cn(
-        "justify-start w-full md:w-auto text-base",
-        mobile && "text-foreground hover:bg-accent/10"
-      )}
-    >
-      <LogOut className="mr-2 h-5 w-5" />
-      Logout
-    </Button>
-  </>
-);
+const LoggedInLinks = ({ handleLogout, mobile, userRole }: { handleLogout: () => void; mobile?: boolean; userRole: string | null }) => {
+  let dashboardHref = '/dashboard/neutral'; // Default for neutral or unknown role
+  if (userRole === 'artist') {
+    dashboardHref = '/dashboard/artist';
+  } else if (userRole === 'listener') {
+    dashboardHref = '/dashboard/listener';
+  }
+
+  return (
+    <>
+      <NavLinkItem href={dashboardHref} label="Dashboard" icon={LayoutDashboard} mobile={mobile} />
+      <Button
+        variant={mobile ? 'ghost' : 'ghost'}
+        onClick={handleLogout}
+        className={cn(
+          "justify-start w-full md:w-auto text-base",
+          mobile && "text-foreground hover:bg-accent/10"
+        )}
+      >
+        <LogOut className="mr-2 h-5 w-5" />
+        Logout
+      </Button>
+    </>
+  );
+};
 
 const NavLinkItem = ({ href, label, icon: Icon, primary = false, mobile = false, onClick }: { href: string; label: string; icon: React.ElementType; primary?: boolean; mobile?: boolean; onClick?: () => void; }) => {
   const pathname = usePathname();
@@ -68,7 +77,7 @@ const NavLinkItem = ({ href, label, icon: Icon, primary = false, mobile = false,
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
-  const { currentUser, logout, loading } = useAuth();
+  const { currentUser, userRole, logout, loading } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -107,7 +116,7 @@ export function Navbar() {
             <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
           ))}
           <div className="w-px h-6 bg-border mx-2"></div>
-          {currentUser ? <LoggedInLinks handleLogout={handleLogout} /> : <LoggedOutLinks />}
+          {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
         </nav>
         <div className="md:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -126,7 +135,7 @@ export function Navbar() {
                   <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
                 ))}
                 <hr className="my-4 border-border" />
-                {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} /> : <LoggedOutLinks mobile={true} />}
+                {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
               </div>
             </SheetContent>
           </Sheet>

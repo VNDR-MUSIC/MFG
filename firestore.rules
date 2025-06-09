@@ -6,51 +6,34 @@ service cloud.firestore {
 
     // Users collection
     match /users/{userId} {
-      // Allow users to create their own document (e.g., on signup)
-      allow create: if request.auth.uid == userId;
-      // Allow users to read and update their own document
+      // Users can create their own document upon signup
+      // Users can read their own document
+      // Users can update their own document (e.g., display name, role - role updates might need more restriction)
       allow read, update: if request.auth.uid == userId;
-      // Disallow delete for now, can be added later if needed
-      allow delete: if false; 
+      // Allow creation if the UID matches and the document doesn't exist yet (or if merging fields during auth)
+      allow create: if request.auth.uid == userId; 
     }
 
     // Songs collection
     match /songs/{songId} {
-      // Allow authenticated users to create songs,
-      // but only if they are setting their own uid as the artistId
-      // and providing necessary fields.
-      allow create: if request.auth != null 
-                    && request.resource.data.artistId == request.auth.uid
-                    && request.resource.data.songTitle is string
-                    && request.resource.data.songFileUrl is string
-                    && request.resource.data.genre is string
-                    && request.resource.data.tier is string
-                    && request.resource.data.status == "submitted"
-                    && request.resource.data.feedbackCount == 0
-                    && request.resource.data.submittedAt == request.time;
+      // Any authenticated user can read songs (for browsing by neutral users, listeners, etc.)
+      allow read: if request.auth != null;
 
-      // Allow users to read or update songs only if their uid matches the artistId
-      allow read: if request.auth != null; // Allow any authenticated user to read songs
-      allow update: if request.auth.uid == resource.data.artistId;
+      // Only users with the 'artist' role can create songs, and must set themselves as artistId
+      allow create: if request.auth.uid == request.resource.data.artistId &&
+                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'artist';
       
-      // Disallow delete for now, can be added later with stricter conditions (e.g., only if no feedback)
-      allow delete: if false; 
+      // Only the original artist (with 'artist' role) can update or delete their songs
+      allow update, delete: if request.auth.uid == resource.data.artistId &&
+                               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'artist';
     }
 
-    // Contact Submissions collection
-    match /contactSubmissions/{docId} {
-      allow create: if request.auth != null // Allow authenticated users to submit
-                    && request.resource.data.name is string
-                    && request.resource.data.email is string
-                    && request.resource.data.subject is string
-                    && request.resource.data.message is string
-                    && request.resource.data.submittedAt == request.time;
-      // Add admin read/delete rules later if needed, for now:
-      allow read, update, delete: if false;
+    // ContactSubmissions collection
+    match /contactSubmissions/{submissionId} {
+        // Allow any authenticated user to create a contact submission
+        allow create: if request.auth != null;
+        // Optionally, restrict read/list/delete to admin roles in a real app
+        allow read, list, update, delete: if false; // Example: No public read/write after creation
     }
-
-    // Add rules for other collections (e.g., feedback, reviewAssignments) as they are implemented
   }
 }
-
-    

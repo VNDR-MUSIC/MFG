@@ -7,7 +7,7 @@ import { SongUploadForm } from "@/components/dashboard/SongUploadForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ListMusic, MessageSquare, DollarSign, UserCircle, Loader2 } from "lucide-react";
+import { ListMusic, MessageSquare, DollarSign, UserCircle, Loader2, AlertTriangle } from "lucide-react";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
@@ -23,14 +23,14 @@ interface Song {
 }
 
 export default function ArtistDashboardPage() {
-  const { currentUser } = useAuth();
+  const { currentUser, userRole, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const [songs, setSongs] = useState<Song[]>([]);
   const [isLoadingSongs, setIsLoadingSongs] = useState(true);
   const [userName, setUserName] = useState('Your Name');
 
   useEffect(() => {
-    if (currentUser) {
+    if (currentUser && userRole === 'artist') {
       setUserName(currentUser.displayName || currentUser.email || 'Your Name');
       const fetchSongs = async () => {
         setIsLoadingSongs(true);
@@ -59,14 +59,14 @@ export default function ArtistDashboardPage() {
         }
       };
       fetchSongs();
-    } else {
+    } else if (!authLoading && userRole !== 'artist') {
       setIsLoadingSongs(false);
-       // Optionally redirect or show a message if no user is logged in
+    } else if (!currentUser && !authLoading) {
+        setIsLoadingSongs(false);
     }
-  }, [currentUser, toast]);
+  }, [currentUser, userRole, authLoading, toast]);
 
   const getFeedbackSummary = (song: Song) => {
-    // This is a placeholder. In a real app, you'd fetch actual feedback counts or summaries.
     if (song.status === "Feedback Received" && song.feedbackCount > 0) {
         return `${song.feedbackCount} comments`;
     }
@@ -79,16 +79,59 @@ export default function ArtistDashboardPage() {
   const getStatusClassName = (status: string) => {
     switch (status.toLowerCase()) {
       case 'feedback received':
-        return 'text-primary'; // Magenta
+        return 'text-primary'; 
       case 'submitted':
-        return 'text-accent'; // Violet
+        return 'text-accent'; 
       case 'under review':
-        return 'text-foreground'; // Default text color, more prominent than muted
+        return 'text-foreground'; 
       default:
         return 'text-muted-foreground';
     }
   }
 
+  if (authLoading) {
+    return (
+      <AppLayout>
+        <div className="flex justify-center items-center h-[60vh]">
+          <Loader2 className="h-16 w-16 animate-spin text-primary" />
+        </div>
+      </AppLayout>
+    );
+  }
+
+  if (!currentUser) {
+     return (
+        <AppLayout>
+            <div className="text-center py-10">
+                <h1 className="font-headline text-3xl font-bold text-primary mb-4">Access Denied</h1>
+                <p className="text-muted-foreground mb-6">Please log in to view the artist dashboard.</p>
+                <Button asChild><Link href="/login">Login</Link></Button>
+            </div>
+        </AppLayout>
+     )
+  }
+
+  if (userRole !== 'artist') {
+    return (
+      <AppLayout>
+        <div className="flex flex-col items-center justify-center text-center py-10">
+          <AlertTriangle className="h-16 w-16 text-destructive mb-4" />
+          <h1 className="font-headline text-3xl font-bold text-destructive mb-2">Artist Access Only</h1>
+          <p className="text-muted-foreground mb-6 max-w-md">
+            This dashboard is for artists. To submit songs and view feedback, please ensure you have an artist account or upgrade your role.
+          </p>
+          <div className="space-x-4">
+            <Button asChild variant="outline">
+              <Link href="/dashboard/neutral">Back to Main Dashboard</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/pricing">Become an Artist</Link>
+            </Button>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  }
 
   return (
     <AppLayout>
@@ -115,7 +158,6 @@ export default function ArtistDashboardPage() {
                     <MessageSquare className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    {/* This needs actual data aggregation */}
                     <div className="text-2xl font-bold">{songs.reduce((acc, song) => acc + (song.feedbackCount || 0), 0)}</div>
                     <p className="text-xs text-muted-foreground">total comments across all songs</p>
                 </CardContent>
@@ -126,7 +168,6 @@ export default function ArtistDashboardPage() {
                     <DollarSign className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    {/* Placeholder - needs integration with a credit system */}
                     <div className="text-2xl font-bold">$25.00</div>
                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/pricing">Add Credits</Link></Button>
                 </CardContent>

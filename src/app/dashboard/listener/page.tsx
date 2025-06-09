@@ -6,7 +6,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MailCheck, History, Music, UserCircle, Settings, Loader2 } from "lucide-react";
+import { MailCheck, History, Music, UserCircle, Settings, Loader2, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
@@ -16,9 +16,9 @@ import { useToast } from '@/hooks/use-toast';
 interface SongInvite {
   id: string;
   songTitle: string;
-  artistName: string; // This would ideally come from a join or user profile lookup
+  artistName: string;
   genre: string;
-  submittedAt: Timestamp; // Or a specific invite due date
+  submittedAt: Timestamp;
 }
 
 const reviewHistoryStatic = [
@@ -27,29 +27,28 @@ const reviewHistoryStatic = [
 ];
 
 export default function ListenerDashboardPage() {
-  const { currentUser } = useAuth();
+  const { currentUser, userRole, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const [songInvites, setSongInvites] = useState<SongInvite[]>([]);
   const [isLoadingInvites, setIsLoadingInvites] = useState(true);
-  const [userName, setUserName] = useState('Listener Name'); // Placeholder
+  const [userName, setUserName] = useState('Listener Name'); 
 
   useEffect(() => {
-    if (currentUser) {
+    if (currentUser && userRole === 'listener') {
       setUserName(currentUser.displayName || currentUser.email || 'Listener Name');
       
       const fetchSongInvites = async () => {
         setIsLoadingInvites(true);
         try {
-          // Simplified: Fetch all songs. A real system would have specific invites.
           const songsCollectionRef = collection(db, "songs");
-          const q = query(songsCollectionRef, orderBy("submittedAt", "desc"));
+          const q = query(songsCollectionRef, orderBy("submittedAt", "desc")); // Simplified for now
           const querySnapshot = await getDocs(q);
           const fetchedSongs = querySnapshot.docs.map(doc => {
             const data = doc.data();
             return {
               id: doc.id,
               songTitle: data.songTitle,
-              artistName: data.artistDisplayName || 'Unknown Artist', // Use field from song document
+              artistName: data.artistDisplayName || 'Unknown Artist',
               genre: data.genre,
               submittedAt: data.submittedAt,
             } as SongInvite;
@@ -67,10 +66,57 @@ export default function ListenerDashboardPage() {
         }
       };
       fetchSongInvites();
-    } else {
-      setIsLoadingInvites(false);
+    } else if (!authLoading && userRole !== 'listener') {
+        setIsLoadingInvites(false);
+    } else if (!currentUser && !authLoading) {
+        setIsLoadingInvites(false);
     }
-  }, [currentUser, toast]);
+  }, [currentUser, userRole, authLoading, toast]);
+
+  if (authLoading) {
+    return (
+      <AppLayout>
+        <div className="flex justify-center items-center h-[60vh]">
+          <Loader2 className="h-16 w-16 animate-spin text-primary" />
+        </div>
+      </AppLayout>
+    );
+  }
+
+  if (!currentUser) {
+     return (
+        <AppLayout>
+            <div className="text-center py-10">
+                <h1 className="font-headline text-3xl font-bold text-primary mb-4">Access Denied</h1>
+                <p className="text-muted-foreground mb-6">Please log in to view the listener dashboard.</p>
+                <Button asChild><Link href="/login">Login</Link></Button>
+            </div>
+        </AppLayout>
+     )
+  }
+  
+  if (userRole !== 'listener') {
+    return (
+      <AppLayout>
+        <div className="flex flex-col items-center justify-center text-center py-10">
+          <AlertTriangle className="h-16 w-16 text-destructive mb-4" />
+          <h1 className="font-headline text-3xl font-bold text-destructive mb-2">Listener Access Only</h1>
+          <p className="text-muted-foreground mb-6 max-w-md">
+            This dashboard is for listeners. To review songs, please ensure you have a listener account or update your role.
+          </p>
+          <div className="space-x-4">
+            <Button asChild variant="outline">
+              <Link href="/dashboard/neutral">Back to Main Dashboard</Link>
+            </Button>
+             {/* This link would ideally go to a page to "Become a Listener" */}
+            <Button asChild>
+              <Link href="/dashboard/listener/preferences">Update Preferences</Link>
+            </Button>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  }
 
   return (
     <AppLayout>
@@ -126,7 +172,6 @@ export default function ListenerDashboardPage() {
                 </CardContent>
             </Card>
         </div>
-
 
         <section>
           <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
@@ -191,5 +236,3 @@ export default function ListenerDashboardPage() {
     </AppLayout>
   );
 }
-
-    
