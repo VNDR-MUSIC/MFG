@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,8 +14,8 @@
     --popover: 280 3% 18%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 327 100% 44%; /* Magenta #E0007F */
-    --primary-foreground: 0 0% 100%;
+    --primary: 51 100% 50%; /* Gold #FFD700 */
+    --primary-foreground: 0 0% 15%; /* Dark Gray for contrast on Gold */
 
     --secondary: 280 3% 22%;
     --secondary-foreground: 0 0% 98%;
@@ -30,7 +31,7 @@
 
     --border: 280 3% 25%;
     --input: 280 3% 25%;
-    --ring: 327 100% 44%; /* Magenta for focus rings */
+    --ring: 51 100% 50%; /* Gold for focus rings */
 
     --radius: 0.5rem;
 
@@ -42,12 +43,12 @@
 
     --sidebar-background: 280 3% 12%; /* Darker for sidebar if needed */
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 327 100% 44%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 51 100% 50%; /* Gold */
+    --sidebar-primary-foreground: 0 0% 15%; /* Dark Gray */
     --sidebar-accent: 51 100% 50%; /* Gold #FFD700 */
     --sidebar-accent-foreground: 0 0% 15%; /* Dark Gray for contrast on Gold */
     --sidebar-border: 280 3% 25%;
-    --sidebar-ring: 327 100% 44%;
+    --sidebar-ring: 51 100% 50%; /* Gold */
   }
 
   .dark {
@@ -60,8 +61,8 @@
     --popover: 280 3% 18%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 327 100% 44%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 51 100% 50%; /* Gold */
+    --primary-foreground: 0 0% 15%; /* Dark Gray */
 
     --secondary: 280 3% 22%;
     --secondary-foreground: 0 0% 98%;
@@ -77,7 +78,7 @@
 
     --border: 280 3% 25%;
     --input: 280 3% 25%;
-    --ring: 327 100% 44%;
+    --ring: 51 100% 50%; /* Gold */
     
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -87,12 +88,12 @@
 
     --sidebar-background: 280 3% 12%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 327 100% 44%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 51 100% 50%; /* Gold */
+    --sidebar-primary-foreground: 0 0% 15%; /* Dark Gray */
     --sidebar-accent: 51 100% 50%; /* Gold #FFD700 */
     --sidebar-accent-foreground: 0 0% 15%; /* Dark Gray for contrast on Gold */
     --sidebar-border: 280 3% 25%;
-    --sidebar-ring: 327 100% 44%;
+    --sidebar-ring: 51 100% 50%; /* Gold */
   }
 }
 
