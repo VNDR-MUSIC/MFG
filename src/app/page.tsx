@@ -97,7 +97,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow relative flex flex-col items-center justify-center text-center overflow-hidden">
+      <main className="flex-grow relative flex flex-col items-center text-center overflow-x-hidden"> {/* Added overflow-x-hidden */}
         {/* Hero Section */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-3xl mx-auto pt-20 pb-16 md:pt-32 md:pb-24">
           <h1 className="font-headline text-5xl md:text-7xl font-bold text-primary mb-6 animate-fade-in-down">
@@ -115,7 +115,7 @@ export default function HomePage() {
         </div>
 
         {/* How It Works Section */}
-        <section className="w-full py-16 md:py-24 bg-background/80 backdrop-blur-sm">
+        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm rounded-xl shadow-2xl my-12 md:my-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
@@ -127,7 +127,7 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {howItWorksSteps.map((step, index) => (
-                <Card key={index} className="bg-card shadow-xl hover:shadow-primary/30 transition-all duration-300 flex flex-col">
+                <Card key={index} className="bg-card/95 shadow-xl hover:shadow-primary/30 transition-all duration-300 flex flex-col">
                   <CardHeader className="pb-4">
                     <div className="flex items-center gap-4 mb-3">
                       <div className="p-3 bg-primary/10 rounded-full">
@@ -155,7 +155,7 @@ export default function HomePage() {
         </section>
 
         {/* Use Cases Section */}
-        <section className="w-full py-16 md:py-24">
+        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm rounded-xl shadow-2xl my-12 md:my-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-4xl md:text-5xl font-bold text-accent mb-4">
@@ -167,7 +167,7 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {useCases.map((useCase, index) => (
-                <Card key={index} className="bg-card shadow-xl hover:shadow-accent/30 transition-all duration-300 flex flex-col">
+                <Card key={index} className="bg-card/95 shadow-xl hover:shadow-accent/30 transition-all duration-300 flex flex-col">
                   <CardHeader className="pb-4">
                      <div className="flex items-center gap-4 mb-3">
                         <div className="p-3 bg-accent/10 rounded-full">
@@ -220,4 +220,3 @@ export default function HomePage() {
     </div>
   );
 }
-
