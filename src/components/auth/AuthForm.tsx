@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Mail, Lock, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, Loader2, User } from 'lucide-react';
 import Link from 'next/link';
 import { auth, db } from '@/lib/firebase';
 import { 
@@ -16,7 +16,7 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   updateProfile, 
-  UserCredential
+  type UserCredential
 } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp, getDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
@@ -29,7 +29,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [displayName, setDisplayName] = useState(''); // For signup
+  const [displayName, setDisplayName] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -41,13 +41,13 @@ export function AuthForm({ mode }: AuthFormProps) {
     if (user) {
       const userRef = doc(db, 'users', user.uid);
       const userSnap = await getDoc(userRef);
-      if (!userSnap.exists()) { // Create user doc only if it doesn't exist
+      if (!userSnap.exists()) {
         await setDoc(userRef, {
           uid: user.uid,
           email: user.email,
-          displayName: user.displayName || displayName || '', // Use Firebase displayName if available, else form input
+          displayName: user.displayName || displayName.trim() || user.email?.split('@')[0] || 'Anonymous User',
           createdAt: serverTimestamp(),
-          // role: 'user', // Default role, can be updated later
+          role: 'artist', // Default role
         });
       }
     }
@@ -63,6 +63,11 @@ export function AuthForm({ mode }: AuthFormProps) {
         setIsLoading(false);
         return;
       }
+      if (password.length < 6) {
+        toast({ title: "Error", description: "Password must be at least 6 characters long.", variant: "destructive" });
+        setIsLoading(false);
+        return;
+      }
       try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         if (displayName.trim()) {
@@ -70,7 +75,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         }
         await handleUserCreationInFirestore(userCredential);
         toast({ title: "Success", description: "Account created successfully!" });
-        router.push('/dashboard/artist'); // Or a profile setup page
+        router.push('/dashboard/artist');
       } catch (error: any) {
         toast({ title: "Signup Failed", description: error.message, variant: "destructive" });
       }
@@ -91,7 +96,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     const provider = new GoogleAuthProvider();
     try {
       const userCredential = await signInWithPopup(auth, provider);
-      await handleUserCreationInFirestore(userCredential);
+      await handleUserCreationInFirestore(userCredential); // This will set default role if new user
       toast({ title: "Success", description: "Signed in with Google successfully!" });
       router.push('/dashboard/artist');
     } catch (error: any) {
@@ -101,8 +106,6 @@ export function AuthForm({ mode }: AuthFormProps) {
   };
 
   const handleAppleSignIn = () => {
-    // Apple Sign-In requires more setup (Apple Developer account, specific Firebase config)
-    // For now, we'll just log a message and show a toast.
     console.log('Apple Sign-In not yet implemented');
     toast({ title: "Coming Soon", description: "Apple Sign-In will be available in a future update.", variant: "default" });
   };
@@ -121,15 +124,19 @@ export function AuthForm({ mode }: AuthFormProps) {
         <form onSubmit={handleSubmit} className="space-y-6">
           {mode === 'signup' && (
             <div className="space-y-2">
-              <Label htmlFor="displayName">Display Name (Optional)</Label>
-              <Input
-                id="displayName"
-                type="text"
-                placeholder="Your Artist Name or Full Name"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                disabled={isLoading}
-              />
+              <Label htmlFor="displayName">Display Name</Label>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="displayName"
+                  type="text"
+                  placeholder="Your Artist Name or Full Name"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  className="pl-10"
+                  disabled={isLoading}
+                />
+              </div>
             </div>
           )}
           <div className="space-y-2">
@@ -169,9 +176,9 @@ export function AuthForm({ mode }: AuthFormProps) {
                 className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
                 onClick={() => setShowPassword(!showPassword)}
                 disabled={isLoading}
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                <span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>
               </Button>
             </div>
           </div>
@@ -197,9 +204,9 @@ export function AuthForm({ mode }: AuthFormProps) {
                   className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   disabled={isLoading}
+                  aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                 >
                   {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                  <span className="sr-only">{showConfirmPassword ? "Hide password" : "Show password"}</span>
                 </Button>
               </div>
             </div>
@@ -252,3 +259,5 @@ export function AuthForm({ mode }: AuthFormProps) {
     </Card>
   );
 }
+
+    

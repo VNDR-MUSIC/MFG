@@ -6,27 +6,63 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState } from "react";
-import { Mail, User, MessageSquare } from "lucide-react";
+import { Mail, User, MessageSquare, Loader2 } from "lucide-react";
 import Image from "next/image";
+import { useToast } from "@/hooks/use-toast";
+import { db } from "@/lib/firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 export default function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [subject, setSubject] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement form submission logic (e.g., send email via a backend function)
-    console.log('Contact form submitted:', { name, email, subject, message });
-    alert('Thank you for your message! We will get back to you soon.');
-    // Reset form
-    setName('');
-    setEmail('');
-    setSubject('');
-    setMessage('');
+    setIsLoading(true);
+
+    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+        toast({
+            title: "Missing Information",
+            description: "Please fill out all fields.",
+            variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+    }
+
+    try {
+      await addDoc(collection(db, "contactSubmissions"), {
+        name,
+        email,
+        subject,
+        message,
+        submittedAt: serverTimestamp(),
+      });
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for your message. We will get back to you soon.",
+      });
+      // Reset form
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+    } catch (error) {
+      console.error("Error submitting contact form:", error);
+      toast({
+        title: "Submission Failed",
+        description: "Could not send your message. Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -59,26 +95,26 @@ export default function ContactPage() {
             <CardTitle className="font-headline text-3xl">Send Us a Message</CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6" id="contact-form">
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
                  <div className="relative">
                     <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="name" type="text" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} required className="pl-10"/>
+                    <Input id="name" type="text" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} required className="pl-10" disabled={isLoading}/>
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
                  <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="pl-10"/>
+                    <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="pl-10" disabled={isLoading}/>
                 </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="subject">Subject</Label>
                  <div className="relative">
                     <MessageSquare className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input id="subject" type="text" placeholder="e.g., Question about Premium Plan" value={subject} onChange={(e) => setSubject(e.target.value)} required className="pl-10"/>
+                    <Input id="subject" type="text" placeholder="e.g., Question about Premium Plan" value={subject} onChange={(e) => setSubject(e.target.value)} required className="pl-10" disabled={isLoading}/>
                 </div>
               </div>
               <div className="space-y-2">
@@ -90,15 +126,27 @@ export default function ContactPage() {
                   onChange={(e) => setMessage(e.target.value)}
                   required
                   rows={5}
+                  disabled={isLoading}
                 />
               </div>
-              <Button type="submit" className="w-full text-lg py-3">
-                Send Message
-              </Button>
             </form>
           </CardContent>
+          <CardFooter>
+             <Button type="submit" form="contact-form" className="w-full text-lg py-3" disabled={isLoading}>
+                {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                "Send Message"
+              )}
+            </Button>
+          </CardFooter>
         </Card>
       </div>
     </AppLayout>
   );
 }
+
+    

@@ -5,40 +5,52 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // Users collection
-    // - Users can read their own document.
-    // - Users can create their own document (e.g., during signup).
-    // - Users can update their own profile, but not critical fields like createdAt.
-    // - Deletion of user profiles is disallowed for general safety.
     match /users/{userId} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow create: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null && request.auth.uid == userId
-                    && !(request.resource.data.createdAt is timestamp && request.resource.data.createdAt != resource.data.createdAt); // Prevent updating createdAt
-      allow delete: if false;
+      // Allow users to create their own document (e.g., on signup)
+      allow create: if request.auth.uid == userId;
+      // Allow users to read and update their own document
+      allow read, update: if request.auth.uid == userId;
+      // Disallow delete for now, can be added later if needed
+      allow delete: if false; 
     }
 
     // Songs collection
-    // - Authenticated users can create songs if artistId matches their uid.
-    // - Artists can read their own songs.
-    // - Artists can update their own songs (e.g., status), but not artistId or submittedAt.
-    // - Deletion of songs is disallowed for general safety.
     match /songs/{songId} {
+      // Allow authenticated users to create songs,
+      // but only if they are setting their own uid as the artistId
+      // and providing necessary fields.
       allow create: if request.auth != null 
                     && request.resource.data.artistId == request.auth.uid
-                    && request.resource.data.submittedAt == request.time; // Ensure submittedAt is server timestamp
-      
-      allow read: if request.auth != null && resource.data.artistId == request.auth.uid;
-      
-      allow update: if request.auth != null && resource.data.artistId == request.auth.uid
-                    && !(request.resource.data.artistId != resource.data.artistId) // Cannot change artistId
-                    && !(request.resource.data.submittedAt is timestamp && request.resource.data.submittedAt != resource.data.submittedAt); // Cannot change submittedAt
-      
-      allow delete: if false;
+                    && request.resource.data.songTitle is string
+                    && request.resource.data.songFileUrl is string
+                    && request.resource.data.genre is string
+                    && request.resource.data.tier is string
+                    && request.resource.data.status == "submitted"
+                    && request.resource.data.feedbackCount == 0
+                    && request.resource.data.submittedAt == request.time;
 
-      // Future rules for listeners to read assigned songs or feedback would go here.
+      // Allow users to read or update songs only if their uid matches the artistId
+      allow read: if request.auth != null; // Allow any authenticated user to read songs
+      allow update: if request.auth.uid == resource.data.artistId;
+      
+      // Disallow delete for now, can be added later with stricter conditions (e.g., only if no feedback)
+      allow delete: if false; 
     }
 
-    // By default, deny all reads and writes to any other collections or paths.
-    // This is implicitly handled if no 'allow' statements match a path.
+    // Contact Submissions collection
+    match /contactSubmissions/{docId} {
+      allow create: if request.auth != null // Allow authenticated users to submit
+                    && request.resource.data.name is string
+                    && request.resource.data.email is string
+                    && request.resource.data.subject is string
+                    && request.resource.data.message is string
+                    && request.resource.data.submittedAt == request.time;
+      // Add admin read/delete rules later if needed, for now:
+      allow read, update, delete: if false;
+    }
+
+    // Add rules for other collections (e.g., feedback, reviewAssignments) as they are implemented
   }
 }
+
+    

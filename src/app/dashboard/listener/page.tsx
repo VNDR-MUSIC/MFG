@@ -1,21 +1,77 @@
+
+'use client';
+
+import { useState, useEffect } from 'react';
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MailCheck, History, Music, UserCircle, Settings } from "lucide-react";
+import { MailCheck, History, Music, UserCircle, Settings, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { useAuth } from '@/context/AuthContext';
+import { db } from '@/lib/firebase';
+import { collection, query, getDocs, orderBy, Timestamp } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
 
-const reviewInvites = [
-  { id: "1", songTitle: "Electric Dreams", artistName: "Synthwave Sorcerer", genre: "Electronic", dueDate: "2024-08-15" },
-  { id: "2", songTitle: "Acoustic Heart", artistName: "Folk Storyteller", genre: "Acoustic", dueDate: "2024-08-10" },
-];
+interface SongInvite {
+  id: string;
+  songTitle: string;
+  artistName: string; // This would ideally come from a join or user profile lookup
+  genre: string;
+  submittedAt: Timestamp; // Or a specific invite due date
+}
 
-const reviewHistory = [
+const reviewHistoryStatic = [
   { id: "3", songTitle: "Rock Anthem X", artistName: "Stadium Kings", dateReviewed: "2024-07-20", yourRating: 4 },
   { id: "4", songTitle: "Smooth Jazz Night", artistName: "The Night Owls", dateReviewed: "2024-07-15", yourRating: 5 },
 ];
 
 export default function ListenerDashboardPage() {
+  const { currentUser } = useAuth();
+  const { toast } = useToast();
+  const [songInvites, setSongInvites] = useState<SongInvite[]>([]);
+  const [isLoadingInvites, setIsLoadingInvites] = useState(true);
+  const [userName, setUserName] = useState('Listener Name'); // Placeholder
+
+  useEffect(() => {
+    if (currentUser) {
+      setUserName(currentUser.displayName || currentUser.email || 'Listener Name');
+      
+      const fetchSongInvites = async () => {
+        setIsLoadingInvites(true);
+        try {
+          // Simplified: Fetch all songs. A real system would have specific invites.
+          const songsCollectionRef = collection(db, "songs");
+          const q = query(songsCollectionRef, orderBy("submittedAt", "desc"));
+          const querySnapshot = await getDocs(q);
+          const fetchedSongs = querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+              id: doc.id,
+              songTitle: data.songTitle,
+              artistName: data.artistDisplayName || 'Unknown Artist', // Use field from song document
+              genre: data.genre,
+              submittedAt: data.submittedAt,
+            } as SongInvite;
+          });
+          setSongInvites(fetchedSongs);
+        } catch (error) {
+          console.error("Error fetching song invites:", error);
+          toast({
+            title: "Error",
+            description: "Could not fetch song invites. Please try again later.",
+            variant: "destructive",
+          });
+        } finally {
+          setIsLoadingInvites(false);
+        }
+      };
+      fetchSongInvites();
+    } else {
+      setIsLoadingInvites(false);
+    }
+  }, [currentUser, toast]);
+
   return (
     <AppLayout>
       <div className="space-y-8">
@@ -31,7 +87,7 @@ export default function ListenerDashboardPage() {
                     <MailCheck className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{reviewInvites.length}</div>
+                    <div className="text-2xl font-bold">{isLoadingInvites ? <Loader2 className="h-6 w-6 animate-spin"/> : songInvites.length}</div>
                     <p className="text-xs text-muted-foreground">songs awaiting your feedback</p>
                 </CardContent>
             </Card>
@@ -41,8 +97,8 @@ export default function ListenerDashboardPage() {
                     <History className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">{reviewHistory.length}</div>
-                    <p className="text-xs text-muted-foreground">total songs reviewed</p>
+                    <div className="text-2xl font-bold">{reviewHistoryStatic.length}</div>
+                    <p className="text-xs text-muted-foreground">total songs reviewed (static)</p>
                 </CardContent>
             </Card>
              <Card className="bg-card">
@@ -65,7 +121,7 @@ export default function ListenerDashboardPage() {
                     <UserCircle className="h-5 w-5 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-2xl font-bold">MusicLover23</div>
+                    <div className="text-2xl font-bold truncate" title={userName}>{userName}</div>
                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/dashboard/listener/profile">View Profile</Link></Button>
                 </CardContent>
             </Card>
@@ -76,19 +132,25 @@ export default function ListenerDashboardPage() {
           <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
             <MailCheck className="h-7 w-7 mr-3 text-accent" /> Review Invites
           </h2>
-          {reviewInvites.length > 0 ? (
+          {isLoadingInvites ? (
+             <div className="flex justify-center items-center h-40">
+              <Loader2 className="h-12 w-12 animate-spin text-primary" />
+            </div>
+          ) : songInvites.length > 0 ? (
             <div className="space-y-4">
-              {reviewInvites.map((invite) => (
+              {songInvites.map((invite) => (
                 <Card key={invite.id} className="bg-card">
                   <CardHeader>
                     <CardTitle className="font-headline text-xl">{invite.songTitle}</CardTitle>
                     <CardDescription>by {invite.artistName} - Genre: {invite.genre}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground">Due Date: {invite.dueDate}</p>
+                    <p className="text-sm text-muted-foreground">
+                      Submitted: {new Date(invite.submittedAt.seconds * 1000).toLocaleDateString()}
+                    </p>
                   </CardContent>
                   <CardFooter>
-                    <Button>Listen & Review</Button>
+                    <Button disabled>Listen & Review (Coming Soon)</Button>
                   </CardFooter>
                 </Card>
               ))}
@@ -102,11 +164,11 @@ export default function ListenerDashboardPage() {
 
         <section>
           <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
-            <History className="h-7 w-7 mr-3 text-accent" /> Review History
+            <History className="h-7 w-7 mr-3 text-accent" /> Review History (Static Data)
           </h2>
-          {reviewHistory.length > 0 ? (
+          {reviewHistoryStatic.length > 0 ? (
             <div className="space-y-4">
-              {reviewHistory.map((review) => (
+              {reviewHistoryStatic.map((review) => (
                 <Card key={review.id} className="bg-card p-4">
                   <div className="flex justify-between items-start">
                     <div>
@@ -129,3 +191,5 @@ export default function ListenerDashboardPage() {
     </AppLayout>
   );
 }
+
+    
