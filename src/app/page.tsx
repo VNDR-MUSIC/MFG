@@ -62,7 +62,7 @@ const benefits = [
 
 const pricingTiers = [
   {
-    name: "Focus Group",
+    name: "Focus.Group",
     usdPrice: "5",
     vsdPrice: "49",
     description: "Get feedback from a targeted group of listeners.",

@@ -11,7 +11,7 @@ const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
 
 const pricingTiers = [
   {
-    name: "Focus Group",
+    name: "Focus.Group",
     icon: Users,
     href: "/signup?tier=focus-group",
     cta: "Get Started",
@@ -162,4 +162,3 @@ export default function PricingPage() {
     </AppLayout>
   );
 }
-
