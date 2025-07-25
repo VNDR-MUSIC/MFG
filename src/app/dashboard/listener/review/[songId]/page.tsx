@@ -6,13 +6,19 @@ import { useParams, useRouter } from 'next/navigation';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ListenerReviewForm, type SongFeedbackData } from '@/components/dashboard/ListenerReviewForm';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Loader2, AlertTriangle, Music, User, Info } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
-import { doc, getDoc, collection, addDoc, Timestamp, writeBatch, increment } from 'firebase/firestore';
+import { doc, getDoc, collection, addDoc, Timestamp, writeBatch, increment, query, where, getDocs } from 'firebase/firestore';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 interface SongToReview {
   id: string;
@@ -226,13 +232,3 @@ export default function ListenerReviewPage() {
     </AppLayout>
   );
 }
-
-// Helper components for Accordion
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { CardFooter } from '@/components/ui/card';
-import { query, where, getDocs } from 'firebase/firestore';
