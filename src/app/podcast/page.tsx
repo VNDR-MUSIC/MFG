@@ -8,7 +8,7 @@ import Image from "next/image";
 import { useState, useRef, useEffect } from 'react';
 
 const PODCAST_AUDIO_URL = "https://stream.adilo.com/adilo-encoding/e2XTsDTKHxJfxI45/RrlsRnQA/mp3_256k.mp3";
-const PODCAST_COVER_ART = "https://placehold.co/600x600/1a0b2e/8a2be2.png";
+const PODCAST_COVER_ART = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png";
 
 
 const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) => {
@@ -253,5 +253,3 @@ export default function PodcastPage() {
     </AppLayout>
   );
 }
-
-    
