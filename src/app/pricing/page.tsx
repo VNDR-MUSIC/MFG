@@ -2,75 +2,70 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Star, Zap, ShoppingCart } from "lucide-react";
+import { CheckCircle, Star, Zap, Users } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
 const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
 
-const Users = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-  </svg>
-);
-
 const pricingTiers = [
   {
     name: "Focus Group",
-    usdPrice: "5",
-    vsdPrice: "49",
-    pricePeriod: "/ song",
-    description: "Get feedback from a targeted group of listeners.",
+    icon: Users,
+    href: "/signup?tier=focus-group",
+    cta: "Get Started",
+    price: {
+      usd: "5",
+      vsd: "49",
+    },
+    description: "Ideal for getting quick, foundational feedback on a new idea or demo.",
     features: [
       "10 Listener Reviews",
       "Basic Demographic Targeting",
-      "Written Feedback",
+      "Written Feedback from each listener",
       "Overall Sentiment Score",
     ],
-    cta: "Get Started",
-    href: "/signup?tier=focus-group",
-    icon: Users,
     recommended: false,
   },
   {
     name: "Premium Review",
-    usdPrice: "10",
-    vsdPrice: "99",
-    pricePeriod: "/ song",
-    description: "In-depth analysis and AI-powered insights.",
+    icon: Star,
+    href: "/signup?tier=premium-review",
+    cta: "Choose Premium",
+    price: {
+        usd: "10",
+        vsd: "99"
+    },
+    description: "The complete solution. In-depth analysis and powerful AI insights to perfect your track.",
     features: [
       "25 Listener Reviews",
       "Advanced Demographic Targeting",
       "Detailed Written Feedback",
       "AI-Powered Summary & Key Insights",
+      "Analysis of Lyrics, Melody & Production",
       "Actionable Recommendations",
       "Priority Support",
     ],
-    cta: "Choose Premium",
-    href: "/signup?tier=premium-review",
-    icon: Star,
     recommended: true,
   },
   {
     name: "A&R Special",
-    usdPrice: "20",
-    vsdPrice: "199",
-    pricePeriod: "/ song",
-    description: "Direct feedback from industry professionals.",
+    icon: Zap,
+    href: "/signup?tier=ar-special",
+    cta: "Go Pro",
+    price: {
+        usd: "20",
+        vsd: "199"
+    },
+    description: "Put your song directly in front of industry professionals for expert assessment.",
     features: [
-      "Everything in Premium",
+      "Everything in Premium, plus:",
       "Review by 2 A&R Professionals",
-      "Industry Potential Assessment",
+      "Detailed Industry Potential Assessment",
       "Personalized Video Feedback Snippet",
       "Network Introduction Opportunities (if applicable)",
     ],
-    cta: "Go Pro",
-    href: "/signup?tier=ar-special",
-    icon: Zap,
     recommended: false,
   },
 ];
@@ -84,11 +79,11 @@ export default function PricingPage() {
             Find Your Perfect Plan
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Choose your preferred payment method: USD via Stripe or VSD Tokens. Transparent pricing for every stage of your music career.
+            Transparent pricing for every stage of your music career. Choose your preferred payment method: USD via Stripe or VSD Tokens.
           </p>
         </section>
 
-        <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
           {pricingTiers.map((tier) => (
             <Card
               key={tier.name}
@@ -106,36 +101,29 @@ export default function PricingPage() {
                   <tier.icon className={`h-10 w-10 ${tier.recommended ? 'text-primary' : 'text-accent'}`} />
                 </div>
                 <CardTitle className="font-headline text-2xl text-center">{tier.name}</CardTitle>
-                <CardDescription className="text-center text-muted-foreground h-10 text-sm">{tier.description}</CardDescription>
-                
-                <div className="text-center mt-6 space-y-3">
-                  {/* USD Price Option */}
-                  <div className="flex items-center justify-center gap-2">
-                    <ShoppingCart className="h-5 w-5 text-muted-foreground" />
-                    <span className="text-2xl font-bold text-foreground">${tier.usdPrice}</span>
-                    <span className="text-lg font-semibold text-foreground">USD</span>
-                    <span className="text-xs text-muted-foreground self-end pb-1">{tier.pricePeriod} (via Stripe)</span>
-                  </div>
-                  
-                  <div className="text-center text-xs text-muted-foreground my-2">OR</div>
-
-                  {/* VSD Token Price Option */}
-                  <div className="flex items-center justify-center">
-                    <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
-                      <Image src={VSD_LOGO_URL} alt="VSD Token" width={24} height={24} className="rounded-full group-hover:opacity-80 transition-opacity"/>
-                      <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.vsdPrice}</span>
-                      <span className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors ml-1">VSD</span>
-                      <span className="text-xs text-muted-foreground self-end pb-1">{tier.pricePeriod}</span>
-                    </Link>
-                  </div>
-                </div>
+                <CardDescription className="text-center text-muted-foreground h-12 text-sm">{tier.description}</CardDescription>
               </CardHeader>
-              <CardContent className="flex-grow mt-4">
+              <CardContent>
+                 <div className="border-t border-b border-border/20 py-4 my-4 space-y-3">
+                    <div className="flex justify-center items-baseline text-center">
+                        <span className="text-4xl font-extrabold text-foreground">${tier.price.usd}</span>
+                        <span className="text-sm font-semibold text-muted-foreground ml-1">/ song</span>
+                    </div>
+                     <p className="text-center text-xs text-muted-foreground">OR</p>
+                     <div className="flex justify-center items-center text-center">
+                        <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
+                            <Image src={VSD_LOGO_URL} alt="VSD Token" width={20} height={20} className="rounded-full group-hover:opacity-80 transition-opacity"/>
+                             <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
+                        </Link>
+                    </div>
+                 </div>
+              </CardContent>
+              <CardContent className="flex-grow">
                 <ul className="space-y-3 text-sm">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start">
                       <CheckCircle className="h-4 w-4 text-primary mr-2 mt-0.5 shrink-0" />
-                      <span>{feature}</span>
+                      <span className="text-muted-foreground">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -174,3 +162,4 @@ export default function PricingPage() {
     </AppLayout>
   );
 }
+

@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
-import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, User, PencilLine, SlidersHorizontal, Briefcase, SearchCheck, BarChart3 } from "lucide-react";
+import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, BarChart3, CheckCircle, Star, Zap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
+
+const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 
 const howItWorksSteps = [
   {
@@ -38,58 +40,98 @@ const howItWorksSteps = [
     image: "https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop",
     aiHint: "ai analytics dashboard"
   },
+];
+
+const benefits = [
+    {
+        icon: Award,
+        title: "Release with Confidence",
+        description: "Test your tracks with a real audience before your official release. Fix issues, validate your mix, and know your song is ready for the world.",
+    },
+    {
+        icon: BarChart3,
+        title: "Data, Not Guesses",
+        description: "Move beyond subjective feedback from friends. Get structured data and unbiased opinions to make informed decisions about your music.",
+    },
+    {
+        icon: Sparkles,
+        title: "AI-Powered Clarity",
+        description: "Don't spend hours trying to decipher comments. Our AI assistant analyzes all feedback and gives you a clear, actionable summary in seconds.",
+    }
+]
+
+const pricingTiers = [
   {
-    icon: Award,
-    title: "5. Refine and Succeed",
-    description: "Use the combined human and AI insights to refine your track, understand your audience better, and make data-driven decisions for your music career.",
-    image: "https://images.unsplash.com/photo-1528224391642-17f41f649e8a?q=80&w=2070&auto=format&fit=crop",
-    aiHint: "artist success award"
+    name: "Focus Group",
+    usdPrice: "5",
+    vsdPrice: "49",
+    description: "Get feedback from a targeted group of listeners.",
+    features: [
+      "10 Listener Reviews",
+      "Basic Demographic Targeting",
+      "Written Feedback",
+      "Overall Sentiment Score",
+    ],
+    cta: "Get Started",
+    href: "/signup?tier=focus-group",
+    icon: Users,
+    recommended: false,
+  },
+  {
+    name: "Premium Review",
+    usdPrice: "10",
+    vsdPrice: "99",
+    description: "In-depth analysis and AI-powered insights.",
+    features: [
+      "25 Listener Reviews",
+      "Advanced Demographic Targeting",
+      "Detailed Written Feedback",
+      "AI-Powered Summary & Key Insights",
+      "Actionable Recommendations",
+      "Priority Support",
+    ],
+    cta: "Choose Premium",
+    href: "/signup?tier=premium-review",
+    icon: Star,
+    recommended: true,
+  },
+  {
+    name: "A&R Special",
+    usdPrice: "20",
+    vsdPrice: "199",
+    description: "Direct feedback from industry professionals.",
+    features: [
+      "Everything in Premium",
+      "Review by 2 A&R Professionals",
+      "Industry Potential Assessment",
+      "Personalized Video Feedback Snippet",
+    ],
+    cta: "Go Pro",
+    href: "/signup?tier=ar-special",
+    icon: Zap,
+    recommended: false,
   },
 ];
 
-const useCases = [
+const testimonials = [
   {
-    icon: User,
-    title: "Independent Artists",
-    description: "Refine your singles before release, test different mixes, and understand how your music resonates with potential fans.",
-    image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop",
-    aiHint: "musician performing stage"
+    quote: "The AI summary was a game-changer. It instantly showed me that the bridge needed work, which I completely missed. My streams on Spotify have doubled since I made the changes.",
+    name: "Jax",
+    role: "Independent Pop Artist",
+    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=J",
   },
   {
-    icon: PencilLine,
-    title: "Songwriters & Composers",
-    description: "Get feedback on lyrical content, song structure, and melodic appeal for new compositions before pitching or production.",
-    image: "https://images.unsplash.com/photo-1458891216473-4f26bb4eb40e?q=80&w=2070&auto=format&fit=crop",
-    aiHint: "songwriter notebook ideas"
+    quote: "As a producer, getting unbiased feedback on my mix is invaluable. SongSmith gave me the clarity I needed to finalize the master for my client's EP.",
+    name: "Marcus R.",
+    role: "Producer & Mix Engineer",
+    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=M",
   },
   {
-    icon: SlidersHorizontal,
-    title: "Producers & Engineers",
-    description: "Gauge the impact of your mix and master quality on a diverse listener base, ensuring your production hits the mark.",
-    image: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop",
-    aiHint: "music production studio"
+    quote: "We use SongSmith to test tracks for all our developing artists. It's become an essential part of our A&R workflow for making informed decisions.",
+    name: "Sarah Chen",
+    role: "A&R Manager, Indie Label",
+    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=S",
   },
-  {
-    icon: Briefcase,
-    title: "Labels & A&R Teams",
-    description: "Assess the commercial potential of new artists and songs, make informed signing decisions, and guide artist development.",
-    image: "https://images.unsplash.com/photo-1616131450257-9a13312c14c3?q=80&w=1964&auto=format&fit=crop",
-    aiHint: "record label office"
-  },
-  {
-    icon: SearchCheck,
-    title: "Music Marketers",
-    description: "Understand target audience preferences and identify key selling points for promotional campaigns.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop",
-    aiHint: "marketing strategy analytics"
-  },
-  {
-    icon: BarChart3,
-    title: "Playlist Curators",
-    description: "Discover new tracks and gauge listener reactions to help in curating popular playlists.",
-    image: "https://images.unsplash.com/photo-1611244422212-04313a26a8d3?q=80&w=1974&auto=format&fit=crop",
-    aiHint: "playlist curation app"
-  }
 ];
 
 
@@ -108,8 +150,8 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-300">
             <Button asChild size="lg" className="group">
-              <Link href="/signup" className="text-base px-8 py-3">
-                Start for Free
+              <Link href="/pricing" className="text-base px-8 py-3">
+                View Plans & Get Started
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
@@ -121,20 +163,37 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* Benefits Section */}
+        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
+                    {benefits.map((benefit, index) => (
+                        <div key={index} className="flex flex-col items-start text-left">
+                            <div className="p-3 bg-primary/10 rounded-full mb-4">
+                                <benefit.icon className="h-7 w-7 text-primary" />
+                            </div>
+                            <h3 className="font-headline text-xl font-bold text-foreground mb-2">{benefit.title}</h3>
+                            <p className="text-muted-foreground text-sm">{benefit.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+        
         {/* How It Works Section */}
-        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm rounded-t-3xl shadow-2xl my-12 md:my-16">
+        <section className="w-full py-16 md:py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">
-                Music Focus<span className="text-accent">.</span>Group
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                 Music Focus<span className="text-purple-400">.</span>Group
               </h2>
-              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                SongSmith Analytics connects you with real listeners to gather authentic feedback on your music. Our platform then uses AI to distill this feedback into actionable insights, helping you create better songs.
+              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto mt-4">
+                A simple, four-step process to transform your songs with authentic human feedback and powerful AI insights.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {howItWorksSteps.map((step, index) => (
-                <Card key={index} className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col">
+                <Card key={index} className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col group">
                   <CardHeader className="pb-4">
                      <div className="aspect-video relative rounded-md overflow-hidden mb-4">
                       <Image 
@@ -162,54 +221,97 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Use Cases Section */}
+        {/* Pricing Preview Section */}
         <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold text-accent mb-4">
-                For Every Stage of the Journey
+                Get Started Today
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                SongSmith Analytics is designed for a wide range of music creators and professionals. Discover how our platform can help you achieve your goals.
+                Transparent pricing for every stage of your music career. Choose a plan and get feedback in days.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {useCases.map((useCase, index) => (
-                <Card key={index} className="bg-card/80 shadow-2xl shadow-accent/10 border-border/20 hover:border-accent/50 hover:shadow-accent/20 transition-all duration-300 flex flex-col">
-                  <CardHeader className="pb-4">
-                    <div className="aspect-video relative rounded-md overflow-hidden mb-4">
-                      <Image 
-                        src={useCase.image}
-                        alt={useCase.title}
-                        data-ai-hint={useCase.aiHint}
-                        layout="fill"
-                        objectFit="cover"
-                         className="group-hover:scale-105 transition-transform duration-500"
-                      />
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
+              {pricingTiers.map((tier) => (
+                <Card
+                  key={tier.name}
+                  className={`flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 ${
+                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative" : ""
+                  }`}
+                >
+                  {tier.recommended && (
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold shadow-lg shadow-primary/30">
+                      Recommended
                     </div>
-                    <div className="flex items-center gap-4">
-                      <div className="p-3 bg-accent/10 rounded-full">
-                        <useCase.icon className="h-6 w-6 text-accent" />
-                      </div>
-                      <CardTitle className="font-headline text-lg text-left">{useCase.title}</CardTitle>
+                  )}
+                  <CardHeader className="pb-4 text-center">
+                    <div className="flex items-center justify-center mb-4">
+                      <tier.icon className={`h-10 w-10 ${tier.recommended ? 'text-primary' : 'text-accent'}`} />
                     </div>
+                    <CardTitle className="font-headline text-2xl">{tier.name}</CardTitle>
+                    <CardDescription className="text-muted-foreground h-10 text-sm">{tier.description}</CardDescription>
                   </CardHeader>
-                  <CardContent className="flex-grow">
-                    <CardDescription className="text-left text-sm">{useCase.description}</CardDescription>
+                  <CardContent className="flex-grow mt-4">
+                    <div className='text-center mb-6'>
+                        <span className="text-4xl font-extrabold">${tier.usdPrice}</span>
+                        <span className="text-muted-foreground"> / song</span>
+                    </div>
+                    <ul className="space-y-3 text-sm text-left">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-start">
+                          <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-0.5 shrink-0" />
+                          <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                  <CardContent>
+                     <Button asChild className="w-full text-base py-5 mt-4" variant={tier.recommended ? "default" : "outline"}>
+                        <Link href={tier.href}>{tier.cta}</Link>
+                    </Button>
                   </CardContent>
                 </Card>
               ))}
             </div>
-             <div className="text-center mt-12 md:mt-16">
-                <Button asChild size="lg" className="group">
-                    <Link href="/pricing" className="text-base px-8 py-3">
-                        Explore Plans & Get Started
-                        <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                </Button>
-            </div>
+             <div className="text-center mt-12">
+                <p className="text-sm text-muted-foreground">Pay with USD or <Image src={VSD_LOGO_URL} alt="VSD Token" width={16} height={16} className="inline rounded-full mx-1"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</p>
+             </div>
           </div>
         </section>
+
+        {/* Testimonials Section */}
+        <section className="w-full py-16 md:py-24">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-12 md:mb-16">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">
+                       Loved by Artists & Producers
+                    </h2>
+                     <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
+                        Don't just take our word for it. Here's what creators are saying about SongSmith Analytics.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    {testimonials.map((testimonial, index) => (
+                        <Card key={index} className="bg-card/80 border-border/20 shadow-lg flex flex-col">
+                           <CardContent className="pt-6 flex-grow">
+                                <p className="text-muted-foreground text-base">"{testimonial.quote}"</p>
+                           </CardContent>
+                           <CardHeader>
+                               <div className="flex items-center gap-4">
+                                   <Image src={testimonial.avatar} alt={testimonial.name} width={40} height={40} className="rounded-full" data-ai-hint="person avatar"/>
+                                   <div>
+                                       <p className="font-semibold text-foreground">{testimonial.name}</p>
+                                       <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                                   </div>
+                               </div>
+                           </CardHeader>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+        </section>
+
 
       </main>
       <Footer />
