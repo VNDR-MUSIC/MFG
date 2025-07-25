@@ -35,13 +35,24 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
         };
 
         const setAudioTime = () => setCurrentTime(audio.currentTime);
+        
+        const handlePlay = () => setIsPlaying(true);
+        const handlePause = () => setIsPlaying(false);
 
         audio.addEventListener("loadeddata", setAudioData);
         audio.addEventListener("timeupdate", setAudioTime);
+        audio.addEventListener('play', handlePlay);
+        audio.addEventListener('pause', handlePause);
+        audio.addEventListener('ended', handlePause);
+
 
         return () => {
             audio.removeEventListener("loadeddata", setAudioData);
             audio.removeEventListener("timeupdate", setAudioTime);
+            audio.removeEventListener('play', handlePlay);
+            audio.removeEventListener('pause', handlePause);
+            audio.removeEventListener('ended', handlePause);
+
             if (animationFrameRef.current) {
                 cancelAnimationFrame(animationFrameRef.current);
             }
@@ -123,7 +134,6 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
             audio.play();
             visualize();
         }
-        setIsPlaying(!isPlaying);
     };
 
     const handleProgressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
