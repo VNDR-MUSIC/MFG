@@ -3,9 +3,9 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home, Podcast } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home, Podcast, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -17,7 +17,7 @@ const baseNavLinks = [
   { href: '/how-it-works', label: 'How It Works', icon: Users },
   { href: '/pricing', label: 'Pricing', icon: BarChart },
   { href: '/podcast', label: 'Podcast', icon: Podcast },
-  { href: '/ai-summary', label: 'AI Summary', icon: Music },
+  { href: '/ai-summary', label: 'AI Summary', icon: Sparkles },
 ];
 
 const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
@@ -140,6 +140,10 @@ export function Navbar() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-full max-w-xs bg-background p-4"> {/* Reduced p-6 to p-4 */}
+              <SheetHeader className="sr-only">
+                  <SheetTitle>Mobile Menu</SheetTitle>
+                  <SheetDescription>Navigation links for SongSmith Analytics.</SheetDescription>
+              </SheetHeader>
               <div className="flex flex-col space-y-2"> {/* Reduced space-y-3 to space-y-2 */}
                 <div className="mb-3"> {/* Reduced mb-4 to mb-3 */}
                   <Logo />
