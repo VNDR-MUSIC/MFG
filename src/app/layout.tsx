@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: 'SongSmith Analytics provides AI-powered feedback and analytics for musicians.',
 };
 
-const VIDEO_URL = "https://videos.pexels.com/video-files/4769235/4769235-uhd_3840_2160_25fps.mp4";
+const VIDEO_URL = "https://videos.pexels.com/video-files/8088615/8088615-uhd_2732_1440_25fps.mp4";
 
 export default function RootLayout({
   children,
