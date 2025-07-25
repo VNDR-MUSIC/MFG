@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home, Podcast } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -16,6 +16,7 @@ import { ConnectButton } from '@rainbow-me/rainbowkit';
 const baseNavLinks = [
   { href: '/how-it-works', label: 'How It Works', icon: Users },
   { href: '/pricing', label: 'Pricing', icon: BarChart },
+  { href: '/podcast', label: 'Podcast', icon: Podcast },
   { href: '/ai-summary', label: 'AI Summary', icon: Music },
 ];
 
