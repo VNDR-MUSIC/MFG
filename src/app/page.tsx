@@ -142,20 +142,20 @@ export default function HomePage() {
       <main className="flex-grow relative flex flex-col items-center text-center overflow-x-hidden">
         {/* Hero Section */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-4xl mx-auto pt-20 pb-16 md:pt-32 md:pb-24">
-          <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 animate-fade-in-down">
-            Data-Driven Feedback for <span className="text-primary">Better Music.</span>
+          <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 animate-fade-in-down bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
+            Data-Driven Feedback for Better Music.
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl animate-fade-in-up">
+          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl animate-fade-in-up [animation-delay:0.2s]">
             Unlock your music's potential. Replace guesswork with genuine listener feedback and powerful AI analysis to create songs that resonate.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up animation-delay-300">
-            <Button asChild size="lg" className="group">
+          <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
+            <Button asChild size="lg" className="group transition-transform hover:scale-105">
               <Link href="/pricing" className="text-base px-8 py-3">
                 View Plans & Get Started
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="group text-base px-8 py-3">
+            <Button asChild size="lg" variant="outline" className="group text-base px-8 py-3 transition-transform hover:scale-105">
               <Link href="/how-it-works">
                 How It Works
               </Link>
@@ -164,7 +164,7 @@ export default function HomePage() {
         </div>
 
         {/* Benefits Section */}
-        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
+        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16 animate-fade-in-up [animation-delay:0.6s]">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
                     {benefits.map((benefit, index) => (
@@ -183,7 +183,7 @@ export default function HomePage() {
         {/* How It Works Section */}
         <section className="w-full py-16 md:py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
+            <div className="text-center mb-12 md:mb-16 animate-fade-in-up">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">
                  Music Focus<span className="text-purple-400">.</span>Group
               </h2>
@@ -193,29 +193,31 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {howItWorksSteps.map((step, index) => (
-                <Card key={index} className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col group">
-                  <CardHeader className="pb-4">
-                     <div className="aspect-video relative rounded-md overflow-hidden mb-4">
-                      <Image 
-                        src={step.image}
-                        alt={step.title}
-                        data-ai-hint={step.aiHint}
-                        layout="fill"
-                        objectFit="cover"
-                        className="group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <div className="p-3 bg-primary/10 rounded-full">
-                        <step.icon className="h-6 w-6 text-primary" />
+                <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${0.2 * (index + 1)}s` }}>
+                  <Card className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col group h-full hover:-translate-y-2">
+                    <CardHeader className="pb-4">
+                       <div className="aspect-video relative rounded-md overflow-hidden mb-4">
+                        <Image 
+                          src={step.image}
+                          alt={step.title}
+                          data-ai-hint={step.aiHint}
+                          layout="fill"
+                          objectFit="cover"
+                          className="group-hover:scale-105 transition-transform duration-500"
+                        />
                       </div>
-                      <CardTitle className="font-headline text-lg text-left">{step.title}</CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <CardDescription className="text-left text-sm">{step.description}</CardDescription>
-                  </CardContent>
-                </Card>
+                      <div className="flex items-center gap-4">
+                        <div className="p-3 bg-primary/10 rounded-full">
+                          <step.icon className="h-6 w-6 text-primary" />
+                        </div>
+                        <CardTitle className="font-headline text-lg text-left">{step.title}</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <CardDescription className="text-left text-sm">{step.description}</CardDescription>
+                    </CardContent>
+                  </Card>
+                </div>
               ))}
             </div>
           </div>
@@ -223,9 +225,9 @@ export default function HomePage() {
 
         {/* Pricing Preview Section */}
         <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in-up">
             <div className="text-center mb-12 md:mb-16">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold text-accent mb-4">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-accent to-primary bg-clip-text text-transparent mb-4">
                 Get Started Today
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
@@ -236,8 +238,8 @@ export default function HomePage() {
               {pricingTiers.map((tier) => (
                 <Card
                   key={tier.name}
-                  className={`flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 ${
-                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative" : ""
+                  className={`flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2 ${
+                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative" : "hover:border-primary/50"
                   }`}
                 >
                   {tier.recommended && (
@@ -267,7 +269,7 @@ export default function HomePage() {
                     </ul>
                   </CardContent>
                   <CardContent>
-                     <Button asChild className="w-full text-base py-5 mt-4" variant={tier.recommended ? "default" : "outline"}>
+                     <Button asChild className="w-full text-base py-5 mt-4 transition-transform hover:scale-105" variant={tier.recommended ? "default" : "outline"}>
                         <Link href={tier.href}>{tier.cta}</Link>
                     </Button>
                   </CardContent>
@@ -283,8 +285,8 @@ export default function HomePage() {
         {/* Testimonials Section */}
         <section className="w-full py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12 md:mb-16">
-                    <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">
+                <div className="text-center mb-12 md:mb-16 animate-fade-in-up">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
                        Loved by Artists & Producers
                     </h2>
                      <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
@@ -293,7 +295,8 @@ export default function HomePage() {
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
-                        <Card key={index} className="bg-card/80 border-border/20 shadow-lg flex flex-col">
+                       <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${0.2 * (index + 1)}s` }}>
+                        <Card className="bg-card/80 border-border/20 shadow-lg flex flex-col h-full transition-transform duration-300 hover:-translate-y-2">
                            <CardContent className="pt-6 flex-grow">
                                 <p className="text-muted-foreground text-base">"{testimonial.quote}"</p>
                            </CardContent>
@@ -307,27 +310,14 @@ export default function HomePage() {
                                </div>
                            </CardHeader>
                         </Card>
+                        </div>
                     ))}
                 </div>
             </div>
         </section>
 
-
       </main>
       <Footer />
-      <style jsx global>{`
-        @keyframes fade-in-down {
-          0% { opacity: 0; transform: translateY(-20px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fade-in-up {
-          0% { opacity: 0; transform: translateY(20px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in-down { animation: fade-in-down 0.8s ease-out forwards; }
-        .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
-        .animation-delay-300 { animation-delay: 0.3s; }
-      `}</style>
     </div>
   );
 }
