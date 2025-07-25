@@ -101,7 +101,7 @@ export function Navbar() {
   if (!isMounted || loading) { 
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-12 items-center justify-between px-4 sm:px-6 lg:px-8"> {/* Reduced height to h-12 */}
+        <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo />
         </div>
       </header>
@@ -110,9 +110,9 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-12 items-center justify-between px-4 sm:px-6 lg:px-8"> {/* Reduced height to h-12 */}
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
-        <nav className="hidden md:flex items-center space-x-1"> {/* Reduced space-x */}
+        <nav className="hidden md:flex items-center space-x-1">
           {baseNavLinks.map((link) => (
             <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
           ))}
@@ -135,23 +135,22 @@ export function Navbar() {
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />} {/* Reduced icon size */}
+                {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-xs bg-background p-4"> {/* Reduced p-6 to p-4 */}
-              <SheetHeader className="sr-only">
-                  <SheetTitle>Mobile Menu</SheetTitle>
-                  <SheetDescription>Navigation links for SongSmith Analytics.</SheetDescription>
+            <SheetContent side="right" className="w-full max-w-xs bg-background p-4">
+              <SheetHeader className="mb-4 text-left">
+                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                  <SheetDescription className="sr-only">Navigation links for SongSmith Analytics.</SheetDescription>
+                   <Logo />
               </SheetHeader>
-              <div className="flex flex-col space-y-2"> {/* Reduced space-y-3 to space-y-2 */}
-                <div className="mb-3"> {/* Reduced mb-4 to mb-3 */}
-                  <Logo />
-                </div>
+              <div className="flex flex-col space-y-2">
+                
                 {baseNavLinks.map((link) => (
                   <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
                 ))}
-                <hr className="my-2 border-border" /> {/* Reduced my-3 to my-2 */}
+                <hr className="my-2 border-border" />
                 {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
               </div>
             </SheetContent>

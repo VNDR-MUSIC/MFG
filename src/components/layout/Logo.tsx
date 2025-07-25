@@ -7,7 +7,7 @@ const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM
 export function Logo() {
   return (
     <Link href="/" className="flex items-center" aria-label="SongSmith Analytics Home">
-      <div className="relative h-20 w-[480px]">
+      <div className="relative h-16 w-64">
         <Image 
           src={LOGO_URL} 
           alt="SongSmith Analytics Logo" 
