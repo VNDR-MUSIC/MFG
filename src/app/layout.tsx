@@ -7,8 +7,8 @@ import { AuthProvider } from '@/context/AuthContext';
 import { Web3Providers } from '@/components/providers/Web3Providers';
 
 export const metadata: Metadata = {
-  title: 'SongSmith Analytics - Data-Driven Feedback for Better Music',
-  description: 'SongSmith Analytics provides AI-powered feedback and analytics for musicians.',
+  title: 'SongSmith Analytics - Your Hit Song is One Focus Group Away',
+  description: 'The secret weapon of major labels is now yours. Get data-driven feedback on your music from a real audience.',
 };
 
 const VIDEO_URL = "https://videos.pexels.com/video-files/8088615/8088615-uhd_2732_1440_25fps.mp4";

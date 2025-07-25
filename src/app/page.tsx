@@ -14,29 +14,29 @@ const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 const howItWorksSteps = [
   {
     icon: UploadCloud,
-    title: "1. Upload Your Masterpiece",
-    description: "Artists securely upload their song (MP3/WAV) along with lyrics and genre information. Choose a feedback package tailored to your needs.",
+    title: "1. Upload Your Song",
+    description: "Securely upload your track (MP3/WAV). You're now doing what A&R teams at major labels do every day.",
     image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=2070&auto=format&fit=crop",
     aiHint: "artist uploading music"
   },
   {
     icon: Users,
-    title: "2. Targeted Listener Distribution",
-    description: "Your song is distributed to a curated panel of listeners whose preferences match your song's genre and, optionally, specific demographics you target.",
+    title: "2. Reach a Real Audience",
+    description: "Your song is sent to a curated panel of listeners—a real focus group—whose tastes match your genre.",
     image: "https://images.unsplash.com/photo-1533139143976-3e9ae5c1a084?q=80&w=2070&auto=format&fit=crop",
     aiHint: "diverse audience listening"
   },
   {
     icon: MessageSquareText,
-    title: "3. Gather Constructive Feedback",
-    description: "Listeners provide detailed, structured feedback on various aspects like melody, lyrics, production, and overall appeal.",
+    title: "3. Gather Actionable Data",
+    description: "Receive detailed, structured feedback on everything from the mix to marketability, just like an industry report.",
     image: "https://images.unsplash.com/photo-1558137343-d482613b4829?q=80&w=1974&auto=format&fit=crop",
     aiHint: "feedback form survey"
   },
   {
     icon: Sparkles,
-    title: "4. AI-Powered Summary & Insights",
-    description: "Our advanced AI analyzes all listener comments to provide a concise summary, highlighting key themes, sentiment, and actionable suggestions.",
+    title: "4. Unlock AI Insights",
+    description: "Our AI analyzes every comment to give you a clear, executive-level summary. Find your 'it' factor in seconds.",
     image: "https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop",
     aiHint: "ai analytics dashboard"
   },
@@ -45,13 +45,13 @@ const howItWorksSteps = [
 const benefits = [
     {
         icon: Award,
-        title: "Release with Confidence",
-        description: "Test your tracks with a real audience before your official release. Fix issues, validate your mix, and know your song is ready for the world.",
+        title: "Know It's a Hit—Before You Release",
+        description: "Why guess? Test your tracks with a real audience to find out what works and fix what doesn’t before the official release.",
     },
     {
         icon: BarChart3,
-        title: "Data, Not Guesses",
-        description: "Move beyond subjective feedback from friends. Get structured data and unbiased opinions to make informed decisions about your music.",
+        title: "Major Label Insights. Indie Budget.",
+        description: "Access the same data-driven feedback process used by top A&R executives, for a fraction of the cost. Level the playing field.",
     },
     {
         icon: Sparkles,
@@ -115,22 +115,22 @@ const pricingTiers = [
 
 const testimonials = [
   {
-    quote: "The AI summary was a game-changer. It instantly showed me that the bridge needed work, which I completely missed. My streams on Spotify have doubled since I made the changes.",
-    name: "Jax",
-    role: "Independent Pop Artist",
-    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=J",
+    quote: "I always thought real focus groups were just for major label artists. This platform balanced the scales. The feedback was brutally honest and exactly what I needed to hear.",
+    name: "INDIE ROCKER",
+    role: "Independent Artist",
+    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=I",
   },
   {
-    quote: "As a producer, getting unbiased feedback on my mix is invaluable. SongSmith gave me the clarity I needed to finalize the master for my client's EP.",
-    name: "Marcus R.",
-    role: "Producer & Mix Engineer",
-    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=M",
+    quote: "The AI summary pinpointed that my chorus wasn't landing. I rewrote it based on the constructive themes, and the track is now my most popular release. It's like having an A&R team in my pocket.",
+    name: "Chloe M.",
+    role: "Singer-Songwriter",
+    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=C",
   },
   {
-    quote: "We use SongSmith to test tracks for all our developing artists. It's become an essential part of our A&R workflow for making informed decisions.",
-    name: "Sarah Chen",
-    role: "A&R Manager, Indie Label",
-    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=S",
+    quote: "This is the disruption the music industry needed. We use SongSmith to validate tracks for our entire roster. It's faster and more effective than any other method we've tried.",
+    name: "David Lee",
+    role: "Artist Manager",
+    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=D",
   },
 ];
 
@@ -143,21 +143,21 @@ export default function HomePage() {
         {/* Hero Section */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-4xl mx-auto pt-20 pb-16 md:pt-32 md:pb-24">
           <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 animate-fade-in-down bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
-            Data-Driven Feedback for Better Music.
+            The Secret Weapon of Major Labels is Now Yours.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl animate-fade-in-up [animation-delay:0.2s]">
-            Unlock your music's potential. Replace guesswork with genuine listener feedback and powerful AI analysis to create songs that resonate.
+             For the first time, anyone can have a hit song. We've unlocked the music industry's most powerful tool—the focus group—and made it available to every artist, everywhere.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
             <Button asChild size="lg" className="group transition-transform hover:scale-105">
               <Link href="/pricing" className="text-base px-8 py-3">
-                View Plans & Get Started
+                Start Your First Focus Group
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="group text-base px-8 py-3 transition-transform hover:scale-105">
               <Link href="/how-it-works">
-                How It Works
+                See How It Works
               </Link>
             </Button>
           </div>
@@ -185,10 +185,10 @@ export default function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16 animate-fade-in-up">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">
-                 Music Focus<span className="text-purple-400">.</span>Group
+                 Music Focus<span className="text-primary">.</span>Group
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto mt-4">
-                A simple, four-step process to transform your songs with authentic human feedback and powerful AI insights.
+                Our four-step process transforms your raw talent into a market-tested hit. This is how the pros do it.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -228,10 +228,10 @@ export default function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in-up">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-accent to-primary bg-clip-text text-transparent mb-4">
-                Get Started Today
+                Pricing that Empowers
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                Transparent pricing for every stage of your music career. Choose a plan and get feedback in days.
+                Affordable, transparent pricing for every stage of your music career. Your first hit is closer than you think.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
@@ -287,10 +287,10 @@ export default function HomePage() {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-12 md:mb-16 animate-fade-in-up">
                     <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
-                       Loved by Artists & Producers
+                       Built for the New Music Economy
                     </h2>
                      <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                        Don't just take our word for it. Here's what creators are saying about SongSmith Analytics.
+                        Here's what the first wave of disruptive artists are saying.
                     </p>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

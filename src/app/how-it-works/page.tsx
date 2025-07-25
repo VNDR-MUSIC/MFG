@@ -14,18 +14,18 @@ const UserPlus = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const artistSteps = [
-  { id: 1, title: "Sign Up & Create Profile", description: "Join SongSmith Analytics and set up your artist profile with your genre and style preferences.", icon: UserPlus },
-  { id: 2, title: "Submit Your Song", description: "Upload your track (MP3, WAV) and choose a feedback package that suits your needs.", icon: Music },
-  { id: 3, title: "Target Your Audience", description: "Optionally, specify listener demographics for focused feedback (premium feature).", icon: Users },
-  { id: 4, title: "Receive Feedback", description: "Our curated listeners review your song. Get detailed written feedback and an AI-powered summary.", icon: Send },
-  { id: 5, title: "Improve & Succeed", description: "Use the insights to refine your music, understand your audience, and boost your career.", icon: Award },
+  { id: 1, title: "Sign Up & Create Profile", description: "Join the movement. Set up your artist profile and prepare to make data-driven music.", icon: UserPlus },
+  { id: 2, title: "Submit Your Song", description: "Upload your track and choose a feedback package. This is where you level the playing field.", icon: Music },
+  { id: 3, title: "Target Your Audience", description: "Optionally, specify listener demographics for focused feedback, just like a major label would.", icon: Users },
+  { id: 4, title: "Receive Your Report", description: "Our focus group listens and provides feedback. Get raw comments and a powerful AI-powered summary.", icon: Send },
+  { id: 5, title: "Refine Your Hit", description: "Use the insights to refine your music, connect with your audience, and release with confidence.", icon: Award },
 ];
 
 const listenerSteps = [
-  { id: 1, title: "Join Our Listener Panel", description: "Sign up and tell us about your music tastes. Get invited to review new music.", icon: UserPlus },
-  { id: 2, title: "Accept Review Invites", description: "Receive email invitations to listen to and review songs that match your profile.", icon: Mic },
-  { id: 3, title: "Listen & Review", description: "Listen to the track (one-play enforcement) and provide honest, constructive written feedback.", icon: Headphones },
-  { id: 4, title: "Track Your History", description: "See a record of songs you've reviewed and contribute to shaping new music.", icon: ListChecks },
+  { id: 1, title: "Join Our Listener Panel", description: "Sign up and tell us about your music tastes. Become an influencer in the new music economy.", icon: UserPlus },
+  { id: 2, title: "Accept Review Invites", description: "Receive invitations to listen to new, unreleased music that matches your profile.", icon: Mic },
+  { id: 3, title: "Give Your Expert Opinion", description: "Listen to the track and provide honest, constructive feedback. Your voice matters.", icon: Headphones },
+  { id: 4, title: "Shape the Future of Music", description: "See a record of songs you've reviewed and know you're contributing to real artists' careers.", icon: ListChecks },
   { id: 5, title: "Get Rewarded", description: "Earn points or other incentives for quality reviews (feature coming soon).", icon: Award },
 ];
 
@@ -34,15 +34,15 @@ export default function HowItWorksPage() {
     <AppLayout>
       <div className="space-y-12">
         <section className="text-center">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">How SongSmith Analytics Works</h1>
+          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">How It Works</h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Simple steps to get valuable feedback on your music or to help artists by sharing your opinion.
+            We're democratizing the music industry. Here’s how you can join, whether you're an artist or a listener.
           </p>
         </section>
 
         <section>
           <h2 className="font-headline text-2xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
-            <Music className="h-7 w-7 text-accent" /> For Artists
+            <Music className="h-7 w-7 text-accent" /> For Artists: The Path to a Hit
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {artistSteps.map((step) => (
@@ -65,7 +65,7 @@ export default function HowItWorksPage() {
 
         <section>
           <h2 className="font-headline text-2xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
-            <Headphones className="h-7 w-7 text-accent" /> For Listeners
+            <Headphones className="h-7 w-7 text-accent" /> For Listeners: Become an Influencer
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {listenerSteps.map((step) => (
