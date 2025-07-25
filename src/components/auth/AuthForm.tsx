@@ -41,14 +41,21 @@ export function AuthForm({ mode }: AuthFormProps) {
     if (user) {
       const userRef = doc(db, 'users', user.uid);
       const userSnap = await getDoc(userRef);
-      if (!userSnap.exists() || isNewUser) { // Ensure we set role for brand new signups
+      if (!userSnap.exists() || isNewUser) { 
         await setDoc(userRef, {
           uid: user.uid,
           email: user.email,
           displayName: user.displayName || displayName.trim() || user.email?.split('@')[0] || 'Anonymous User',
           createdAt: serverTimestamp(),
           role: 'neutral', // Default role for all new users
-        }, { merge: true }); // Merge true in case of Google sign-in on existing auth user but no Firestore doc
+          // Initialize artist profile fields
+          bio: '',
+          profilePictureUrl: user.photoURL || '',
+          spotifyLink: '',
+          appleMusicLink: '',
+          twitterLink: '',
+          instagramLink: '',
+        }, { merge: true });
       }
     }
   };
@@ -75,19 +82,16 @@ export function AuthForm({ mode }: AuthFormProps) {
         }
         await handleUserCreationInFirestore(userCredential, true);
         toast({ title: "Success", description: "Account created successfully!" });
-        router.push('/dashboard/neutral'); // Redirect new users to neutral dashboard
+        router.push('/dashboard/neutral');
       } catch (error: any) {
         toast({ title: "Signup Failed", description: error.message, variant: "destructive" });
       }
     } else { // Login mode
       try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        // Role is fetched by AuthContext, Navbar will handle correct dashboard link.
-        // We can redirect to a generic place, or let AuthContext settle and Navbar handle.
-        // For simplicity, redirecting to neutral and letting Navbar + role-specific pages handle it.
-        await handleUserCreationInFirestore(userCredential, false); // Check and create doc if missing (e.g. imported user)
+        await handleUserCreationInFirestore(userCredential, false);
         toast({ title: "Success", description: "Logged in successfully!" });
-        router.push('/dashboard/neutral'); // Redirect all logins here for now
+        router.push('/dashboard/neutral');
       } catch (error: any) {
         toast({ title: "Login Failed", description: error.message, variant: "destructive" });
       }
@@ -100,12 +104,11 @@ export function AuthForm({ mode }: AuthFormProps) {
     const provider = new GoogleAuthProvider();
     try {
       const userCredential = await signInWithPopup(auth, provider);
-      // Check if user is new by trying to get their Firestore doc
       const userRef = doc(db, 'users', userCredential.user.uid);
       const userSnap = await getDoc(userRef);
       await handleUserCreationInFirestore(userCredential, !userSnap.exists());
       toast({ title: "Success", description: "Signed in with Google successfully!" });
-      router.push('/dashboard/neutral'); // Redirect all Google sign-ins here
+      router.push('/dashboard/neutral');
     } catch (error: any) {
       toast({ title: "Google Sign-In Failed", description: error.message, variant: "destructive" });
     }
