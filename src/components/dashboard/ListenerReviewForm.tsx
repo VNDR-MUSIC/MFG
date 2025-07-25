@@ -62,7 +62,7 @@ const RatingInput = ({ control, name, label }: { control: any, name: keyof SongF
                     id={name}
                 >
                     {[1, 2, 3, 4, 5].map((value) => (
-                    <div key={value} className="flex flex-col items-center space-y-1">
+                    <div key={`${name}-${value}`} className="flex flex-col items-center space-y-1">
                         <RadioGroupItem value={String(value)} id={`${name}-${value}`} />
                         <Label htmlFor={`${name}-${value}`} className="text-xs">{value}</Label>
                     </div>
