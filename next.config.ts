@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
         hostname: 'indiemedia.llc',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
