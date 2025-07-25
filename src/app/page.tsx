@@ -126,7 +126,7 @@ export default function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">
-                Music Focus Group
+                Music Focus<span className="text-accent">.</span>Group
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
                 SongSmith Analytics connects you with real listeners to gather authentic feedback on your music. Our platform then uses AI to distill this feedback into actionable insights, helping you create better songs.
