@@ -7,14 +7,16 @@ const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM
 export function Logo() {
   return (
     <Link href="/" className="flex items-center" aria-label="SongSmith Analytics Home">
-      <Image 
-        src={LOGO_URL} 
-        alt="SongSmith Analytics Logo" 
-        width={140} 
-        height={35} 
-        priority 
-        className="object-contain"
-      />
+      <div className="relative h-9 w-40">
+        <Image 
+          src={LOGO_URL} 
+          alt="SongSmith Analytics Logo" 
+          fill
+          priority 
+          className="object-contain"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
+      </div>
     </Link>
   );
 }
