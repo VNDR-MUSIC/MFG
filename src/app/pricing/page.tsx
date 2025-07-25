@@ -92,12 +92,12 @@ export default function PricingPage() {
           {pricingTiers.map((tier) => (
             <Card
               key={tier.name}
-              className={`flex flex-col bg-card shadow-lg hover:shadow-primary/20 transition-all duration-300 ${
-                tier.recommended ? "border-2 border-primary ring-4 ring-primary/20 relative" : ""
+              className={`flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 ${
+                tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative" : ""
               }`}
             >
               {tier.recommended && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold shadow-lg shadow-primary/30">
                   Recommended
                 </div>
               )}

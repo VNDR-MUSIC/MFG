@@ -1,22 +1,24 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input';
-import { Label } from "@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Loader2, User, Link as LinkIcon, Upload, Music, Twitter, Instagram, Save } from "lucide-react";
+import { Loader2, Upload, Music, Twitter, Instagram, Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { db, storage } from '@/lib/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { updateProfile } from 'firebase/auth';
 import Image from 'next/image';
+import Link from 'next/link';
 
-const defaultProfilePic = 'https://placehold.co/128x128.png';
+const defaultProfilePic = 'https://placehold.co/128x128/1a0b2e/ffffff.png';
 
 export default function ArtistProfilePage() {
   const { currentUser, loading: authLoading } = useAuth();
@@ -148,7 +150,7 @@ export default function ArtistProfilePage() {
         </section>
 
         <form onSubmit={handleSubmit}>
-          <Card className="bg-card shadow-xl">
+          <Card className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20">
             <CardHeader>
               <CardTitle className="text-xl">Edit Your Profile</CardTitle>
             </CardHeader>
@@ -186,7 +188,7 @@ export default function ArtistProfilePage() {
             </CardContent>
           </Card>
           
-          <Card className="bg-card shadow-xl mt-6">
+          <Card className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 mt-6">
             <CardHeader>
               <CardTitle className="text-xl">Links & Socials</CardTitle>
               <CardDescription>Add links to your music and social media profiles.</CardDescription>
