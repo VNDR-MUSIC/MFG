@@ -7,7 +7,7 @@ import { SongUploadForm } from "@/components/dashboard/SongUploadForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle, CreditCard, EyeIcon } from "lucide-react";
+import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle, CreditCard, EyeIcon, PartyPopper } from "lucide-react";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
@@ -154,7 +154,7 @@ export default function ArtistDashboardPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="text-xl font-bold">{isLoadingSongs ? <Loader2 className="h-5 w-5 animate-spin" /> : songs.length}</div>
-                    <p className="text-xs text-muted-foreground">songs submitted</p>
+                    <p className="text-xs text-muted-foreground">songs submitted for feedback</p>
                 </CardContent>
             </Card>
              <Card className="bg-card">
@@ -167,30 +167,28 @@ export default function ArtistDashboardPage() {
                     <p className="text-xs text-muted-foreground">total comments across all songs</p>
                 </CardContent>
             </Card>
-            <Card className="bg-card">
+            <Card className="bg-card col-span-1 md:col-span-2 lg:col-span-1">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-xs font-medium">VSD Token Balance</CardTitle>
-                     <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="group">
-                        <Image src={VSD_LOGO_URL} alt="VSD Token" width={18} height={18} className="rounded-full group-hover:opacity-80 transition-opacity"/>
-                    </Link>
+                    <CardTitle className="text-xs font-medium">Listening Parties</CardTitle>
+                    <PartyPopper className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-xl font-bold">Manage VSD Tokens</div>
+                    <div className="text-xl font-bold">Host a Live Event</div>
                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
-                      <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
-                        Purchase VSD Tokens
+                      <Link href="/dashboard/artist/listening-party/create">
+                        Create New Listening Party
                       </Link>
                     </Button>
                 </CardContent>
             </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-xs font-medium">Payment Methods</CardTitle>
-                    <CreditCard className="h-4 w-4 text-muted-foreground" />
+                    <CardTitle className="text-xs font-medium">Account</CardTitle>
+                    <UserCircle className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
                 <CardContent>
-                    <div className="text-sm font-semibold">Stripe / VSD Tokens</div>
-                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="#">Manage (Coming Soon)</Link></Button>
+                    <div className="text-xl font-bold truncate" title={userName}>{userName}</div>
+                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/dashboard/artist/profile">Edit Profile</Link></Button>
                 </CardContent>
             </Card>
         </div>
