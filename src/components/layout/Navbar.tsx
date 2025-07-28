@@ -12,6 +12,9 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { ConnectButton } from '@rainbow-me/rainbowkit';
+import Image from 'next/image';
+
+const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png";
 
 const baseNavLinks = [
   { href: '/how-it-works', label: 'How It Works', icon: Users },
@@ -101,7 +104,7 @@ export function Navbar() {
   if (!isMounted || loading) { 
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto flex h-24 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo />
         </div>
       </header>
@@ -110,8 +113,10 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Logo />
+      <div className="container mx-auto flex h-24 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="md:w-64">
+           <Logo />
+        </div>
         <nav className="hidden md:flex items-center space-x-1">
           {baseNavLinks.map((link) => (
             <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
@@ -139,20 +144,30 @@ export function Navbar() {
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full max-w-xs bg-background p-4">
-              <SheetHeader className="mb-4 text-left">
-                  <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                  <SheetDescription className="sr-only">Navigation links for SongSmith Analytics.</SheetDescription>
-                   <Logo />
-              </SheetHeader>
-              <div className="flex flex-col space-y-2">
-                
-                {baseNavLinks.map((link) => (
-                  <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
-                ))}
-                <hr className="my-2 border-border" />
-                {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
-              </div>
+            <SheetContent side="right" className="w-full max-w-xs bg-background p-0">
+                 <div className="relative h-full w-full">
+                    <Image
+                        src={LOGO_URL}
+                        alt="Songsmith Analytics Logo Background"
+                        layout="fill"
+                        objectFit="cover"
+                        className="opacity-10 z-0"
+                    />
+                    <div className="absolute inset-0 bg-background/80 z-10 p-4 flex flex-col">
+                        <SheetHeader className="mb-4 text-left">
+                            <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                            <SheetDescription className="sr-only">Navigation links for SongSmith Analytics.</SheetDescription>
+                            <Logo />
+                        </SheetHeader>
+                        <div className="flex flex-col space-y-2">
+                            {baseNavLinks.map((link) => (
+                            <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
+                            ))}
+                            <hr className="my-2 border-border" />
+                            {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
+                        </div>
+                    </div>
+                 </div>
             </SheetContent>
           </Sheet>
         </div>
