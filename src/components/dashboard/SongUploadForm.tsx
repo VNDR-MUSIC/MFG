@@ -14,12 +14,10 @@ import { useToast } from '@/hooks/use-toast';
 import { storage, db } from '@/lib/firebase';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import Image from "next/image";
+import { VsdLogo } from "@/components/layout/VsdLogo";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
-
-const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
 
 const genres = ["Pop", "Rock", "Hip Hop", "Electronic", "R&B", "Country", "Jazz", "Classical", "Other"];
@@ -215,7 +213,7 @@ export function SongUploadForm() {
                     Song submissions require VSD Tokens.
                     <Button variant="link" size="sm" asChild className="p-0 h-auto text-xs">
                         <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
-                            <Image src={VSD_LOGO_URL} alt="VSD Token" width={14} height={14} className="rounded-full"/>
+                            <VsdLogo className="h-4 w-4"/>
                             Purchase VSD Tokens
                         </Link>
                     </Button>

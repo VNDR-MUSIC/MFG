@@ -5,8 +5,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { CheckCircle, Star, Zap, Users } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { VsdLogo } from "@/components/layout/VsdLogo";
 
-const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
 
 const pricingTiers = [
@@ -112,7 +112,7 @@ export default function PricingPage() {
                      <p className="text-center text-xs text-muted-foreground">OR</p>
                      <div className="flex justify-center items-center text-center">
                         <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
-                            <Image src={VSD_LOGO_URL} alt="VSD Token" width={20} height={20} className="rounded-full group-hover:opacity-80 transition-opacity"/>
+                            <VsdLogo className="h-5 w-5 group-hover:opacity-80 transition-opacity"/>
                              <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
                         </Link>
                     </div>
@@ -151,8 +151,8 @@ export default function PricingPage() {
               VSD Tokens are a cryptocurrency used on our platform. Click below to learn more and purchase VSD Tokens to use for song submissions.
             </p>
             <Button asChild className="text-sm">
-              <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer">
-                <Image src={VSD_LOGO_URL} alt="VSD Token" width={18} height={18} className="mr-2 rounded-full"/>
+              <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <VsdLogo className="h-5 w-5"/>
                 Purchase VSD Tokens
               </Link>
             </Button>

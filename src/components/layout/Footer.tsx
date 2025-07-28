@@ -4,9 +4,7 @@
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Logo } from './Logo';
-import Image from 'next/image';
-
-const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
+import { VsdLogo } from './VsdLogo';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -63,7 +61,7 @@ export function Footer() {
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
           <div className="mb-4 flex flex-col items-center justify-center space-y-2">
-            <Image src={VSD_LOGO_URL} alt="VSD Network Logo" width={32} height={32} className="rounded-full" />
+            <VsdLogo className="h-8 w-8"/>
             <p className="text-xs">Powered by: VSD Network</p>
           </div>
           <p>&copy; {currentYear} SongSmith Analytics. All rights reserved.</p>

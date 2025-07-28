@@ -8,8 +8,7 @@ import Link from "next/link";
 import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, BarChart3, CheckCircle, Star, Zap } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
-
-const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
+import { VsdLogo } from "@/components/layout/VsdLogo";
 
 const howItWorksSteps = [
   {
@@ -277,7 +276,7 @@ export default function HomePage() {
               ))}
             </div>
              <div className="text-center mt-12">
-                <p className="text-sm text-muted-foreground">Pay with USD or <Image src={VSD_LOGO_URL} alt="VSD Token" width={16} height={16} className="inline rounded-full mx-1"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</p>
+                <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">Pay with USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</p>
              </div>
           </div>
         </section>
