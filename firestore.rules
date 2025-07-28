@@ -4,36 +4,57 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Users collection
+    // Helper function to check if a user is the owner of a document
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    // Helper function to check if user has a specific role
+    function hasRole(role) {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+
+    // Users can read and update their own profile information.
+    // New users are created via server-side logic (AuthForm), so direct create is disallowed.
     match /users/{userId} {
-      // Users can create their own document upon signup
-      // Users can read their own document
-      // Users can update their own document (e.g., display name, role - role updates might need more restriction)
-      allow read, update: if request.auth.uid == userId;
-      // Allow creation if the UID matches and the document doesn't exist yet (or if merging fields during auth)
-      allow create: if request.auth.uid == userId; 
+      allow read, update: if isOwner(userId);
     }
-
-    // Songs collection
+    
+    // Artists can create songs.
+    // Artists can read their own songs.
+    // Listeners and admins can read any song for review purposes.
     match /songs/{songId} {
-      // Any authenticated user can read songs (for browsing by neutral users, listeners, etc.)
       allow read: if request.auth != null;
-
-      // Only users with the 'artist' role can create songs, and must set themselves as artistId
-      allow create: if request.auth.uid == request.resource.data.artistId &&
-                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'artist';
+      allow create: if hasRole('artist');
+      allow update: if isOwner(get(/databases/$(database)/documents/songs/$(songId)).data.artistId);
       
-      // Only the original artist (with 'artist' role) can update or delete their songs
-      allow update, delete: if request.auth.uid == resource.data.artistId &&
-                               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'artist';
+      // Feedback can be created by authenticated listeners.
+      // The artist who owns the song can read the feedback.
+      match /feedbacks/{feedbackId} {
+        allow read: if isOwner(get(/databases/$(database)/documents/songs/$(songId)).data.artistId);
+        allow create: if hasRole('listener');
+      }
     }
+    
+    // Listening party rules
+    match /listeningParties/{partyId} {
+      // Anyone can read party details to join.
+      allow read: if request.auth != null;
+      // The host (artist) can update the party status.
+      allow update: if isOwner(get(/databases/$(database)/documents/listeningParties/$(partyId)).data.artistId);
+      // Artists can create listening parties
+      allow create: if hasRole('artist');
 
-    // ContactSubmissions collection
+      // Authenticated users in the party can create chat messages.
+      match /messages/{messageId} {
+        allow read, create: if request.auth != null;
+      }
+    }
+    
+     // Contact submissions can be created by anyone.
     match /contactSubmissions/{submissionId} {
-        // Allow any authenticated user to create a contact submission
-        allow create: if request.auth != null;
-        // Optionally, restrict read/list/delete to admin roles in a real app
-        allow read, list, update, delete: if false; // Example: No public read/write after creation
+      allow create: if true; // Public write
+      allow read, update, delete: if false; // Only accessible by backend/admins
     }
   }
 }

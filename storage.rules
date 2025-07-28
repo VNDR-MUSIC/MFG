@@ -3,21 +3,30 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // Song files
-    // - Users can write (upload, update, delete) files only within their own user-specific folder.
-    // - Users can read files only from their own user-specific folder.
-    // - Access for listeners to these files for review purposes would typically be handled
-    //   by using the publicly accessible downloadURL (which includes a security token)
-    //   that was saved to Firestore when the song was uploaded.
-    match /songs/{userId}/{allPaths=**} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow write: if request.auth != null && request.auth.uid == userId;
+  
+    // Profile pictures can be uploaded by authenticated users for their own UID.
+    // Max size 2MB, only JPEG or PNG.
+    // Anyone can read profile pictures.
+    match /profile-pictures/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId
+                   && request.resource.size < 2 * 1024 * 1024
+                   && request.resource.contentType.matches('image/jpeg|image/png');
     }
-
-    // Example for future features like user profile pictures:
-    // match /user-profiles/{userId}/{fileName} {
-    //   allow read: if request.auth != null; // Allow all authenticated users to read profile pics
-    //   allow write: if request.auth != null && request.auth.uid == userId; // Only owner can write
-    // }
+    
+    // Song files can be uploaded by the authenticated artist.
+    // Max size 10MB, only MP3 or WAV audio.
+    // Anyone can read song files (for listening).
+    match /songs/{artistId}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == artistId
+                   && request.resource.size < 10 * 1024 * 1024
+                   && request.resource.contentType.matches('audio/mpeg|audio/wav|audio/mp3');
+    }
+    
+    // Deny all other writes to storage
+    match /{allPaths=**} {
+      allow write: if false;
+    }
   }
 }
