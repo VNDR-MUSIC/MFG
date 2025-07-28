@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Loader2, Send, Heart, Music, Mic, Users, Play, Pause } from 'lucide-react';
+import Image from 'next/image';
 
 interface PartyDetails {
     id: string;
@@ -148,7 +149,7 @@ export default function ListeningPartyRoom() {
                         </CardHeader>
                         <CardContent className="flex flex-col items-center justify-center space-y-6 p-8">
                              <div className="relative w-64 h-64">
-                                <img src="https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png" alt="Album Art" className="rounded-lg shadow-2xl shadow-black"/>
+                                <Image src="https://placehold.co/256x256.png" alt="Album Art" className="rounded-lg shadow-2xl shadow-black" width={256} height={256} data-ai-hint="album cover" />
                                 <div className="absolute inset-0 bg-black/20 rounded-lg"></div>
                             </div>
                             {isHost && (
@@ -226,4 +227,3 @@ export default function ListeningPartyRoom() {
         </div>
     );
 }
-
