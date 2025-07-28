@@ -64,6 +64,27 @@ const summarizeFocusGroupFeedbackPrompt = ai.definePrompt({
   name: 'summarizeFocusGroupFeedbackPrompt',
   input: {schema: SummarizeFocusGroupFeedbackInputSchema},
   output: {schema: SummarizeFocusGroupFeedbackOutputSchema},
+  model: 'googleai/gemini-1.5-flash-latest',
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+        threshold: 'BLOCK_NONE',
+      },
+       {
+        category: 'HARM_CATEGORY_HATE_SPEECH',
+        threshold: 'BLOCK_NONE',
+      },
+       {
+        category: 'HARM_CATEGORY_HARASSMENT',
+        threshold: 'BLOCK_NONE',
+      },
+       {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_NONE',
+      },
+    ]
+  },
   prompt: `You are an expert A&R assistant for an independent record label called "IMG". Your task is to analyze raw listener feedback for a new song and provide a structured, insightful summary for the artist.
 
 Analyze the following collection of listener feedback for the song "{{songTitle}}" by "{{artistName}}".
