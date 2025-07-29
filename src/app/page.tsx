@@ -144,7 +144,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
             <Button asChild size="lg" className="group transition-transform hover:scale-105">
               <Link href="/pricing" className="text-base px-8 py-3">
-                Start Your First Focus Group
+                Get Started
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
