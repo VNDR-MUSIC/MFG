@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Loader2, PartyPopper, Calendar, Clock, Ticket, Users, Mic, Info } from "lucide-react";
+import { Loader2, PartyPopper, Calendar, Clock, Ticket, Users, Mic, Info, CreditCard } from "lucide-react";
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { db } from '@/lib/firebase';
@@ -21,6 +21,20 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import Link from 'next/link';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
+const pricingOptions = {
+    artist_pays_partial: {
+        artistFee: 99,
+        guestFee: 1.99,
+        description: "You pay a smaller upfront fee. Each guest pays a small entry fee to join.",
+        label: "Split Fee"
+    },
+    artist_pays_flat: {
+        artistFee: 199,
+        guestFee: 0,
+        description: "You cover the entire cost with a single flat fee, so your guests can attend for free.",
+        label: "Artist Pays All"
+    },
+};
 
 const createPartySchema = z.object({
   title: z.string().min(5, { message: "Title must be at least 5 characters." }).max(100),
@@ -48,6 +62,7 @@ export default function CreateListeningPartyPage() {
     });
 
     const pricingModel = watch('pricingModel');
+    const selectedPrice = pricingOptions[pricingModel].artistFee;
 
     const handleCreateParty = async (data: CreatePartyForm) => {
         if (!currentUser) {
@@ -56,6 +71,9 @@ export default function CreateListeningPartyPage() {
         }
 
         setIsLoading(true);
+        
+        // Simulate payment processing
+        await new Promise(resolve => setTimeout(resolve, 1500));
 
         try {
             const eventTimestamp = new Date(`${data.eventDate}T${data.eventTime}`);
@@ -71,7 +89,7 @@ export default function CreateListeningPartyPage() {
                 createdAt: serverTimestamp(),
             });
             
-            toast({ title: "Party Created!", description: "Your listening party has been scheduled." });
+            toast({ title: "Payment Successful & Party Created!", description: "Your listening party has been scheduled." });
             router.push(`/listening-party/${partyRef.id}`);
 
         } catch (error: any) {
@@ -93,7 +111,7 @@ export default function CreateListeningPartyPage() {
                         <PartyPopper className="h-8 w-8 text-accent"/> Create a Listening Party
                     </h1>
                     <p className="text-muted-foreground text-base">
-                        Host an exclusive online event for your fans to hear your new album.
+                        Host an exclusive, paid online event for your fans to hear your new music.
                     </p>
                 </section>
                 
@@ -129,7 +147,7 @@ export default function CreateListeningPartyPage() {
 
                     <Card className="bg-card/80 mt-6">
                         <CardHeader>
-                            <CardTitle className="text-xl">Pricing Model</CardTitle>
+                            <CardTitle className="text-xl">Select Pricing Model</CardTitle>
                             <CardDescription>Choose how to cover the platform fee for this event.</CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -143,40 +161,32 @@ export default function CreateListeningPartyPage() {
                                         className="grid md:grid-cols-2 gap-4"
                                         disabled={isLoading}
                                     >
-                                        <Label htmlFor="artist_pays_partial" className={`rounded-lg border-2 p-4 cursor-pointer transition-all ${pricingModel === 'artist_pays_partial' ? 'border-primary bg-primary/5' : 'border-border'}`}>
+                                       {Object.entries(pricingOptions).map(([key, option]) => (
+                                         <Label key={key} htmlFor={key} className={`rounded-lg border-2 p-4 cursor-pointer transition-all ${pricingModel === key ? 'border-primary bg-primary/5' : 'border-border'}`}>
                                             <div className="flex items-start gap-4">
-                                                <RadioGroupItem value="artist_pays_partial" id="artist_pays_partial" className="mt-1"/>
+                                                <RadioGroupItem value={key} id={key} className="mt-1"/>
                                                 <div className="flex-1">
-                                                    <p className="font-semibold">Split Fee</p>
-                                                    <p className="text-sm text-muted-foreground mt-1">You pay a smaller upfront fee. Each guest pays a small entry fee.</p>
-                                                    <p className="text-base font-bold mt-2">$99 Artist Fee + $1.99/guest</p>
+                                                    <p className="font-semibold">{option.label}</p>
+                                                    <p className="text-sm text-muted-foreground mt-1">{option.description}</p>
+                                                    <p className="text-base font-bold mt-2">${option.artistFee} Artist Fee {option.guestFee > 0 && `+ $${option.guestFee}/guest`}</p>
                                                 </div>
                                             </div>
                                         </Label>
-                                         <Label htmlFor="artist_pays_flat" className={`rounded-lg border-2 p-4 cursor-pointer transition-all ${pricingModel === 'artist_pays_flat' ? 'border-primary bg-primary/5' : 'border-border'}`}>
-                                             <div className="flex items-start gap-4">
-                                                <RadioGroupItem value="artist_pays_flat" id="artist_pays_flat" className="mt-1"/>
-                                                <div className="flex-1">
-                                                    <p className="font-semibold">Artist Pays All</p>
-                                                    <p className="text-sm text-muted-foreground mt-1">You pay a single flat fee. Your guests get free entry.</p>
-                                                    <p className="text-base font-bold mt-2">$199 Artist Fee</p>
-                                                </div>
-                                            </div>
-                                        </Label>
+                                       ))}
                                     </RadioGroup>
                                 )}
                             />
                             <Alert className="mt-4">
                                 <Info className="h-4 w-4 text-accent" />
-                                <AlertTitle>Platform Fee</AlertTitle>
+                                <AlertTitle>How It Works</AlertTitle>
                                 <AlertDescription className="text-xs">
-                                    For the "Split Fee" model, the platform retains 50% of each guest's entry fee. All artist fees are processed upon party creation.
+                                    The artist fee is charged upon creation. For the "Split Fee" model, the platform retains 50% of each guest's entry fee.
                                 </AlertDescription>
                             </Alert>
                         </CardContent>
                          <CardFooter>
                             <Button type="submit" className="w-full text-base" disabled={isLoading}>
-                                {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin"/> Scheduling Party...</> : "Create Party & Proceed to Payment"}
+                                {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin"/> Processing Payment...</> : <><CreditCard className="mr-2 h-4 w-4"/>Create Party & Pay ${selectedPrice}</>}
                             </Button>
                         </CardFooter>
                     </Card>
