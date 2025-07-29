@@ -5,6 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { VideoBackground } from '@/components/layout/VideoBackground';
 import { AuthProvider } from '@/context/AuthContext';
 import { Web3Providers } from '@/components/providers/Web3Providers';
+import { config } from 'dotenv';
+
+config(); // Load environment variables at the very top
 
 export const metadata: Metadata = {
   title: 'MusicFocus.Group - AI & Human Focus Groups for Your Music',
