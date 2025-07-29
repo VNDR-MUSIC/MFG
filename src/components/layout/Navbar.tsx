@@ -24,8 +24,7 @@ const baseNavLinks = [
 
 const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
   <>
-    <NavLinkItem href="/login" label="Login" icon={LogIn} mobile={mobile} />
-    <NavLinkItem href="/signup" label="Sign Up" icon={UserPlus} primary mobile={mobile} />
+    <NavLinkItem href="/signup" label="Get Started" icon={UserPlus} primary mobile={mobile} />
   </>
 );
 
