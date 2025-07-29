@@ -22,7 +22,7 @@ const howItWorksSteps = [
     icon: Users,
     title: "2. Reach a Real Audience",
     description: "Your song is sent to a curated panel of listeners—a real focus group—whose tastes match your genre.",
-    image: "https://images.unsplash.com/photo-1533139143976-3e9ae5c1a084?q=80&w=2070&auto=format&fit=crop",
+    image: "https://placehold.co/600x400.png",
     aiHint: "diverse audience listening"
   },
   {
