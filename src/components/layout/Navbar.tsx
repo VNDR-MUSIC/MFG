@@ -21,7 +21,7 @@ const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
     <Button variant="ghost" asChild className={cn("justify-start w-full md:w-auto text-sm", mobile && "text-foreground hover:bg-accent/10")}>
         <Link href="/login">Login</Link>
     </Button>
-    <NavLinkItem href="/signup" label="Sign Up" icon={UserPlus} primary mobile={mobile} />
+    <NavLinkItem href="/signup" label="Get Started" icon={UserPlus} primary mobile={mobile} />
   </>
 );
 
@@ -110,7 +110,7 @@ export function Navbar() {
   
   if (!isMounted || loading) { 
     return (
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-black backdrop-blur supports-[backdrop-filter]:bg-black/60">
         <div className="container mx-auto flex h-28 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo />
         </div>
@@ -119,7 +119,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-black backdrop-blur supports-[backdrop-filter]:bg-black/60">
       <div className="container mx-auto flex h-28 items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="md:w-64">
            <Logo />
