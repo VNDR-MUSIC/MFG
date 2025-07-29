@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
-import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, BarChart3, CheckCircle, Star, Zap } from "lucide-react";
+import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, BarChart3, CheckCircle, Star, Zap, UserPlus, Music, PartyPopper } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
 import { VsdLogo } from "@/components/layout/VsdLogo";
@@ -16,7 +16,7 @@ const howItWorksSteps = [
     title: "1. Upload Your Song",
     description: "Securely upload your track (MP3/WAV). You're now doing what A&R teams at major labels do every day.",
     image: "https://placehold.co/600x400.png",
-    aiHint: "music studio producer"
+    aiHint: "music producer"
   },
   {
     icon: Users,
@@ -30,14 +30,14 @@ const howItWorksSteps = [
     title: "3. Gather Actionable Data",
     description: "Receive detailed, structured feedback on everything from the mix to marketability, just like an industry report.",
     image: "https://placehold.co/600x400.png",
-    aiHint: "analytics chart data"
+    aiHint: "analytics data"
   },
   {
     icon: Sparkles,
     title: "4. Unlock Key Insights",
     description: "Our analysis engine reviews every comment to give you a clear, executive-level summary. Find your 'it' factor in seconds.",
     image: "https://placehold.co/600x400.png",
-    aiHint: "data visualization dashboard"
+    aiHint: "data dashboard"
   },
 ];
 
@@ -61,47 +61,45 @@ const benefits = [
 
 const pricingTiers = [
   {
-    name: "Free",
-    description: "Sign up and explore the platform, no cost involved.",
+    name: "Free Account",
+    description: "Your starting point to access all our services.",
     features: [
-      "Create a Free Account",
+      "Create a Free Artist Account",
       "Explore Artist & Listener Dashboards",
-      "Access to 'Feedback Analysis' tool (with sample data)",
+      "Ability to Purchase Song Reviews",
+      "Ability to Book Listening Parties",
     ],
     cta: "Sign Up for Free",
     href: "/signup",
     icon: UserPlus,
-    recommended: false,
-    price: "0",
-  },
-  {
-    name: "Premium Review",
-    description: "In-depth analysis and powerful insights.",
-    features: [
-      "Everything in Free, plus:",
-      "Submit Your Songs (paid per submission)",
-      "25 Listener Reviews per Song",
-      "Advanced Demographic Targeting",
-      "Detailed Written Feedback",
-      "Full 'Feedback Analysis' Access",
-    ],
-    cta: "Get Started",
-    href: "/pricing",
-    icon: Star,
     recommended: true,
   },
   {
-    name: "A&R Special",
-    description: "Direct feedback from industry professionals.",
-    features: [
-      "Everything in Premium, plus:",
-      "Review by 2 A&R Professionals",
-      "Industry Potential Assessment",
-      "Personalized Video Feedback Snippet",
+    name: "Song Reviews",
+    description: "Get detailed feedback reports from our listener panel.",
+     features: [
+      "Starting at $10 or 99 VSD per song",
+      "25+ Listener Reviews per Song",
+      "AI-Powered Analysis Reports",
+      "A&R Professional Review Options",
     ],
     cta: "Learn More",
     href: "/pricing",
-    icon: Zap,
+    icon: Music,
+    recommended: false,
+  },
+  {
+    name: "Listening Parties",
+    description: "Host live, interactive events with your fans.",
+    features: [
+      "Starting at $99 per event",
+      "Real-time chat and feedback",
+      "Host Q&A sessions",
+      "Flexible pricing models",
+    ],
+    cta: "Learn More",
+    href: "/pricing",
+    icon: PartyPopper,
     recommended: false,
   },
 ];
@@ -224,7 +222,7 @@ export default function HomePage() {
                 Pricing that Empowers
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                Start for free, then choose a plan that fits your needs. Your first hit is closer than you think.
+                Start with a free account, then choose the services that fit your needs. Your first hit is closer than you think.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
@@ -248,15 +246,6 @@ export default function HomePage() {
                     <CardDescription className="text-muted-foreground h-10 text-sm">{tier.description}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-grow mt-4">
-                    {tier.price ? (
-                        <div className='text-center mb-6'>
-                            <span className="text-4xl font-extrabold">Free</span>
-                        </div>
-                    ) : (
-                        <div className='text-center mb-6 h-[40px] flex items-center justify-center'>
-                            <span className="text-muted-foreground">Paid Submissions</span>
-                        </div>
-                    )}
                     <ul className="space-y-3 text-sm text-left">
                       {tier.features.map((feature) => (
                         <li key={feature} className="flex items-start">
@@ -275,7 +264,7 @@ export default function HomePage() {
               ))}
             </div>
              <div className="text-center mt-12">
-                <div className="text-sm text-muted-foreground flex items-center justify-center gap-2">Paid submissions use USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</div>
+                <div className="text-sm text-muted-foreground flex items-center justify-center gap-2">Paid services use USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</div>
              </div>
           </div>
         </section>
