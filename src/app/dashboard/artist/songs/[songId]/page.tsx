@@ -15,10 +15,11 @@ import Link from 'next/link';
 import type { SongFeedback } from '@/components/dashboard/ListenerReviewForm';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { summarizeFocusGroupFeedback, SummarizeFocusGroupFeedbackOutput } from '@/ai/flows/summarize-focus-group-feedback';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 
 interface SongDetails {
   id: string;
@@ -174,6 +175,7 @@ export default function ArtistSongFeedbackPage() {
   }
 
   return (
+    <TooltipProvider>
     <AppLayout>
       <div className="space-y-8">
         <div>
@@ -199,7 +201,7 @@ export default function ArtistSongFeedbackPage() {
                                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                                     <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false}/>
                                     <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} allowDecimals={false}/>
-                                    <Tooltip
+                                    <RechartsTooltip
                                         cursor={{fill: 'hsl(var(--muted))'}}
                                         contentStyle={{
                                             backgroundColor: 'hsl(var(--background))',
@@ -226,10 +228,17 @@ export default function ArtistSongFeedbackPage() {
                             <div className="space-y-6">
                                 <div>
                                     <h3 className="font-semibold text-lg text-primary">{aiSummary.finalVerdict}</h3>
-                                    <div className="flex items-center gap-3 mt-2">
-                                        <Progress value={aiSummary.sentimentScore * 10} className="w-full h-3" />
-                                        <span className="font-bold text-lg">{aiSummary.sentimentScore.toFixed(1)}<span className="text-sm text-muted-foreground">/10</span></span>
-                                    </div>
+                                     <div className="flex items-center gap-3 mt-2">
+                                      <Tooltip>
+                                          <TooltipTrigger className="w-full">
+                                            <Progress value={aiSummary.sentimentScore * 10} className="w-full h-3" />
+                                          </TooltipTrigger>
+                                          <TooltipContent>
+                                            <p className="text-sm">This score (out of 10) reflects the overall positive vs. negative sentiment detected in the feedback.</p>
+                                          </TooltipContent>
+                                      </Tooltip>
+                                      <span className="font-bold text-lg">{aiSummary.sentimentScore.toFixed(1)}<span className="text-sm text-muted-foreground">/10</span></span>
+                                  </div>
                                 </div>
                                 <div>
                                     <h4 className="font-semibold text-foreground mb-2">Overall Summary</h4>
@@ -316,5 +325,6 @@ export default function ArtistSongFeedbackPage() {
         <ArtistFeedbackDisplay feedbacks={feedbacks} isLoading={isLoading} />
       </div>
     </AppLayout>
+    </TooltipProvider>
   );
 }

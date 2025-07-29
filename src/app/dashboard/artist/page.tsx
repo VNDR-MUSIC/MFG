@@ -13,6 +13,7 @@ import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import Image from "next/image";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 const VSD_PURCHASE_URL = "https://vsd.network";
@@ -139,6 +140,7 @@ export default function ArtistDashboardPage() {
   }
 
   return (
+    <TooltipProvider>
     <AppLayout>
       <div className="space-y-8">
         <section>
@@ -168,18 +170,25 @@ export default function ArtistDashboardPage() {
                 </CardContent>
             </Card>
             <Card className="bg-card col-span-1 md:col-span-2 lg:col-span-1">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-xs font-medium">Paid Listening Parties</CardTitle>
-                    <PartyPopper className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-xl font-bold">Host a Live Event</div>
-                    <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
-                      <Link href="/dashboard/artist/listening-party/create">
-                        Create New Listening Party
-                      </Link>
-                    </Button>
-                </CardContent>
+                 <Tooltip>
+                    <TooltipTrigger className="w-full text-left">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-xs font-medium">Paid Listening Parties</CardTitle>
+                            <PartyPopper className="h-4 w-4 text-muted-foreground" />
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-xl font-bold">Host a Live Event</div>
+                            <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
+                              <Link href="/dashboard/artist/listening-party/create">
+                                Create New Listening Party
+                              </Link>
+                            </Button>
+                        </CardContent>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p className="text-sm">Host a paid, live event for your fans to hear new music and give real-time feedback.</p>
+                    </TooltipContent>
+                </Tooltip>
             </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -233,5 +242,6 @@ export default function ArtistDashboardPage() {
         </section>
       </div>
     </AppLayout>
+    </TooltipProvider>
   );
 }

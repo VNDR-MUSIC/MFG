@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { UploadCloud, Music, Tag, Type, Loader2, Info } from 'lucide-react';
+import { UploadCloud, Music, Tag, Type, Loader2, Info, HelpCircle } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -17,6 +17,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { VsdLogo } from "@/components/layout/VsdLogo";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const VSD_PURCHASE_URL = "https://vsd.network";
 
@@ -119,6 +120,7 @@ export function SongUploadForm() {
   };
 
   return (
+    <TooltipProvider>
     <Card className="w-full max-w-2xl mx-auto bg-card shadow-xl">
       <CardHeader>
         <CardTitle className="font-headline text-2xl flex items-center">
@@ -196,7 +198,17 @@ export function SongUploadForm() {
           </div>
 
            <div className="space-y-1.5">
-            <Label htmlFor="tier">Feedback Tier (Paid with VSD Tokens)</Label>
+                <Label htmlFor="tier" className="flex items-center gap-2">
+                    Feedback Tier (Paid with VSD Tokens)
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help"/>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p className="max-w-xs text-sm">VSD Tokens are a cryptocurrency used for transactions on our platform. Select a tier to see the cost.</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </Label>
             <Select onValueChange={setTier} value={tier} required disabled={isLoading}>
               <SelectTrigger id="tier">
                 <SelectValue placeholder="Select feedback tier" />
@@ -240,5 +252,6 @@ export function SongUploadForm() {
         </Button>
       </CardFooter>
     </Card>
+    </TooltipProvider>
   );
 }
