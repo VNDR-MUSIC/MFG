@@ -19,11 +19,22 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
     const [currentTime, setCurrentTime] = useState(0);
     const [volume, setVolume] = useState(0.75);
     const [isMuted, setIsMuted] = useState(false);
+    const [colors, setColors] = useState({ primary: '#000', accent: '#000'});
 
     const audioContextRef = useRef<AudioContext | null>(null);
     const analyserRef = useRef<AnalyserNode | null>(null);
     const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
     const animationFrameRef = useRef<number>();
+
+     useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const computedStyle = getComputedStyle(document.documentElement);
+            setColors({
+                primary: computedStyle.getPropertyValue('--primary').trim(),
+                accent: computedStyle.getPropertyValue('--accent').trim()
+            });
+        }
+    }, []);
 
     useEffect(() => {
         const audio = audioRef.current;
@@ -208,13 +219,13 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-center gap-4">
-                           <button onClick={togglePlayPause} className="bg-primary/80 text-primary-foreground rounded-full p-4 hover:bg-primary hover:scale-110 transition-all duration-300 shadow-lg shadow-primary/40">
+                        <div className="flex items-center justify-center gap-6 bg-black/30 backdrop-blur-sm p-3 rounded-full">
+                           <button onClick={togglePlayPause} className="bg-primary/90 text-primary-foreground rounded-full p-5 hover:bg-primary hover:scale-110 transition-all duration-300 shadow-lg shadow-primary/50 animate-pulse-slow">
                                 {isPlaying ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
                             </button>
-                            <div className="flex items-center gap-2 w-24">
+                            <div className="flex items-center gap-2 w-28">
                                 <button onClick={toggleMute}>
-                                    {isMuted || volume === 0 ? <VolumeX className="h-5 w-5 text-white/80 hover:text-white" /> : <Volume2 className="h-5 w-5 text-white/80 hover:text-white" />}
+                                    {isMuted || volume === 0 ? <VolumeX className="h-6 w-6 text-white/80 hover:text-white" /> : <Volume2 className="h-6 w-6 text-white/80 hover:text-white" />}
                                 </button>
                                 <input
                                     type="range"
