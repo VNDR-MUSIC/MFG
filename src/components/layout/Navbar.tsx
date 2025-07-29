@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2 } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -83,7 +83,8 @@ export function Navbar() {
   const { toast } = useToast();
 
   const baseNavLinks = [
-    { href: '/how-it-works', label: 'How It Works', icon: Users },
+    { href: '/how-it-works', label: 'For Artists', icon: Users },
+    { href: '/listeners', label: 'For Listeners', icon: Headphones },
     { href: '/pricing', label: 'Pricing', icon: BarChart },
   ];
   
