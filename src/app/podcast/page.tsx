@@ -32,10 +32,8 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
             const primaryColor = computedStyle.getPropertyValue('--primary').trim();
             const accentColor = computedStyle.getPropertyValue('--accent').trim();
 
-            // HSL colors need to be converted to something the canvas understands if they are in var() form
-            // This is a simple fix assuming they are in HSL format like `326 100% 45%`
             const resolveColor = (colorStr: string) => {
-                if (colorStr.includes('var')) return '#FFFFFF'; // fallback
+                if (colorStr.includes('var')) return '#FFFFFF'; 
                 return `hsl(${colorStr})`
             }
             
@@ -119,10 +117,9 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
 
             canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
             
-            // Exaggerated soft glow effect
             canvasCtx.shadowColor = 'rgba(255, 255, 255, 1)';
-            canvasCtx.shadowBlur = 25; // Increased blur for more glow
-            canvasCtx.fillStyle = 'rgba(255, 255, 255, 0.75)'; // Softer, semi-transparent bars
+            canvasCtx.shadowBlur = 25; 
+            canvasCtx.fillStyle = 'rgba(255, 255, 255, 0.75)';
 
             const barWidth = (canvas.width / bufferLength) * 1.5;
             let barHeight;
@@ -190,63 +187,62 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
     };
 
     return (
-        <Card className="bg-card/50 shadow-2xl shadow-primary/20 border-border/20 backdrop-blur-xl overflow-hidden">
-            <div className="relative">
-                <Image 
-                    src={coverArt} 
-                    alt="Podcast cover art" 
-                    data-ai-hint="abstract music"
-                    width={600}
-                    height={600}
-                    className="w-full h-auto object-cover opacity-30 scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent"></div>
+        <Card className="bg-card/50 shadow-2xl shadow-primary/20 border-border/20 backdrop-blur-xl overflow-hidden w-full aspect-square">
+            <div className="relative h-full w-full grid grid-rows-3">
+                <div className="absolute inset-0 -z-10">
+                    <Image 
+                        src={coverArt} 
+                        alt="Podcast cover art" 
+                        data-ai-hint="abstract music"
+                        fill
+                        className="w-full h-full object-cover opacity-30 scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent"></div>
+                </div>
                 
-                <div className="absolute inset-0 flex flex-col justify-between p-6">
-                    <div className="text-white">
-                        <CardTitle className="font-headline text-2xl drop-shadow-lg">Episode 1: The Hit-Making Machine</CardTitle>
-                        <CardDescription className="text-white/80 drop-shadow-md">The Focus Group Podcast</CardDescription>
+                <div className="row-span-1 text-white p-6 self-start">
+                    <CardTitle className="font-headline text-2xl drop-shadow-lg">Episode 1: The Hit-Making Machine</CardTitle>
+                    <CardDescription className="text-white/80 drop-shadow-md">The Focus Group Podcast</CardDescription>
+                </div>
+
+                <div className="row-span-2 space-y-4 self-end p-6">
+                    <canvas ref={canvasRef} width="600" height="100" className="w-full h-24"></canvas>
+                    
+                    <div className="space-y-2">
+                         <input
+                            type="range"
+                            min="0"
+                            max={duration}
+                            value={currentTime}
+                            onChange={handleProgressChange}
+                            className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer range-lg accent-primary"
+                            style={{
+                                 background: `linear-gradient(to right, ${colors.primary} 0%, ${colors.primary} ${(currentTime / duration) * 100}%, #ffffff33 ${(currentTime / duration) * 100}%, #ffffff33 100%)`
+                            }}
+                        />
+                        <div className="flex justify-between text-xs font-mono text-white/70">
+                            <span>{formatTime(currentTime)}</span>
+                            <span>-{formatTime(duration - currentTime)}</span>
+                        </div>
                     </div>
 
-                    <div className="space-y-4">
-                        <canvas ref={canvasRef} width="600" height="100" className="w-full h-24"></canvas>
-                        
-                        <div className="space-y-2">
-                             <input
+                    <div className="flex items-center justify-center gap-6 bg-black/30 backdrop-blur-sm p-3 rounded-full">
+                       <button onClick={togglePlayPause} className="bg-primary/90 text-primary-foreground rounded-full p-5 hover:bg-primary hover:scale-110 transition-all duration-300 shadow-lg shadow-primary/50 animate-pulse-slow">
+                            {isPlaying ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
+                        </button>
+                        <div className="flex items-center gap-2 w-28">
+                            <button onClick={toggleMute}>
+                                {isMuted || volume === 0 ? <VolumeX className="h-6 w-6 text-white/80 hover:text-white" /> : <Volume2 className="h-6 w-6 text-white/80 hover:text-white" />}
+                            </button>
+                            <input
                                 type="range"
                                 min="0"
-                                max={duration}
-                                value={currentTime}
-                                onChange={handleProgressChange}
-                                className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer range-lg accent-primary"
-                                style={{
-                                     background: `linear-gradient(to right, ${colors.primary} 0%, ${colors.primary} ${(currentTime / duration) * 100}%, #ffffff33 ${(currentTime / duration) * 100}%, #ffffff33 100%)`
-                                }}
+                                max="1"
+                                step="0.01"
+                                value={isMuted ? 0 : volume}
+                                onChange={handleVolumeChange}
+                                className="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer range-sm accent-white/80"
                             />
-                            <div className="flex justify-between text-xs font-mono text-white/70">
-                                <span>{formatTime(currentTime)}</span>
-                                <span>-{formatTime(duration - currentTime)}</span>
-                            </div>
-                        </div>
-
-                        <div className="flex items-center justify-center gap-6 bg-black/30 backdrop-blur-sm p-3 rounded-full">
-                           <button onClick={togglePlayPause} className="bg-primary/90 text-primary-foreground rounded-full p-5 hover:bg-primary hover:scale-110 transition-all duration-300 shadow-lg shadow-primary/50 animate-pulse-slow">
-                                {isPlaying ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
-                            </button>
-                            <div className="flex items-center gap-2 w-28">
-                                <button onClick={toggleMute}>
-                                    {isMuted || volume === 0 ? <VolumeX className="h-6 w-6 text-white/80 hover:text-white" /> : <Volume2 className="h-6 w-6 text-white/80 hover:text-white" />}
-                                </button>
-                                <input
-                                    type="range"
-                                    min="0"
-                                    max="1"
-                                    step="0.01"
-                                    value={isMuted ? 0 : volume}
-                                    onChange={handleVolumeChange}
-                                    className="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer range-sm accent-white/80"
-                                />
-                            </div>
                         </div>
                     </div>
                 </div>
