@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home, Podcast, Sparkles } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home, Podcast, BarChart2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -20,7 +20,7 @@ const baseNavLinks = [
   { href: '/how-it-works', label: 'How It Works', icon: Users },
   { href: '/pricing', label: 'Pricing', icon: BarChart },
   { href: '/podcast', label: 'Podcast', icon: Podcast },
-  { href: '/ai-summary', label: 'AI Summary', icon: Sparkles },
+  { href: '/ai-summary', label: 'Feedback Analysis', icon: BarChart2 },
 ];
 
 const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
