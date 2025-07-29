@@ -43,9 +43,6 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  experimental: {
-    allowedDevOrigins: ['https://6000-firebase-studio-1748944156732.cluster-joak5ukfbnbyqspg4tewa33d24.cloudworkstations.dev'],
-  },
   async headers() {
     return [
       {
