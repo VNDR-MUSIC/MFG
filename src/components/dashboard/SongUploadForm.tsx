@@ -13,16 +13,18 @@ import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { storage, db } from '@/lib/firebase';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp, doc, updateDoc, writeBatch } from 'firebase/firestore';
 import { VsdLogo } from "@/components/layout/VsdLogo";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { critiqueSong } from '@/ai/flows/critique-song-flow';
 
 const VSD_PURCHASE_URL = "https://vsd.network";
 
 const genres = ["Pop", "Rock", "Hip Hop", "Electronic", "R&B", "Country", "Jazz", "Classical", "Other"];
 const feedbackTiers = [
+  { id: "ai-critique", name: "AI-Generated Critique (5 VSD)" },
   { id: "premium-review", name: "Premium Review (99 VSD)" },
   { id: "ar-special", name: "A&R Special (199 VSD)" },
 ];
@@ -34,6 +36,7 @@ export function SongUploadForm() {
   const [lyrics, setLyrics] = useState('');
   const [tier, setTier] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState('Submitting...');
 
   const { currentUser } = useAuth();
   const { toast } = useToast();
@@ -85,6 +88,7 @@ export function SongUploadForm() {
     }
 
     setIsLoading(true);
+    setLoadingMessage('Uploading song...');
 
     try {
       const filePath = `songs/${currentUser.uid}/${Date.now()}_${songFile.name}`;
@@ -93,7 +97,7 @@ export function SongUploadForm() {
       await uploadTask; 
       const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
 
-      await addDoc(collection(db, "songs"), {
+      const songDocRef = await addDoc(collection(db, "songs"), {
         artistId: currentUser.uid,
         artistDisplayName: currentUser.displayName || 'Anonymous Artist',
         songTitle: songTitle.trim(),
@@ -107,7 +111,46 @@ export function SongUploadForm() {
         feedbackCount: 0,
       });
 
-      toast({ title: "Song Submitted!", description: `${songTitle} has been successfully uploaded for review.` });
+      if (tier === 'ai-critique') {
+        setLoadingMessage('Generating AI critique...');
+        try {
+            const critiqueResult = await critiqueSong({
+                songTitle: songTitle.trim(),
+                artistName: currentUser.displayName || 'Anonymous Artist',
+                genre,
+                lyrics: lyrics.trim(),
+                storagePath: filePath,
+            });
+
+            // Save the critique as a feedback document
+            const batch = writeBatch(db);
+            const feedbackCollectionRef = collection(db, 'songs', songDocRef.id, 'feedbacks');
+            const newFeedbackRef = doc(feedbackCollectionRef); // Auto-generate ID
+
+            batch.set(newFeedbackRef, {
+                ...critiqueResult,
+                songId: songDocRef.id,
+                listenerId: 'ai-critic',
+                listenerDisplayName: 'AI Music Analyst',
+                submittedAt: serverTimestamp(),
+            });
+
+            batch.update(songDocRef, { 
+                feedbackCount: 1,
+                status: 'Feedback Received' 
+            });
+      
+            await batch.commit();
+            toast({ title: "AI Critique Generated!", description: `Your analysis for ${songTitle} is ready.` });
+        } catch(aiError: any) {
+             toast({ title: "AI Critique Failed", description: "Could not generate AI critique. Please try again or contact support.", variant: "destructive" });
+             // Update song status to reflect the failure
+             await updateDoc(songDocRef, { status: "AI Critique Failed" });
+        }
+      } else {
+        toast({ title: "Song Submitted!", description: `${songTitle} has been successfully uploaded for human review.` });
+      }
+
       resetForm();
 
     } catch (error: any) {
@@ -115,6 +158,7 @@ export function SongUploadForm() {
       toast({ title: "Submission Failed", description: error.message || "Could not submit song. Please try again.", variant: "destructive" });
     } finally {
       setIsLoading(false);
+      setLoadingMessage('Submitting...');
     }
   };
 
@@ -243,7 +287,7 @@ export function SongUploadForm() {
           {isLoading ? (
             <>
               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-              Submitting...
+              {loadingMessage}
             </>
           ) : (
             "Upload and Submit for Review"

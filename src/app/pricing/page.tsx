@@ -2,7 +2,7 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Star, Zap, Users, UserPlus, PartyPopper, Music } from "lucide-react";
+import { CheckCircle, Star, Zap, Users, UserPlus, PartyPopper, Music, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { VsdLogo } from "@/components/layout/VsdLogo";
@@ -10,6 +10,24 @@ import { VsdLogo } from "@/components/layout/VsdLogo";
 const VSD_PURCHASE_URL = "https://vsd.network";
 
 const songReviewTiers = [
+  {
+    name: "AI-Generated Critique",
+    icon: Sparkles,
+    href: "/signup?tier=ai-critique",
+    cta: "Submit a Song",
+    price: {
+        usd: "1",
+        vsd: "5"
+    },
+    description: "Get an instant, detailed technical analysis of your song powered by our advanced audio analysis engine.",
+    features: [
+      "Immediate Feedback (2-3 mins)",
+      "In-depth analysis of Production & Mix",
+      "Critique of Song Structure & Vocals",
+      "Lyrical Content Analysis",
+      "Perfect for quick, technical checks",
+    ],
+  },
   {
     name: "Premium Review",
     icon: Star,
@@ -19,13 +37,13 @@ const songReviewTiers = [
         usd: "10",
         vsd: "99"
     },
-    description: "In-depth analysis and powerful insights to perfect your track. The industry standard.",
+    description: "In-depth analysis from real listeners to perfect your track. The industry standard.",
     features: [
-      "25 Listener Reviews per Song",
+      "25+ Real Listener Reviews",
       "Advanced Demographic Targeting",
-      "Detailed Written Feedback",
+      "Feedback on Emotional Impact",
       "Full 'Feedback Analysis' Access",
-      "Actionable Recommendations",
+      "For market-readiness testing",
     ],
   },
   {
@@ -100,9 +118,9 @@ export default function PricingPage() {
                  <h2 className="font-headline text-2xl md:text-3xl font-bold mb-3 flex items-center justify-center gap-3">
                     <Music className="text-accent"/>Song Reviews
                 </h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto text-sm">Get detailed, asynchronous feedback reports from our curated listener panel.</p>
+                <p className="text-muted-foreground max-w-2xl mx-auto text-sm">Get detailed, asynchronous feedback reports from our analysis engine or curated listener panel.</p>
             </div>
-             <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-8 items-start max-w-4xl mx-auto">
+             <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8 items-start max-w-6xl mx-auto">
               {songReviewTiers.map((tier) => (
                 <Card
                   key={tier.name}
@@ -113,7 +131,7 @@ export default function PricingPage() {
                       <tier.icon className="h-10 w-10 text-primary" />
                     </div>
                     <CardTitle className="font-headline text-2xl text-center">{tier.name}</CardTitle>
-                    <CardDescription className="text-center text-muted-foreground h-12 text-sm">{tier.description}</CardDescription>
+                    <CardDescription className="text-center text-muted-foreground h-16 text-sm">{tier.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
                      <div className="border-t border-b border-border/20 py-4 my-4 space-y-3">
