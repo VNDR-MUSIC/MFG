@@ -131,11 +131,6 @@ export function Navbar() {
           </div>
         </nav>
         <div className="md:hidden flex items-center gap-2">
-          <ConnectButton 
-            accountStatus="avatar"
-            showBalance={false}
-            chainStatus="icon"
-          />
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -158,12 +153,19 @@ export function Navbar() {
                             <SheetDescription className="sr-only">Navigation links for SongSmith Analytics.</SheetDescription>
                             <Logo />
                         </SheetHeader>
-                        <div className="flex flex-col space-y-2">
+                        <div className="flex flex-col space-y-2 flex-grow">
                             {baseNavLinks.map((link) => (
                             <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
                             ))}
                             <hr className="my-2 border-border" />
                             {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
+                        </div>
+                        <div className="mt-auto pt-4 border-t border-border/20">
+                           <ConnectButton 
+                              accountStatus="full"
+                              showBalance={true}
+                              chainStatus="full"
+                            />
                         </div>
                     </div>
                  </div>
