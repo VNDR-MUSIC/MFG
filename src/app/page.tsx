@@ -78,8 +78,8 @@ const pricingTiers = [
     name: "Song Reviews",
     description: "Get detailed feedback reports from our listener panel.",
      features: [
-      "Starting at $10 or 99 VSD per song",
-      "25+ Listener Reviews per Song",
+      "Starting at $2 or 10 VSD per song",
+      "AI-Powered and Human-Led Reviews",
       "AI-Powered Analysis Reports",
       "A&R Professional Review Options",
     ],
@@ -109,19 +109,22 @@ const testimonials = [
     quote: "I always thought real focus groups were just for major label artists. This platform balanced the scales. The feedback was brutally honest and exactly what I needed to hear.",
     name: "INDIE ROCKER",
     role: "Independent Artist",
-    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=I",
+    avatar: "https://placehold.co/100x100.png",
+    aiHint: "musician portrait"
   },
   {
     quote: "The analysis pinpointed that my chorus wasn't landing. I rewrote it based on the constructive themes, and the track is now my most popular release. It's like having an A&R team in my pocket.",
     name: "Chloe M.",
     role: "Singer-Songwriter",
-    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=C",
+    avatar: "https://placehold.co/100x100.png",
+    aiHint: "singer portrait"
   },
   {
     quote: "This is the disruption the music industry needed. We use SongSmith to validate tracks for our entire roster. It's faster and more effective than any other method we've tried.",
     name: "David Lee",
     role: "Artist Manager",
-    avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=D",
+    avatar: "https://placehold.co/100x100.png",
+    aiHint: "manager portrait"
   },
 ];
 
@@ -289,7 +292,7 @@ export default function HomePage() {
                            </CardContent>
                            <CardHeader>
                                <div className="flex items-center gap-4">
-                                   <Image src={testimonial.avatar} alt={testimonial.name} width={40} height={40} className="rounded-full" data-ai-hint="person avatar"/>
+                                   <Image src={testimonial.avatar} alt={testimonial.name} width={40} height={40} className="rounded-full" data-ai-hint={testimonial.aiHint}/>
                                    <div>
                                        <p className="font-semibold text-foreground">{testimonial.name}</p>
                                        <p className="text-xs text-muted-foreground">{testimonial.role}</p>

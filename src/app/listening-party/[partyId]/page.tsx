@@ -202,7 +202,7 @@ export default function ListeningPartyRoom() {
     const isHost = currentUser?.uid === party.artistId;
 
     return (
-        <div className="h-screen w-screen flex flex-col bg-gradient-to-br from-[#120129] via-background to-[#120129] text-foreground font-body">
+        <div className="h-screen w-screen flex flex-col bg-gradient-to-br from-background to-[#120129] text-foreground font-body">
             {/* Header */}
             <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-black/20 backdrop-blur-sm">
                 <div>

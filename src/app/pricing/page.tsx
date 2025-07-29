@@ -101,7 +101,7 @@ export default function PricingPage() {
     <AppLayout>
       <div className="space-y-16">
         <section className="text-center">
-            <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">
+            <h1 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
                 Our Services
             </h1>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">

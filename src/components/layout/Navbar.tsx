@@ -131,9 +131,9 @@ export function Navbar() {
               <div className="w-px h-6 bg-border mx-1"></div>
               {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
               <ConnectButton 
-                accountStatus={{smallScreen: 'avatar', largeScreen: 'full'}}
-                showBalance={{smallScreen: false, largeScreen: true}}
-                chainStatus={{smallScreen: 'icon', largeScreen: 'full'}}
+                accountStatus={{smallScreen: 'avatar', largeScreen: 'avatar'}}
+                showBalance={false}
+                chainStatus={{smallScreen: 'none', largeScreen: 'none'}}
               />
           </div>
           <div className="md:hidden">
