@@ -129,7 +129,9 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
 
         if (isPlaying) {
             audio.pause();
-            cancelAnimationFrame(animationFrameRef.current!);
+            if (animationFrameRef.current) {
+                cancelAnimationFrame(animationFrameRef.current);
+            }
         } else {
             audio.play();
             visualize();
@@ -263,3 +265,5 @@ export default function PodcastPage() {
     </AppLayout>
   );
 }
+
+    
