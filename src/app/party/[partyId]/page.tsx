@@ -1,11 +1,10 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
-import { doc, getDoc, setDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, getDoc, setDoc, serverTimestamp, Timestamp, collection, addDoc } from 'firebase/firestore';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Loader2, PartyPopper, Calendar, Clock, User, Mail, AlertTriangle, CreditCard } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface PartyDetails {
     id: string;
@@ -84,7 +84,6 @@ export default function PartyLobbyPage() {
 
         const pricingInfo = pricingOptions[party.pricingModel];
         if (pricingInfo.requiresPayment) {
-            // Simulate payment processing
             toast({ title: "Processing Payment...", description: "Please wait while we process your payment." });
             await new Promise(resolve => setTimeout(resolve, 2000));
         }
@@ -100,7 +99,6 @@ export default function PartyLobbyPage() {
 
             toast({ title: "Registration Complete!", description: "You're all set. Redirecting you to the party room..." });
             
-            // Add a system message about the new user joining
             const messagesRef = collection(db, `listeningParties/${partyId}/messages`);
             await addDoc(messagesRef, {
                 text: `${guestName} has joined the party!`,
@@ -115,7 +113,6 @@ export default function PartyLobbyPage() {
             setIsSubmitting(false);
         }
     };
-
 
     if (isLoading || authLoading) {
         return (
@@ -164,7 +161,7 @@ export default function PartyLobbyPage() {
                     </div>
                 </div>
 
-                 <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
+                <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
                     <Image 
                         src="https://placehold.co/800x450.png"
                         alt="Listening party promo"
@@ -227,4 +224,3 @@ export default function PartyLobbyPage() {
         </AppLayout>
     );
 }
-

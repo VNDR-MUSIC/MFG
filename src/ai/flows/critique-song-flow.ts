@@ -30,26 +30,27 @@ const CritiqueSongOutputSchema = z.object({
 });
 export type CritiqueSongOutput = z.infer<typeof CritiqueSongOutputSchema>;
 
-export async function critiqueSong(
-  input: CritiqueSongInput
-): Promise<CritiqueSongOutput> {
-  return critiqueSongFlow(input);
-}
-
-const prompt = ai.definePrompt({
-  name: 'critiqueSongPrompt',
-  input: {
-      schema: z.object({
-        songTitle: z.string(),
-        artistName: z.string(),
-        genre: z.string(),
-        lyrics: z.string().optional(),
-        audioDataUri: z.string().describe("The song audio file as a data URI."),
-    })
+const critiqueSongFlow = ai.defineFlow(
+  {
+    name: 'critiqueSongFlow',
+    inputSchema: CritiqueSongInputSchema,
+    outputSchema: CritiqueSongOutputSchema,
   },
-  output: {schema: CritiqueSongOutputSchema},
-  model: 'googleai/gemini-1.5-flash-latest',
-  prompt: `You are an expert A&R professional and music critic. Your task is to provide a thorough, objective, and constructive critique of a new song.
+  async (input) => {
+    const prompt = ai.definePrompt({
+      name: 'critiqueSongPrompt',
+      input: {
+          schema: z.object({
+            songTitle: z.string(),
+            artistName: z.string(),
+            genre: z.string(),
+            lyrics: z.string().optional(),
+            audioDataUri: z.string().describe("The song audio file as a data URI."),
+        })
+      },
+      output: {schema: CritiqueSongOutputSchema},
+      model: 'googleai/gemini-1.5-flash-latest',
+      prompt: `You are an expert A&R professional and music critic. Your task is to provide a thorough, objective, and constructive critique of a new song.
 
 Analyze the song "{{songTitle}}" by "{{artistName}}" in the genre of "{{genre}}".
 
@@ -72,15 +73,8 @@ Here are the lyrics:
 ---
 {{/if}}
 `,
-});
+    });
 
-const critiqueSongFlow = ai.defineFlow(
-  {
-    name: 'critiqueSongFlow',
-    inputSchema: CritiqueSongInputSchema,
-    outputSchema: CritiqueSongOutputSchema,
-  },
-  async (input) => {
     // Get a download URL for the song file
     const songRef = ref(storage, input.storagePath);
     const downloadURL = await getDownloadURL(songRef);
@@ -95,10 +89,16 @@ const critiqueSongFlow = ai.defineFlow(
     const mimeType = response.headers.get('content-type') || 'audio/mpeg';
     const audioDataUri = `data:${mimeType};base64,${audioBase64}`;
 
-    const {output} = await critiqueSongPrompt({
+    const {output} = await prompt({
         ...input,
         audioDataUri: audioDataUri,
     });
     return output!;
   }
 );
+
+export async function critiqueSong(
+  input: CritiqueSongInput
+): Promise<CritiqueSongOutput> {
+  return critiqueSongFlow(input);
+}
