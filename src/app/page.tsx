@@ -143,7 +143,7 @@ export default function HomePage() {
              For the first time, anyone can have a hit song. We've unlocked the music industry's most powerful tool—the focus group—and made it available to every artist, everywhere.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
-            <Button asChild size="lg" className="group transition-transform hover:scale-105">
+            <Button asChild size="lg" className="group transition-transform hover:scale-105 animate-pulse-slow">
               <Link href="/signup" className="text-base px-8 py-3">
                 Get Started
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />

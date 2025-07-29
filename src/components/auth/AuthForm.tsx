@@ -36,19 +36,18 @@ export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const { toast } = useToast();
 
-  const handleUserCreationInFirestore = async (userCred: UserCredential, isNewUser: boolean) => {
+  const handleUserCreationInFirestore = async (userCred: UserCredential) => {
     const user = userCred.user;
     if (user) {
       const userRef = doc(db, 'users', user.uid);
       const userSnap = await getDoc(userRef);
-      if (!userSnap.exists() || isNewUser) { 
+      if (!userSnap.exists()) { 
         await setDoc(userRef, {
           uid: user.uid,
           email: user.email,
           displayName: user.displayName || displayName.trim() || user.email?.split('@')[0] || 'Anonymous User',
           createdAt: serverTimestamp(),
           role: 'neutral', // Default role for all new users
-          // Initialize artist profile fields
           bio: '',
           profilePictureUrl: user.photoURL || '',
           spotifyLink: '',
@@ -80,7 +79,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         if (displayName.trim()) {
           await updateProfile(userCredential.user, { displayName: displayName.trim() });
         }
-        await handleUserCreationInFirestore(userCredential, true);
+        await handleUserCreationInFirestore(userCredential);
         toast({ title: "Success", description: "Account created successfully!" });
         router.push('/dashboard/neutral');
       } catch (error: any) {
@@ -89,7 +88,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     } else { // Login mode
       try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        await handleUserCreationInFirestore(userCredential, false);
+        await handleUserCreationInFirestore(userCredential);
         toast({ title: "Success", description: "Logged in successfully!" });
         router.push('/dashboard/neutral');
       } catch (error: any) {
@@ -104,9 +103,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     const provider = new GoogleAuthProvider();
     try {
       const userCredential = await signInWithPopup(auth, provider);
-      const userRef = doc(db, 'users', userCredential.user.uid);
-      const userSnap = await getDoc(userRef);
-      await handleUserCreationInFirestore(userCredential, !userSnap.exists());
+      await handleUserCreationInFirestore(userCredential);
       toast({ title: "Success", description: "Signed in with Google successfully!" });
       router.push('/dashboard/neutral');
     } catch (error: any) {
@@ -121,7 +118,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto bg-card shadow-xl">
+    <Card className="w-full max-w-md mx-auto bg-card/80 shadow-xl border-border/20">
       <CardHeader className="text-center">
         <CardTitle className="font-headline text-2xl">
           {mode === 'login' ? 'Welcome Back' : 'Create Account'}
