@@ -98,10 +98,10 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
 
             canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
             
-            // Glow effect
-            canvasCtx.shadowColor = 'rgba(255, 255, 255, 0.8)';
-            canvasCtx.shadowBlur = 10;
-            canvasCtx.fillStyle = 'white';
+            // Exaggerated soft glow effect
+            canvasCtx.shadowColor = 'rgba(255, 255, 255, 1)';
+            canvasCtx.shadowBlur = 25; // Increased blur for more glow
+            canvasCtx.fillStyle = 'rgba(255, 255, 255, 0.75)'; // Softer, semi-transparent bars
 
             const barWidth = (canvas.width / bufferLength) * 1.5;
             let barHeight;
