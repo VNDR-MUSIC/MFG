@@ -1,12 +1,13 @@
 
 {
   "hosting": {
-    "public": ".next",
+    "source": ".",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
+    "predeploy": "npm ci && NODE_OPTIONS='--max_old_space_size=4096' npm run build",
     "frameworksBackend": {
       "region": "us-central1"
     }
