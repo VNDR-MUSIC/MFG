@@ -7,7 +7,7 @@ import { SongUploadForm } from "@/components/dashboard/SongUploadForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle, CreditCard, EyeIcon, PartyPopper } from "lucide-react";
+import { ListMusic, MessageSquare, UserCircle, Loader2, AlertTriangle, CreditCard, EyeIcon, PartyPopper, BarChart2 } from "lucide-react";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
@@ -27,49 +27,72 @@ interface Song {
   submittedAt: Timestamp;
 }
 
+interface ListeningParty {
+    id: string;
+    title: string;
+    status: 'scheduled' | 'live' | 'finished' | 'cancelled';
+    eventTimestamp: Timestamp;
+}
+
 export default function ArtistDashboardPage() {
   const { currentUser, userRole, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const [songs, setSongs] = useState<Song[]>([]);
-  const [isLoadingSongs, setIsLoadingSongs] = useState(true);
+  const [parties, setParties] = useState<ListeningParty[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [userName, setUserName] = useState('Your Name');
 
   useEffect(() => {
     if (currentUser && userRole === 'artist') {
       setUserName(currentUser.displayName || currentUser.email || 'Your Name');
-      const fetchSongs = async () => {
-        setIsLoadingSongs(true);
+      const fetchData = async () => {
+        setIsLoading(true);
         try {
+          // Fetch Songs
           const songsCollectionRef = collection(db, "songs");
-          const q = query(
+          const songsQuery = query(
             songsCollectionRef,
             where("artistId", "==", currentUser.uid),
             orderBy("submittedAt", "desc")
           );
-          const querySnapshot = await getDocs(q);
-          const fetchedSongs = querySnapshot.docs.map(doc => ({
+          const songsSnapshot = await getDocs(songsQuery);
+          const fetchedSongs = songsSnapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data(),
           })) as Song[];
           setSongs(fetchedSongs);
+
+          // Fetch Listening Parties
+          const partiesCollectionRef = collection(db, "listeningParties");
+           const partiesQuery = query(
+            partiesCollectionRef,
+            where("artistId", "==", currentUser.uid),
+            orderBy("createdAt", "desc")
+          );
+          const partiesSnapshot = await getDocs(partiesQuery);
+          const fetchedParties = partiesSnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data(),
+          })) as ListeningParty[];
+          setParties(fetchedParties);
+
         } catch (error) {
-          console.error("Error fetching songs:", error);
+          console.error("Error fetching dashboard data:", error);
           toast({
             title: "Error",
-            description: "Could not fetch your songs. Please try again later.",
+            description: "Could not fetch your data. Please try again later.",
             variant: "destructive",
           });
         } finally {
-          setIsLoadingSongs(false);
+          setIsLoading(false);
         }
       };
-      fetchSongs();
-    } else if (!authLoading && userRole !== 'artist') {
-      setIsLoadingSongs(false);
-    } else if (!currentUser && !authLoading) {
-        setIsLoadingSongs(false);
+      fetchData();
+    } else if (!authLoading) {
+      setIsLoading(false);
     }
   }, [currentUser, userRole, authLoading, toast]);
+
 
   const getFeedbackSummary = (song: Song) => {
     if (song.feedbackCount > 0) {
@@ -82,20 +105,15 @@ export default function ArtistDashboardPage() {
   };
 
   const getStatusClassName = (status: string) => {
-    if (status.toLowerCase().includes('feedback') && !status.toLowerCase().includes('awaiting')) {
-        return 'text-primary';
-    }
-    switch (status.toLowerCase()) {
-      case 'submitted':
-        return 'text-accent'; 
-      case 'under review':
-        return 'text-foreground'; 
-      default:
-        return 'text-muted-foreground';
-    }
+    status = status.toLowerCase();
+    if (status.includes('feedback') && !status.includes('awaiting')) return 'text-primary';
+    if (status === 'live') return 'text-green-500';
+    if (status === 'finished') return 'text-muted-foreground';
+    if (status === 'scheduled') return 'text-accent';
+    return 'text-foreground';
   }
 
-  if (authLoading) {
+  if (authLoading || isLoading) {
     return (
       <AppLayout>
         <div className="flex justify-center items-center h-[60vh]">
@@ -149,47 +167,6 @@ export default function ArtistDashboardPage() {
         </section>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <Card className="bg-card">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-xs font-medium">Total Submissions</CardTitle>
-                    <ListMusic className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-xl font-bold">{isLoadingSongs ? <Loader2 className="h-5 w-5 animate-spin" /> : songs.length}</div>
-                    <p className="text-xs text-muted-foreground">songs submitted for feedback</p>
-                </CardContent>
-            </Card>
-             <Card className="bg-card">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-xs font-medium">Feedback Received</CardTitle>
-                    <MessageSquare className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                    <div className="text-xl font-bold">{songs.reduce((acc, song) => acc + (song.feedbackCount || 0), 0)}</div>
-                    <p className="text-xs text-muted-foreground">total comments across all songs</p>
-                </CardContent>
-            </Card>
-            <Card className="bg-card col-span-1 md:col-span-2 lg:col-span-1">
-                 <Tooltip>
-                    <TooltipTrigger className="w-full text-left">
-                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-xs font-medium">Paid Listening Parties</CardTitle>
-                            <PartyPopper className="h-4 w-4 text-muted-foreground" />
-                        </CardHeader>
-                        <CardContent>
-                            <div className="text-xl font-bold">Host a Live Event</div>
-                            <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
-                              <Link href="/dashboard/artist/listening-party/create">
-                                Create New Listening Party
-                              </Link>
-                            </Button>
-                        </CardContent>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p className="text-sm">Host a paid, live event for your fans to hear new music and give real-time feedback.</p>
-                    </TooltipContent>
-                </Tooltip>
-            </Card>
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-xs font-medium">Account</CardTitle>
@@ -200,19 +177,88 @@ export default function ArtistDashboardPage() {
                      <Button variant="link" asChild className="p-0 h-auto text-xs text-primary"><Link href="/dashboard/artist/profile">Edit Profile</Link></Button>
                 </CardContent>
             </Card>
+             <Card className="bg-card">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-xs font-medium">Total Submissions</CardTitle>
+                    <ListMusic className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-xl font-bold">{songs.length}</div>
+                    <p className="text-xs text-muted-foreground">songs submitted for feedback</p>
+                </CardContent>
+            </Card>
+             <Card className="bg-card">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-xs font-medium">Listening Parties</CardTitle>
+                    <PartyPopper className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                     <div className="text-xl font-bold">{parties.length}</div>
+                     <Button variant="link" asChild className="p-0 h-auto text-xs text-primary">
+                      <Link href="/dashboard/artist/listening-party/create">
+                        Create New Listening Party
+                      </Link>
+                    </Button>
+                </CardContent>
+            </Card>
+            <Card className="bg-card">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-xs font-medium">Feedback Received</CardTitle>
+                    <MessageSquare className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                    <div className="text-xl font-bold">{songs.reduce((acc, song) => acc + (song.feedbackCount || 0), 0)}</div>
+                    <p className="text-xs text-muted-foreground">total comments across all songs</p>
+                </CardContent>
+            </Card>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8">
+            <section>
+                <SongUploadForm />
+            </section>
+            
+            <section>
+                <h2 className="font-headline text-2xl font-semibold mb-6">Your Listening Parties</h2>
+                 {parties.length > 0 ? (
+                    <div className="space-y-4">
+                        {parties.map((party) => (
+                            <Card key={party.id} className="bg-card flex flex-col md:flex-row justify-between items-start md:items-center p-4 gap-4">
+                                <div className="flex-grow">
+                                    <h3 className="text-lg font-semibold text-foreground">{party.title}</h3>
+                                    <p className="text-xs text-muted-foreground">Status: <span className={`font-medium capitalize ${getStatusClassName(party.status)}`}>{party.status}</span></p>
+                                    <p className="text-xs text-muted-foreground">Date: {new Date(party.eventTimestamp.seconds * 1000).toLocaleString()}</p>
+                                </div>
+                                <div className="flex gap-2 mt-2 md:mt-0 self-start md:self-center">
+                                    {party.status !== 'finished' ? (
+                                        <Button asChild variant="default" size="sm">
+                                            <Link href={`/listening-party/${party.id}`}>
+                                                <PartyPopper className="mr-2 h-4 w-4" /> Go to Party Room
+                                            </Link>
+                                        </Button>
+                                    ) : (
+                                         <Button asChild variant="outline" size="sm">
+                                            <Link href={`/dashboard/artist/listening-party/${party.id}/analytics`}>
+                                                <BarChart2 className="mr-2 h-4 w-4" /> View Analytics
+                                            </Link>
+                                        </Button>
+                                    )}
+                                </div>
+                            </Card>
+                        ))}
+                    </div>
+                ) : (
+                     <Card className="bg-card p-8 text-center">
+                      <p className="text-muted-foreground mb-4 text-sm">You haven't created any listening parties yet.</p>
+                      <Button asChild><Link href="/dashboard/artist/listening-party/create">Host Your First Party</Link></Button>
+                    </Card>
+                )}
+            </section>
         </div>
 
         <section>
-          <SongUploadForm />
-        </section>
-
-        <section>
           <h2 className="font-headline text-2xl font-semibold mb-6">Your Submitted Songs</h2>
-          {isLoadingSongs ? (
-            <div className="flex justify-center items-center h-40">
-              <Loader2 className="h-10 w-10 animate-spin text-primary" />
-            </div>
-          ) : songs.length > 0 ? (
+          {songs.length > 0 ? (
             <div className="space-y-4">
               {songs.map((song) => (
                 <Card key={song.id} className="bg-card flex flex-col md:flex-row justify-between items-start md:items-center p-4 gap-4">

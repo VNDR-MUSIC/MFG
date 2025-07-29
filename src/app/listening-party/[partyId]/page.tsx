@@ -2,16 +2,19 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
-import { doc, getDoc, collection, onSnapshot, query, orderBy, addDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, collection, onSnapshot, query, orderBy, addDoc, serverTimestamp, writeBatch, updateDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Loader2, Send, Heart, Music, Mic, Users, Play, Pause } from 'lucide-react';
+import { Loader2, Send, Heart, Music, Mic, Users, Play, Pause, AlertTriangle, DoorOpen, Crown, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 interface PartyDetails {
     id: string;
@@ -19,7 +22,7 @@ interface PartyDetails {
     artistDisplayName: string;
     artistId: string;
     eventTimestamp: { seconds: number, nanoseconds: number };
-    status: string;
+    status: 'scheduled' | 'live' | 'finished' | 'cancelled';
 }
 
 interface ChatMessage {
@@ -28,7 +31,15 @@ interface ChatMessage {
     userName: string;
     userAvatar: string;
     text: string;
+    type: 'user' | 'system';
     timestamp: any;
+}
+
+interface Attendee {
+    id: string;
+    name: string;
+    email: string;
+    joinedAt: any;
 }
 
 const mockSongs = [
@@ -42,43 +53,100 @@ const mockSongs = [
 
 export default function ListeningPartyRoom() {
     const params = useParams();
+    const router = useRouter();
     const partyId = params.partyId as string;
-    const { currentUser } = useAuth();
+    const { currentUser, userRole, loading: authLoading } = useAuth();
+
     const [party, setParty] = useState<PartyDetails | null>(null);
     const [messages, setMessages] = useState<ChatMessage[]>([]);
+    const [attendees, setAttendees] = useState<Attendee[]>([]);
     const [newMessage, setNewMessage] = useState("");
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [isAuthorized, setIsAuthorized] = useState(false);
+    
     const [isPlaying, setIsPlaying] = useState(false);
     const [isQandA, setIsQandA] = useState(false);
     const chatEndRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (!partyId) return;
+        if (!partyId || authLoading) return;
+        if (!currentUser) {
+            setError("You must be logged in to access this page.");
+            setIsLoading(false);
+            return;
+        }
 
-        const fetchParty = async () => {
-            const docRef = doc(db, 'listeningParties', partyId);
-            const docSnap = await getDoc(docRef);
+        const partyDocRef = doc(db, 'listeningParties', partyId);
+        
+        // Check registration for non-host users
+        const checkRegistration = async () => {
+             const regRef = doc(db, `listeningParties/${partyId}/registrations`, currentUser.uid);
+             const regSnap = await getDoc(regRef);
+             return regSnap.exists();
+        }
+
+        const unsubscribeParty = onSnapshot(partyDocRef, async (docSnap) => {
             if (docSnap.exists()) {
-                setParty({ id: docSnap.id, ...docSnap.data() } as PartyDetails);
+                const partyData = { id: docSnap.id, ...docSnap.data() } as PartyDetails;
+                setParty(partyData);
+                const isHost = partyData.artistId === currentUser.uid;
+                
+                if (isHost || userRole === 'admin') {
+                    setIsAuthorized(true);
+                } else {
+                    const isRegistered = await checkRegistration();
+                    if(isRegistered) {
+                        setIsAuthorized(true);
+                    } else {
+                        setError("You have not registered for this party.");
+                        setIsAuthorized(false);
+                        // Redirect to lobby page
+                        router.push(`/party/${partyId}`);
+                    }
+                }
             } else {
                 setError("Listening party not found.");
             }
             setIsLoading(false);
-        };
-        fetchParty();
-
-        const q = query(collection(db, `listeningParties/${partyId}/messages`), orderBy("timestamp", "asc"));
-        const unsubscribe = onSnapshot(q, (querySnapshot) => {
-            const msgs: ChatMessage[] = [];
-            querySnapshot.forEach((doc) => {
-                msgs.push({ id: doc.id, ...doc.data() } as ChatMessage);
-            });
-            setMessages(msgs);
+        }, (err) => {
+            console.error("Error fetching party:", err);
+            setError("Failed to load party details.");
+            setIsLoading(false);
         });
 
-        return () => unsubscribe();
-    }, [partyId]);
+        // Subscribe to messages and attendees only if authorized
+        let unsubscribeMessages: Function | null = null;
+        let unsubscribeAttendees: Function | null = null;
+        
+        if (isAuthorized) {
+            const messagesQuery = query(collection(db, `listeningParties/${partyId}/messages`), orderBy("timestamp", "asc"));
+            unsubscribeMessages = onSnapshot(messagesQuery, (querySnapshot) => {
+                const msgs: ChatMessage[] = [];
+                querySnapshot.forEach((doc) => {
+                    msgs.push({ id: doc.id, ...doc.data() } as ChatMessage);
+                });
+                setMessages(msgs);
+            });
+
+            const attendeesQuery = query(collection(db, `listeningParties/${partyId}/registrations`), orderBy("joinedAt", "asc"));
+            unsubscribeAttendees = onSnapshot(attendeesQuery, (querySnapshot) => {
+                const att: Attendee[] = [];
+                querySnapshot.forEach((doc) => {
+                    att.push({ id: doc.id, ...doc.data() } as Attendee);
+                });
+                setAttendees(att);
+            });
+        }
+
+        return () => {
+            unsubscribeParty();
+            if (unsubscribeMessages) unsubscribeMessages();
+            if (unsubscribeAttendees) unsubscribeAttendees();
+        };
+
+    }, [partyId, currentUser, authLoading, isAuthorized, router, userRole]);
+
 
     useEffect(() => {
         chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -86,13 +154,14 @@ export default function ListeningPartyRoom() {
     
     const handleSendMessage = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (newMessage.trim() === "" || !currentUser) return;
+        if (newMessage.trim() === "" || !currentUser || !isAuthorized) return;
         
         await addDoc(collection(db, `listeningParties/${partyId}/messages`), {
             userId: currentUser.uid,
             userName: currentUser.displayName || "Anonymous",
-            userAvatar: currentUser.photoURL || `https://ui-avatars.com/api/?name=${currentUser.displayName}&background=random`,
+            userAvatar: currentUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.displayName || 'A')}&background=random`,
             text: newMessage,
+            type: 'user',
             timestamp: serverTimestamp(),
         });
         setNewMessage("");
@@ -103,12 +172,29 @@ export default function ListeningPartyRoom() {
         console.log(`Sending reaction: ${reaction}`);
     }
 
-    if (isLoading) {
+    const updatePartyStatus = async (status: 'live' | 'finished' | 'scheduled' | 'cancelled') => {
+        const partyDocRef = doc(db, 'listeningParties', partyId);
+        await updateDoc(partyDocRef, { status });
+    };
+
+    if (isLoading || authLoading) {
         return <div className="h-screen w-screen flex items-center justify-center bg-background text-foreground"><Loader2 className="h-10 w-10 animate-spin text-primary" /></div>
     }
     
-    if (error) {
-        return <div className="h-screen w-screen flex items-center justify-center bg-background text-red-500">{error}</div>
+    if (error || !isAuthorized) {
+        return (
+            <div className="h-screen w-screen flex items-center justify-center bg-background text-red-500">
+                <Card className="w-full max-w-md mx-auto">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><AlertTriangle/> Access Denied</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <p>{error || "You are not authorized to view this page."}</p>
+                        <Button asChild className="mt-4 w-full"><Link href="/dashboard/artist">Go to Dashboard</Link></Button>
+                    </CardContent>
+                </Card>
+            </div>
+        )
     }
 
     if (!party) return null;
@@ -121,16 +207,18 @@ export default function ListeningPartyRoom() {
             <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/10 bg-black/20 backdrop-blur-sm">
                 <div>
                     <h1 className="font-headline text-xl text-primary font-bold">{party.title}</h1>
-                    <p className="text-sm text-muted-foreground">Hosted by {party.artistDisplayName}</p>
+                    <p className="text-sm text-muted-foreground flex items-center gap-2">by {party.artistDisplayName} <Badge variant="outline" className={`capitalize ${party.status === 'live' ? 'border-green-500 text-green-500' : ''}`}>{party.status}</Badge></p>
                 </div>
                  <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2 text-sm">
                         <Users className="h-4 w-4 text-accent" />
-                        <span>147 watching</span>
+                        <span>{attendees.length} watching</span>
                     </div>
                     {isHost && (
                         <div className="flex items-center gap-2">
-                            <Button size="sm" onClick={() => setIsQandA(!isQandA)} variant={isQandA ? "default" : "outline"}>
+                            {party.status === 'scheduled' && <Button size="sm" onClick={() => updatePartyStatus('live')} variant="default"><Play className="h-4 w-4 mr-2"/>Start Party</Button>}
+                            {party.status === 'live' && <Button size="sm" onClick={() => updatePartyStatus('finished')} variant="destructive"><CheckCircle className="h-4 w-4 mr-2"/>End Party</Button>}
+                            <Button size="sm" onClick={() => setIsQandA(!isQandA)} variant={isQandA ? "secondary" : "outline"}>
                                 <Mic className="h-4 w-4 mr-2"/>
                                 {isQandA ? "Q&A Active" : "Start Q&A"}
                             </Button>
@@ -182,46 +270,67 @@ export default function ListeningPartyRoom() {
                     </Card>
                 </main>
 
-                {/* Chat Sidebar */}
+                {/* Sidebar */}
                 <aside className="w-full md:w-80 lg:w-96 flex flex-col bg-black/30 border-l border-white/10">
-                    <div className="p-4 border-b border-white/10">
-                        <h2 className="font-headline text-lg">Live Chat</h2>
-                    </div>
-                    <div className="flex-grow p-4 space-y-4 overflow-y-auto">
-                        {messages.map(msg => (
-                            <div key={msg.id} className="flex items-start gap-3">
-                                <Avatar className="h-8 w-8">
-                                    <AvatarImage src={msg.userAvatar} />
-                                    <AvatarFallback>{msg.userName.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <div>
-                                    <p className="text-sm font-semibold text-accent">{msg.userName}</p>
-                                    <p className="text-sm text-foreground/90">{msg.text}</p>
-                                </div>
+                     <Tabs defaultValue="chat" className="w-full flex flex-col flex-grow">
+                        <TabsList className="w-full justify-around rounded-none bg-black/20">
+                            <TabsTrigger value="chat">Live Chat</TabsTrigger>
+                            <TabsTrigger value="attendees">Attendees ({attendees.length})</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="chat" className="flex-grow flex flex-col">
+                           <div className="flex-grow p-4 space-y-4 overflow-y-auto">
+                                {messages.map(msg => (
+                                    <div key={msg.id} className="flex items-start gap-3">
+                                        <Avatar className="h-8 w-8">
+                                            <AvatarImage src={msg.userAvatar} />
+                                            <AvatarFallback>{msg.userName.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                        <div>
+                                            <p className="text-sm font-semibold text-accent">{msg.userName} {msg.userId === party.artistId && <Crown className="inline h-3 w-3 text-amber-400"/>}</p>
+                                            {msg.type === 'user' ? (
+                                                 <p className="text-sm text-foreground/90">{msg.text}</p>
+                                            ) : (
+                                                <p className="text-xs text-muted-foreground italic">{msg.text}</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                                <div ref={chatEndRef} />
                             </div>
-                        ))}
-                         <div ref={chatEndRef} />
-                    </div>
-                    <div className="p-4 border-t border-white/10 bg-black/20">
-                        <div className="flex gap-2 mb-2">
-                           <Button variant="outline" size="sm" onClick={() => handleSendReaction("❤️")}>❤️</Button>
-                           <Button variant="outline" size="sm" onClick={() => handleSendReaction("🔥")}>🔥</Button>
-                           <Button variant="outline" size="sm" onClick={() => handleSendReaction("🙌")}>🙌</Button>
-                           <Button variant="outline" size="sm" onClick={() => handleSendReaction("🤯")}>🤯</Button>
-                        </div>
-                        <form onSubmit={handleSendMessage} className="flex gap-2">
-                            <Input 
-                                value={newMessage}
-                                onChange={(e) => setNewMessage(e.target.value)}
-                                placeholder="Say something..."
-                                className="bg-background border-border"
-                                disabled={!currentUser}
-                            />
-                            <Button type="submit" disabled={!currentUser || newMessage.trim() === ""}>
-                                <Send className="h-4 w-4" />
-                            </Button>
-                        </form>
-                    </div>
+                            <div className="p-4 border-t border-white/10 bg-black/20">
+                                <div className="flex gap-2 mb-2">
+                                <Button variant="outline" size="sm" onClick={() => handleSendReaction("❤️")}>❤️</Button>
+                                <Button variant="outline" size="sm" onClick={() => handleSendReaction("🔥")}>🔥</Button>
+                                <Button variant="outline" size="sm" onClick={() => handleSendReaction("🙌")}>🙌</Button>
+                                <Button variant="outline" size="sm" onClick={() => handleSendReaction("🤯")}>🤯</Button>
+                                </div>
+                                <form onSubmit={handleSendMessage} className="flex gap-2">
+                                    <Input 
+                                        value={newMessage}
+                                        onChange={(e) => setNewMessage(e.target.value)}
+                                        placeholder="Say something..."
+                                        className="bg-background border-border"
+                                        disabled={!currentUser}
+                                    />
+                                    <Button type="submit" disabled={!currentUser || newMessage.trim() === ""}>
+                                        <Send className="h-4 w-4" />
+                                    </Button>
+                                </form>
+                            </div>
+                        </TabsContent>
+                        <TabsContent value="attendees" className="flex-grow overflow-y-auto p-4 space-y-3">
+                             {attendees.map(attendee => (
+                                <div key={attendee.id} className="flex items-center gap-3">
+                                    <Avatar className="h-8 w-8">
+                                        <AvatarImage src={`https://ui-avatars.com/api/?name=${encodeURIComponent(attendee.name)}&background=random`} />
+                                        <AvatarFallback>{attendee.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <span className="text-sm font-medium">{attendee.name}</span>
+                                    {attendee.id === party.artistId && <Badge variant="outline" className="text-amber-400 border-amber-400">Host</Badge>}
+                                </div>
+                             ))}
+                        </TabsContent>
+                    </Tabs>
                 </aside>
             </div>
         </div>
