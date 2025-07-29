@@ -23,7 +23,6 @@ const VSD_PURCHASE_URL = "https://vsd.network";
 
 const genres = ["Pop", "Rock", "Hip Hop", "Electronic", "R&B", "Country", "Jazz", "Classical", "Other"];
 const feedbackTiers = [
-  { id: "focus-group", name: "Focus Group (49 VSD)" },
   { id: "premium-review", name: "Premium Review (99 VSD)" },
   { id: "ar-special", name: "A&R Special (199 VSD)" },
 ];
