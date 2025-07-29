@@ -16,8 +16,8 @@ const songReviewTiers = [
     href: "/signup?tier=ai-critique",
     cta: "Submit a Song",
     price: {
-        usd: "1",
-        vsd: "5"
+        usd: "2",
+        vsd: "10"
     },
     description: "Get an instant, detailed technical analysis of your song powered by our advanced audio analysis engine.",
     features: [
