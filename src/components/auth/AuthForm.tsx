@@ -37,7 +37,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const { toast } = useToast();
 
-  const handleUserCreationInFirestore = async (userCred: UserCredential, isSocialSignIn = false) => {
+  const handleUserCreationInFirestore = async (userCred: UserCredential) => {
     const user = userCred.user;
     if (user) {
       const userRef = doc(db, 'users', user.uid);
@@ -46,7 +46,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         await setDoc(userRef, {
           uid: user.uid,
           email: user.email,
-          displayName: user.displayName || (isSocialSignIn ? user.email?.split('@')[0] : displayName.trim()) || 'Anonymous User',
+          displayName: user.displayName || displayName.trim() || user.email?.split('@')[0] || 'Anonymous User',
           createdAt: serverTimestamp(),
           role: 'neutral', // Default role for all new users
           bio: '',
@@ -104,7 +104,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     const provider = new GoogleAuthProvider();
     try {
       const userCredential = await signInWithPopup(auth, provider);
-      await handleUserCreationInFirestore(userCredential, true);
+      await handleUserCreationInFirestore(userCredential);
       toast({ title: "Success", description: "Signed in with Google successfully!" });
       router.push('/dashboard/neutral');
     } catch (error: any) {
