@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, LogIn, UserPlus, LogOut, LayoutDashboard, Home, Podcast, BarChart2 } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -34,7 +34,7 @@ const LoggedInLinks = ({ handleLogout, mobile, userRole }: { handleLogout: () =>
     <>
       <NavLinkItem href={dashboardHref} label="Dashboard" icon={LayoutDashboard} mobile={mobile} />
       <Button
-        variant={mobile ? 'ghost' : 'ghost'}
+        variant={mobile ? 'ghost' : 'default'}
         onClick={handleLogout}
         className={cn(
           "justify-start w-full md:w-auto text-sm",
@@ -121,63 +121,63 @@ export function Navbar() {
         <div className="md:w-64">
            <Logo />
         </div>
-        <nav className="hidden md:flex items-center space-x-1">
-          {allNavLinks.map((link) => (
-            <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
-          ))}
-          <div className="w-px h-5 bg-border mx-1"></div>
-          {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
-        </nav>
-        <div className="flex items-center gap-2">
-            <div className="hidden md:block">
-                <ConnectButton 
-                  accountStatus={{smallScreen: 'avatar', largeScreen: 'full'}}
-                  showBalance={{smallScreen: false, largeScreen: true}}
-                  chainStatus={{smallScreen: 'icon', largeScreen: 'full'}}
-                />
-            </div>
-            <div className="md:hidden">
-              <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                    <span className="sr-only">Toggle menu</span>
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="right" className="w-full max-w-xs bg-background p-0">
-                     <div className="relative h-full w-full">
-                        <Image
-                            src={LOGO_URL}
-                            alt="Songsmith Analytics Logo Background"
-                            layout="fill"
-                            objectFit="cover"
-                            className="opacity-10 z-0"
-                        />
-                        <div className="absolute inset-0 bg-background/80 z-10 p-4 flex flex-col">
-                            <SheetHeader className="mb-4 text-left">
-                                <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                                <SheetDescription className="sr-only">Navigation links for SongSmith Analytics.</SheetDescription>
-                                <Logo />
-                            </SheetHeader>
-                            <div className="flex flex-col space-y-2 flex-grow">
-                                {allNavLinks.map((link) => (
-                                <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
-                                ))}
-                                <hr className="my-2 border-border" />
-                                {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
-                            </div>
-                            <div className="mt-auto pt-4 border-t border-border/20">
-                               <ConnectButton 
-                                  accountStatus="full"
-                                  showBalance={true}
-                                  chainStatus="full"
-                                />
-                            </div>
-                        </div>
-                     </div>
-                </SheetContent>
-              </Sheet>
-            </div>
+        <div className="flex items-center gap-1">
+          <nav className="hidden md:flex items-center space-x-1">
+            {allNavLinks.map((link) => (
+              <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
+            ))}
+            <div className="w-px h-5 bg-border mx-1"></div>
+            {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
+          </nav>
+          <div className="hidden md:block">
+              <ConnectButton 
+                accountStatus={{smallScreen: 'avatar', largeScreen: 'full'}}
+                showBalance={{smallScreen: false, largeScreen: true}}
+                chainStatus={{smallScreen: 'icon', largeScreen: 'full'}}
+              />
+          </div>
+          <div className="md:hidden">
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                  <span className="sr-only">Toggle menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-full max-w-xs bg-background p-0">
+                   <div className="relative h-full w-full">
+                      <Image
+                          src={LOGO_URL}
+                          alt="Songsmith Analytics Logo Background"
+                          layout="fill"
+                          objectFit="cover"
+                          className="opacity-10 z-0"
+                      />
+                      <div className="absolute inset-0 bg-background/80 z-10 p-4 flex flex-col">
+                          <SheetHeader className="mb-4 text-left">
+                              <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                              <SheetDescription className="sr-only">Navigation links for SongSmith Analytics.</SheetDescription>
+                              <Logo />
+                          </SheetHeader>
+                          <div className="flex flex-col space-y-2 flex-grow">
+                              {allNavLinks.map((link) => (
+                              <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
+                              ))}
+                              <hr className="my-2 border-border" />
+                              {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
+                          </div>
+                          <div className="mt-auto pt-4 border-t border-border/20">
+                             <ConnectButton 
+                                accountStatus="full"
+                                showBalance={true}
+                                chainStatus="full"
+                              />
+                          </div>
+                      </div>
+                   </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>
