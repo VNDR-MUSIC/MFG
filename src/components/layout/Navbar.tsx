@@ -121,15 +121,15 @@ export function Navbar() {
         <div className="md:w-64">
            <Logo />
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <nav className="hidden md:flex items-center space-x-1">
             {allNavLinks.map((link) => (
               <NavLinkItem key={link.href} {...link} onClick={() => setIsMobileMenuOpen(false)} />
             ))}
-            <div className="w-px h-5 bg-border mx-1"></div>
-            {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
           </nav>
-          <div className="hidden md:block">
+           <div className="hidden md:flex items-center gap-2">
+              <div className="w-px h-6 bg-border mx-1"></div>
+              {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
               <ConnectButton 
                 accountStatus={{smallScreen: 'avatar', largeScreen: 'full'}}
                 showBalance={{smallScreen: false, largeScreen: true}}
