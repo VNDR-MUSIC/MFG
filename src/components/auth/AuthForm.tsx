@@ -16,7 +16,8 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   updateProfile, 
-  type UserCredential
+  type UserCredential,
+  type User as FirebaseUser
 } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp, getDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
@@ -37,16 +38,19 @@ export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const { toast } = useToast();
 
-  const handleUserCreationInFirestore = async (userCred: UserCredential) => {
-    const user = userCred.user;
-    if (user) {
-      const userRef = doc(db, 'users', user.uid);
-      const userSnap = await getDoc(userRef);
-      if (!userSnap.exists()) { 
+  // Robust function to create user document in Firestore
+  const handleUserCreationInFirestore = async (user: FirebaseUser, providedDisplayName?: string) => {
+    const userRef = doc(db, 'users', user.uid);
+    const userSnap = await getDoc(userRef);
+    
+    // Create document only if it doesn't exist to prevent overwriting roles or other data
+    if (!userSnap.exists()) { 
+      const newDisplayName = providedDisplayName?.trim() || user.displayName || user.email?.split('@')[0] || 'Anonymous User';
+      try {
         await setDoc(userRef, {
           uid: user.uid,
           email: user.email,
-          displayName: user.displayName || displayName.trim() || user.email?.split('@')[0] || 'Anonymous User',
+          displayName: newDisplayName,
           createdAt: serverTimestamp(),
           role: 'neutral', // Default role for all new users
           bio: '',
@@ -55,7 +59,12 @@ export function AuthForm({ mode }: AuthFormProps) {
           appleMusicLink: '',
           twitterLink: '',
           instagramLink: '',
-        }, { merge: true });
+        }, { merge: true }); // Use merge:true as a safeguard
+      } catch (error) {
+         console.error("Firestore user creation failed: ", error);
+         toast({ title: "Account setup failed", description: "Could not create user profile in database.", variant: "destructive" });
+         // Throw error to be caught by calling function
+         throw new Error("Could not create user profile.");
       }
     }
   };
@@ -77,10 +86,9 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
       try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        if (displayName.trim()) {
-          await updateProfile(userCredential.user, { displayName: displayName.trim() });
-        }
-        await handleUserCreationInFirestore(userCredential);
+        await updateProfile(userCredential.user, { displayName: displayName.trim() });
+        await handleUserCreationInFirestore(userCredential.user, displayName);
+        
         toast({ title: "Success", description: "Account created successfully!" });
         router.push('/dashboard/neutral');
       } catch (error: any) {
@@ -88,11 +96,11 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
     } else { // Login mode
       try {
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        await handleUserCreationInFirestore(userCredential);
+        await signInWithEmailAndPassword(auth, email, password);
         toast({ title: "Success", description: "Logged in successfully!" });
         router.push('/dashboard/neutral');
-      } catch (error: any) {
+      } catch (error: any)
+      {
         toast({ title: "Login Failed", description: error.message, variant: "destructive" });
       }
     }
@@ -104,7 +112,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     const provider = new GoogleAuthProvider();
     try {
       const userCredential = await signInWithPopup(auth, provider);
-      await handleUserCreationInFirestore(userCredential);
+      await handleUserCreationInFirestore(userCredential.user);
       toast({ title: "Success", description: "Signed in with Google successfully!" });
       router.push('/dashboard/neutral');
     } catch (error: any) {

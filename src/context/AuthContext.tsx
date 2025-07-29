@@ -37,6 +37,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
       if (user) {
+        // Set loading to true while fetching role
+        setLoading(true);
         try {
           const userDocRef = doc(db, 'users', user.uid);
           const userDocSnap = await getDoc(userDocRef);
@@ -63,11 +65,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const logout = async () => {
     try {
       await firebaseSignOut(auth);
-      setCurrentUser(null); // Explicitly set current user to null on logout
-      setUserRole(null);    // Explicitly set role to null
+      // onAuthStateChanged will handle setting user and role to null
     } catch (error) {
       console.error("Error signing out: ", error);
-      // Optionally, show a toast notification for logout error
     }
   };
 
@@ -78,5 +78,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     logout,
   };
 
+  // Do not render children until loading is false
   return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
 }
