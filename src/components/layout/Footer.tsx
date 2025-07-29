@@ -40,6 +40,7 @@ export function Footer() {
                 <li><Link href="/pricing" className="hover:text-primary transition-colors">Pricing</Link></li>
                 <li><Link href="/how-it-works" className="hover:text-primary transition-colors">How It Works</Link></li>
                 <li><Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link></li>
+                <li><Link href="/podcast" className="hover:text-primary transition-colors">Podcast</Link></li>
               </ul>
             </div>
             <div>
@@ -61,7 +62,9 @@ export function Footer() {
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
           <div className="mb-4 flex flex-col items-center justify-center space-y-2">
-            <VsdLogo className="h-8 w-8"/>
+            <Link href="https://vsd.network" target="_blank" rel="noopener noreferrer" className="inline-block">
+                <VsdLogo className="h-8 w-8"/>
+            </Link>
             <p className="text-xs">Powered by: VSD Network</p>
           </div>
           <p>&copy; {currentYear} SongSmith Analytics. All rights reserved.</p>

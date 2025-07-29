@@ -19,7 +19,6 @@ const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM
 const baseNavLinks = [
   { href: '/how-it-works', label: 'How It Works', icon: Users },
   { href: '/pricing', label: 'Pricing', icon: BarChart },
-  { href: '/podcast', label: 'Podcast', icon: Podcast },
   { href: '/ai-summary', label: 'Feedback Analysis', icon: BarChart2 },
 ];
 
