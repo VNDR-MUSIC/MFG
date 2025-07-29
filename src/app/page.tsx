@@ -62,8 +62,6 @@ const benefits = [
 const pricingTiers = [
   {
     name: "Focus.Group",
-    usdPrice: "5",
-    vsdPrice: "49",
     description: "Get feedback from a targeted group of listeners.",
     features: [
       "10 Listener Reviews",
@@ -78,8 +76,6 @@ const pricingTiers = [
   },
   {
     name: "Premium Review",
-    usdPrice: "10",
-    vsdPrice: "99",
     description: "In-depth analysis and AI-powered insights.",
     features: [
       "25 Listener Reviews",
@@ -96,8 +92,6 @@ const pricingTiers = [
   },
   {
     name: "A&R Special",
-    usdPrice: "20",
-    vsdPrice: "199",
     description: "Direct feedback from industry professionals.",
     features: [
       "Everything in Premium",
@@ -255,7 +249,7 @@ export default function HomePage() {
                   </CardHeader>
                   <CardContent className="flex-grow mt-4">
                     <div className='text-center mb-6'>
-                        <span className="text-4xl font-extrabold">${tier.usdPrice}</span>
+                        <span className="text-4xl font-extrabold">$[PRICE]</span>
                         <span className="text-muted-foreground"> / song</span>
                     </div>
                     <ul className="space-y-3 text-sm text-left">
@@ -276,7 +270,7 @@ export default function HomePage() {
               ))}
             </div>
              <div className="text-center mt-12">
-                <p className="text-sm text-muted-foreground flex items-center justify-center gap-2">Pay with USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</p>
+                <div className="text-sm text-muted-foreground flex items-center justify-center gap-2">Pay with USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</div>
              </div>
           </div>
         </section>
