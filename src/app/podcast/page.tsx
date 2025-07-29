@@ -19,7 +19,7 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
     const [currentTime, setCurrentTime] = useState(0);
     const [volume, setVolume] = useState(0.75);
     const [isMuted, setIsMuted] = useState(false);
-    const [colors, setColors] = useState({ primary: '#000', accent: '#000'});
+    const [colors, setColors] = useState({ primary: '#E0007F', accent: '#7C00F3'});
 
     const audioContextRef = useRef<AudioContext | null>(null);
     const analyserRef = useRef<AnalyserNode | null>(null);
@@ -29,9 +29,19 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
      useEffect(() => {
         if (typeof window !== 'undefined') {
             const computedStyle = getComputedStyle(document.documentElement);
+            const primaryColor = computedStyle.getPropertyValue('--primary').trim();
+            const accentColor = computedStyle.getPropertyValue('--accent').trim();
+
+            // HSL colors need to be converted to something the canvas understands if they are in var() form
+            // This is a simple fix assuming they are in HSL format like `326 100% 45%`
+            const resolveColor = (colorStr: string) => {
+                if (colorStr.includes('var')) return '#FFFFFF'; // fallback
+                return `hsl(${colorStr})`
+            }
+            
             setColors({
-                primary: computedStyle.getPropertyValue('--primary').trim(),
-                accent: computedStyle.getPropertyValue('--accent').trim()
+                primary: primaryColor.startsWith('hsl') ? primaryColor : resolveColor(primaryColor),
+                accent: accentColor.startsWith('hsl') ? accentColor : resolveColor(accentColor)
             });
         }
     }, []);
@@ -173,7 +183,7 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
     };
 
     const formatTime = (time: number) => {
-        if (isNaN(time)) return '00:00';
+        if (isNaN(time) || time < 0) return '00:00';
         const minutes = Math.floor(time / 60);
         const seconds = Math.floor(time % 60);
         return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
@@ -210,12 +220,12 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
                                 onChange={handleProgressChange}
                                 className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer range-lg accent-primary"
                                 style={{
-                                     background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${(currentTime / duration) * 100}%, #ffffff33 ${(currentTime / duration) * 100}%, #ffffff33 100%)`
+                                     background: `linear-gradient(to right, ${colors.primary} 0%, ${colors.primary} ${(currentTime / duration) * 100}%, #ffffff33 ${(currentTime / duration) * 100}%, #ffffff33 100%)`
                                 }}
                             />
                             <div className="flex justify-between text-xs font-mono text-white/70">
                                 <span>{formatTime(currentTime)}</span>
-                                <span>{formatTime(duration)}</span>
+                                <span>-{formatTime(duration - currentTime)}</span>
                             </div>
                         </div>
 
