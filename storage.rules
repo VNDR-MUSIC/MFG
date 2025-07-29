@@ -1,32 +1,21 @@
 
 rules_version = '2';
-
 service firebase.storage {
   match /b/{bucket}/o {
-  
-    // Profile pictures can be uploaded by authenticated users for their own UID.
-    // Max size 2MB, only JPEG or PNG.
-    // Anyone can read profile pictures.
-    match /profile-pictures/{userId}/{fileName} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == userId
-                   && request.resource.size < 2 * 1024 * 1024
-                   && request.resource.contentType.matches('image/jpeg|image/png');
-    }
-    
-    // Song files can be uploaded by the authenticated artist.
-    // Max size 10MB, only MP3 or WAV audio.
-    // Anyone can read song files (for listening).
-    match /songs/{artistId}/{fileName} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == artistId
-                   && request.resource.size < 10 * 1024 * 1024
-                   && request.resource.contentType.matches('audio/mpeg|audio/wav|audio/mp3');
-    }
-    
-    // Deny all other writes to storage
+    // Allow public read access to files by default for simplicity
+    // In a production app, you might restrict this further.
     match /{allPaths=**} {
-      allow write: if false;
+      allow read: if true;
+    }
+
+    // Allow authenticated users to write to their own profile picture path
+    match /profile-pictures/{userId} {
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Allow authenticated users to upload songs to their own folder
+    match /songs/{userId}/{allPaths=**} {
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }

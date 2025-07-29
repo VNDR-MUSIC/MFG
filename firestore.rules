@@ -1,60 +1,45 @@
 
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Helper function to check if a user is the owner of a document
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-    
-    // Helper function to check if user has a specific role
-    function hasRole(role) {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
-    }
-
-    // Users can read and update their own profile information.
-    // New users are created via server-side logic (AuthForm), so direct create is disallowed.
-    match /users/{userId} {
-      allow read, update: if isOwner(userId);
-    }
-    
-    // Artists can create songs.
-    // Artists can read their own songs.
-    // Listeners and admins can read any song for review purposes.
+    // Allow public read access to songs and party details for browsing
     match /songs/{songId} {
-      allow read: if request.auth != null;
-      allow create: if hasRole('artist');
-      allow update: if isOwner(get(/databases/$(database)/documents/songs/$(songId)).data.artistId);
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == request.resource.data.artistId;
       
-      // Feedback can be created by authenticated listeners.
-      // The artist who owns the song can read the feedback.
+      // Feedback can be written by authenticated users, and read by the song's artist
       match /feedbacks/{feedbackId} {
-        allow read: if isOwner(get(/databases/$(database)/documents/songs/$(songId)).data.artistId);
-        allow create: if hasRole('listener');
+        allow create: if request.auth != null;
+        allow read: if request.auth != null && get(/databases/$(database)/documents/songs/$(songId)).data.artistId == request.auth.uid;
       }
     }
-    
-    // Listening party rules
-    match /listeningParties/{partyId} {
-      // Anyone can read party details to join.
-      allow read: if request.auth != null;
-      // The host (artist) can update the party status.
-      allow update: if isOwner(get(/databases/$(database)/documents/listeningParties/$(partyId)).data.artistId);
-      // Artists can create listening parties
-      allow create: if hasRole('artist');
 
-      // Authenticated users in the party can create chat messages.
-      match /messages/{messageId} {
+    match /listeningParties/{partyId} {
+      allow read: if true;
+      allow create: if request.auth != null; // Artists create parties
+      allow update: if request.auth != null && request.resource.data.artistId == request.auth.uid;
+
+      // Registrations and messages can be created by any authenticated user
+      match /registrations/{userId} {
         allow read, create: if request.auth != null;
+        allow write: if request.auth != null && request.auth.uid == userId;
+      }
+      match /messages/{messageId} {
+         allow read, create: if request.auth != null;
       }
     }
+
+    // Users collection:
+    // - Allow anyone to create their own user document (on signup)
+    // - Allow users to read/update their own document
+    match /users/{userId} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null;
+    }
     
-     // Contact submissions can be created by anyone.
+    // Contact submissions can be created by anyone
     match /contactSubmissions/{submissionId} {
-      allow create: if true; // Public write
-      allow read, update, delete: if false; // Only accessible by backend/admins
+        allow create: if true;
     }
   }
 }
