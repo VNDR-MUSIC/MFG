@@ -97,6 +97,11 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
             analyser.getByteFrequencyData(dataArray);
 
             canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Glow effect
+            canvasCtx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+            canvasCtx.shadowBlur = 10;
+            canvasCtx.fillStyle = 'white';
 
             const barWidth = (canvas.width / bufferLength) * 1.5;
             let barHeight;
@@ -105,11 +110,6 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
             for (let i = 0; i < bufferLength; i++) {
                 barHeight = dataArray[i];
                 
-                const gradient = canvasCtx.createLinearGradient(0, canvas.height, 0, canvas.height - barHeight / 2);
-                gradient.addColorStop(0, 'hsl(var(--primary))');
-                gradient.addColorStop(1, 'hsl(var(--accent))');
-
-                canvasCtx.fillStyle = gradient;
                 canvasCtx.fillRect(x, canvas.height - barHeight / 2, barWidth, barHeight / 2);
                 
                 x += barWidth + 1;
@@ -265,5 +265,3 @@ export default function PodcastPage() {
     </AppLayout>
   );
 }
-
-    
