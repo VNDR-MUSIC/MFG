@@ -1,7 +1,8 @@
 {
-  "name": "nextn",
+  "name": "musicfocus-group",
   "version": "0.1.0",
   "private": true,
+  "description": "AI & Human-powered focus groups for music.",
   "scripts": {
     "dev": "next dev --turbopack",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",

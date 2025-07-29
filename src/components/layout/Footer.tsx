@@ -67,7 +67,7 @@ export function Footer() {
             </Link>
             <p className="text-xs">Powered by: VSD Network</p>
           </div>
-          <p>&copy; {currentYear} SongSmith Analytics. All rights reserved.</p>
+          <p>&copy; {currentYear} MusicFocus.Group by IMG. All rights reserved.</p>
         </div>
       </div>
     </footer>

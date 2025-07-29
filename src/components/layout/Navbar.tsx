@@ -151,7 +151,7 @@ export function Navbar() {
                    <div className="relative h-full w-full">
                       <Image
                           src={LOGO_URL}
-                          alt="Songsmith Analytics Logo Background"
+                          alt="MusicFocus.Group Logo Background"
                           layout="fill"
                           objectFit="cover"
                           className="opacity-10 z-0"
@@ -159,7 +159,7 @@ export function Navbar() {
                       <div className="absolute inset-0 bg-background/80 z-10 p-4 flex flex-col">
                           <SheetHeader className="mb-4 text-left">
                               <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                              <SheetDescription className="sr-only">Navigation links for SongSmith Analytics.</SheetDescription>
+                              <SheetDescription className="sr-only">Navigation links for MusicFocus.Group.</SheetDescription>
                               <Logo />
                           </SheetHeader>
                           <div className="flex flex-col space-y-2 flex-grow">

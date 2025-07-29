@@ -20,7 +20,7 @@ if (!walletConnectProjectId) {
 }
 
 export const wagmiConfig = getDefaultConfig({
-  appName: 'SongSmith Analytics',
+  appName: 'MusicFocus.Group',
   projectId: walletConnectProjectId || "YOUR_WALLETCONNECT_PROJECT_ID_FALLBACK", // Fallback to avoid breaking if not set during build
   chains: [mainnet, arbitrum, sepolia],
   ssr: true, // Important for Next.js App Router

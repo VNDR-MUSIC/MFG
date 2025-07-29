@@ -7,8 +7,8 @@ import { AuthProvider } from '@/context/AuthContext';
 import { Web3Providers } from '@/components/providers/Web3Providers';
 
 export const metadata: Metadata = {
-  title: 'SongSmith Analytics - Your Hit Song is One Focus Group Away',
-  description: 'The secret weapon of major labels is now yours. Get data-driven feedback on your music from a real audience.',
+  title: 'MusicFocus.Group - AI & Human Focus Groups for Your Music',
+  description: 'Get your music market-tested. MusicFocus.Group (MFG) provides AI-powered critiques and real listener feedback to help independent artists and labels release hit songs.',
 };
 
 const VIDEO_URL = "https://videos.pexels.com/video-files/8088615/8088615-uhd_2732_1440_25fps.mp4";

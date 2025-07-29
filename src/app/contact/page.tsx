@@ -76,7 +76,7 @@ export default function ContactPage() {
           </p>
           <div className="space-y-3 text-muted-foreground text-sm">
             <p><strong>Support Hours:</strong> Monday - Friday, 9 AM - 5 PM (EST)</p>
-            <p><strong>Email:</strong> <a href="mailto:support@songsmithanalytics.com" className="text-primary hover:underline">support@songsmithanalytics.com</a></p>
+            <p><strong>Email:</strong> <a href="mailto:support@musicfocus.group" className="text-primary hover:underline">support@musicfocus.group</a></p>
             <p>For frequently asked questions, please visit our <a href="/faq" className="text-primary hover:underline">FAQ page</a>.</p>
           </div>
            <div className="aspect-video relative rounded-lg overflow-hidden shadow-lg">
