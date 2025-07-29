@@ -18,7 +18,7 @@ import { VsdLogo } from "@/components/layout/VsdLogo";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
-const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
+const VSD_PURCHASE_URL = "https://vsd.network";
 
 const genres = ["Pop", "Rock", "Hip Hop", "Electronic", "R&B", "Country", "Jazz", "Classical", "Other"];
 const feedbackTiers = [

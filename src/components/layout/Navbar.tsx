@@ -58,14 +58,15 @@ const LoggedInLinks = ({ handleLogout, mobile, userRole }: { handleLogout: () =>
 
 const NavLinkItem = ({ href, label, icon: Icon, primary = false, mobile = false, onClick }: { href: string; label: string; icon: React.ElementType; primary?: boolean; mobile?: boolean; onClick?: () => void; }) => {
   const pathname = usePathname();
+  const isPrimaryAndNotMobile = primary && !mobile;
   return (
     <Button
-      variant={primary && !mobile ? 'default' : 'ghost'}
+      variant={isPrimaryAndNotMobile ? 'default' : 'ghost'}
       asChild
       className={cn(
         "justify-start w-full md:w-auto text-sm", 
         pathname === href && !primary && "bg-accent text-accent-foreground",
-        primary && !mobile && "bg-primary hover:bg-primary/90 text-primary-foreground",
+        isPrimaryAndNotMobile && "bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/30 animate-pulse-slow",
         mobile && primary && "bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-2",
         mobile && !primary && "text-foreground hover:bg-accent/10"
       )}
@@ -104,7 +105,7 @@ export function Navbar() {
   if (!isMounted || loading) { 
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-24 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto flex h-28 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo />
         </div>
       </header>
@@ -113,7 +114,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-24 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto flex h-28 items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="md:w-64">
            <Logo />
         </div>

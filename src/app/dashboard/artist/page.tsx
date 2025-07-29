@@ -15,7 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import Image from "next/image";
 
 const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
-const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
+const VSD_PURCHASE_URL = "https://vsd.network";
 
 interface Song {
   id: string;

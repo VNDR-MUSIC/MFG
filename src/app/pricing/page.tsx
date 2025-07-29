@@ -7,7 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { VsdLogo } from "@/components/layout/VsdLogo";
 
-const VSD_PURCHASE_URL = "https://indiemedia.llc/vsd";
+const VSD_PURCHASE_URL = "https://vsd.network";
 
 const pricingTiers = [
   {
