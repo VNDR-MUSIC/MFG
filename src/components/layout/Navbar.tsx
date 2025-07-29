@@ -18,16 +18,6 @@ const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM
 
 const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
   <>
-     <Button
-      variant={mobile ? 'ghost' : 'ghost'}
-      asChild
-      className={cn("justify-start w-full md:w-auto text-sm", mobile && "text-foreground hover:bg-accent/10")}
-    >
-      <Link href="/login" className="flex items-center gap-2">
-        <LogIn className="h-4 w-4" />
-        Login
-      </Link>
-    </Button>
     <NavLinkItem href="/signup" label="Sign Up" icon={UserPlus} primary mobile={mobile} />
   </>
 );
