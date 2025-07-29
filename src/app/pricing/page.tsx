@@ -2,7 +2,7 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Star, Zap, Users } from "lucide-react";
+import { CheckCircle, Star, Zap, Users, UserPlus } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { VsdLogo } from "@/components/layout/VsdLogo";
@@ -11,20 +11,17 @@ const VSD_PURCHASE_URL = "https://vsd.network";
 
 const pricingTiers = [
   {
-    name: "Focus.Group",
-    icon: Users,
-    href: "/signup?tier=focus-group",
-    cta: "Get Started",
-    price: {
-      usd: "5",
-      vsd: "49",
-    },
-    description: "Ideal for getting quick, foundational feedback on a new idea or demo.",
+    name: "Free",
+    icon: UserPlus,
+    href: "/signup",
+    cta: "Sign Up for Free",
+    price: null,
+    description: "The essential starting point. Create your account, explore the platform, and get ready to submit your music.",
     features: [
-      "10 Listener Reviews",
-      "Basic Demographic Targeting",
-      "Written Feedback from each listener",
-      "Overall Sentiment Score",
+      "Create a Free Account",
+      "Explore Artist & Listener Dashboards",
+      "Access to 'Feedback Analysis' tool (with sample data)",
+      "Get familiar with the submission process",
     ],
     recommended: false,
   },
@@ -37,13 +34,12 @@ const pricingTiers = [
         usd: "10",
         vsd: "99"
     },
-    description: "The complete solution. In-depth analysis and powerful AI insights to perfect your track.",
+    description: "The complete solution. In-depth analysis and powerful insights to perfect your track.",
     features: [
-      "25 Listener Reviews",
+      "25 Listener Reviews per Song",
       "Advanced Demographic Targeting",
       "Detailed Written Feedback",
-      "AI-Powered Summary & Key Insights",
-      "Analysis of Lyrics, Melody & Production",
+      "Full 'Feedback Analysis' Access",
       "Actionable Recommendations",
       "Priority Support",
     ],
@@ -79,7 +75,7 @@ export default function PricingPage() {
             Find Your Perfect Plan
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Transparent pricing for every stage of your music career. Choose your preferred payment method: USD via Stripe or VSD Tokens.
+            Start with a free account, then purchase submissions as you need them. Choose your preferred payment method: USD via Stripe or VSD Tokens.
           </p>
         </section>
 
@@ -105,17 +101,25 @@ export default function PricingPage() {
               </CardHeader>
               <CardContent>
                  <div className="border-t border-b border-border/20 py-4 my-4 space-y-3">
-                    <div className="flex justify-center items-baseline text-center">
-                        <span className="text-4xl font-extrabold text-foreground">${tier.price.usd}</span>
-                        <span className="text-sm font-semibold text-muted-foreground ml-1">/ song</span>
-                    </div>
-                     <p className="text-center text-xs text-muted-foreground">OR</p>
-                     <div className="flex justify-center items-center text-center">
-                        <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
-                            <VsdLogo className="h-5 w-5 group-hover:opacity-80 transition-opacity"/>
-                             <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
-                        </Link>
-                    </div>
+                    {tier.price ? (
+                        <>
+                            <div className="flex justify-center items-baseline text-center">
+                                <span className="text-4xl font-extrabold text-foreground">${tier.price.usd}</span>
+                                <span className="text-sm font-semibold text-muted-foreground ml-1">/ song</span>
+                            </div>
+                            <p className="text-center text-xs text-muted-foreground">OR</p>
+                            <div className="flex justify-center items-center text-center">
+                                <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
+                                    <VsdLogo className="h-5 w-5 group-hover:opacity-80 transition-opacity"/>
+                                    <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
+                                </Link>
+                            </div>
+                        </>
+                    ) : (
+                         <div className="flex justify-center items-baseline text-center">
+                            <span className="text-4xl font-extrabold text-foreground">Free</span>
+                        </div>
+                    )}
                  </div>
               </CardContent>
               <CardContent className="flex-grow">
@@ -129,7 +133,7 @@ export default function PricingPage() {
                 </ul>
               </CardContent>
               <CardFooter>
-                <Button asChild className="w-full text-base py-5" variant={tier.recommended ? "default" : "outline"}>
+                <Button asChild className="w-full text-base py-5" variant={tier.name === 'Free' ? 'default' : tier.recommended ? "default" : "outline"}>
                   <Link href={tier.href}>{tier.cta}</Link>
                 </Button>
               </CardFooter>

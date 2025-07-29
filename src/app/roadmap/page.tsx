@@ -1,3 +1,4 @@
+
 import AppLayout from "@/components/layout/AppLayout";
 
 export default function RoadmapPage() {
@@ -14,6 +15,7 @@ export default function RoadmapPage() {
         <section className="space-y-8">
           <h2 className="font-headline text-2xl font-bold text-primary">Future Enhancements</h2>
           <ul className="list-disc list-inside space-y-2">
+            <li>Admin Newsletter Functionality: An internal tool for admins to create and send email newsletters to all registered users.</li>
             <li>Advanced Sentiment Analysis: Develop more nuanced sentiment analysis that can identify subtle emotional responses and specific points in the song that elicit strong reactions.</li>
             <li>Genre-Specific Feedback Metrics: Tailor the feedback criteria and analysis to specific musical genres, providing more relevant and specialized insights.</li>
             <li>Comparative Analysis: Allow artists to compare feedback on different versions of a song or compare feedback on one song to aggregate data from similar tracks.</li>

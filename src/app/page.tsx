@@ -15,29 +15,29 @@ const howItWorksSteps = [
     icon: UploadCloud,
     title: "1. Upload Your Song",
     description: "Securely upload your track (MP3/WAV). You're now doing what A&R teams at major labels do every day.",
-    image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=2070&auto=format&fit=crop",
-    aiHint: "artist uploading music"
+    image: "https://placehold.co/600x400.png",
+    aiHint: "music studio producer"
   },
   {
     icon: Users,
     title: "2. Reach a Real Audience",
     description: "Your song is sent to a curated panel of listeners—a real focus group—whose tastes match your genre.",
     image: "https://placehold.co/600x400.png",
-    aiHint: "diverse audience listening"
+    aiHint: "people listening music"
   },
   {
     icon: MessageSquareText,
     title: "3. Gather Actionable Data",
     description: "Receive detailed, structured feedback on everything from the mix to marketability, just like an industry report.",
-    image: "https://images.unsplash.com/photo-1558137343-d482613b4829?q=80&w=1974&auto=format&fit=crop",
-    aiHint: "feedback form survey"
+    image: "https://placehold.co/600x400.png",
+    aiHint: "analytics chart data"
   },
   {
     icon: Sparkles,
-    title: "4. Unlock AI Insights",
-    description: "Our AI analyzes every comment to give you a clear, executive-level summary. Find your 'it' factor in seconds.",
-    image: "https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop",
-    aiHint: "ai analytics dashboard"
+    title: "4. Unlock Key Insights",
+    description: "Our analysis engine reviews every comment to give you a clear, executive-level summary. Find your 'it' factor in seconds.",
+    image: "https://placehold.co/600x400.png",
+    aiHint: "data visualization dashboard"
   },
 ];
 
@@ -54,39 +54,39 @@ const benefits = [
     },
     {
         icon: Sparkles,
-        title: "AI-Powered Clarity",
-        description: "Don't spend hours trying to decipher comments. Our AI assistant analyzes all feedback and gives you a clear, actionable summary in seconds.",
+        title: "Clear, Actionable Summaries",
+        description: "Don't spend hours trying to decipher comments. Our analysis engine reviews all feedback and gives you a clear, actionable summary in seconds.",
     }
 ]
 
 const pricingTiers = [
   {
-    name: "Focus.Group",
-    description: "Get feedback from a targeted group of listeners.",
+    name: "Free",
+    description: "Sign up and explore the platform, no cost involved.",
     features: [
-      "10 Listener Reviews",
-      "Basic Demographic Targeting",
-      "Written Feedback",
-      "Overall Sentiment Score",
+      "Create a Free Account",
+      "Explore Artist & Listener Dashboards",
+      "Access to 'Feedback Analysis' tool (with sample data)",
     ],
-    cta: "Get Started",
-    href: "/signup?tier=focus-group",
-    icon: Users,
+    cta: "Sign Up for Free",
+    href: "/signup",
+    icon: UserPlus,
     recommended: false,
+    price: "0",
   },
   {
     name: "Premium Review",
-    description: "In-depth analysis and AI-powered insights.",
+    description: "In-depth analysis and powerful insights.",
     features: [
-      "25 Listener Reviews",
+      "Everything in Free, plus:",
+      "Submit Your Songs (paid per submission)",
+      "25 Listener Reviews per Song",
       "Advanced Demographic Targeting",
       "Detailed Written Feedback",
-      "AI-Powered Summary & Key Insights",
-      "Actionable Recommendations",
-      "Priority Support",
+      "Full 'Feedback Analysis' Access",
     ],
-    cta: "Choose Premium",
-    href: "/signup?tier=premium-review",
+    cta: "Get Started",
+    href: "/pricing",
     icon: Star,
     recommended: true,
   },
@@ -94,13 +94,13 @@ const pricingTiers = [
     name: "A&R Special",
     description: "Direct feedback from industry professionals.",
     features: [
-      "Everything in Premium",
+      "Everything in Premium, plus:",
       "Review by 2 A&R Professionals",
       "Industry Potential Assessment",
       "Personalized Video Feedback Snippet",
     ],
-    cta: "Go Pro",
-    href: "/signup?tier=ar-special",
+    cta: "Learn More",
+    href: "/pricing",
     icon: Zap,
     recommended: false,
   },
@@ -114,7 +114,7 @@ const testimonials = [
     avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=I",
   },
   {
-    quote: "The AI summary pinpointed that my chorus wasn't landing. I rewrote it based on the constructive themes, and the track is now my most popular release. It's like having an A&R team in my pocket.",
+    quote: "The analysis pinpointed that my chorus wasn't landing. I rewrote it based on the constructive themes, and the track is now my most popular release. It's like having an A&R team in my pocket.",
     name: "Chloe M.",
     role: "Singer-Songwriter",
     avatar: "https://placehold.co/100x100/1a0b2e/ffffff.png?text=C",
@@ -143,7 +143,7 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
             <Button asChild size="lg" className="group transition-transform hover:scale-105">
-              <Link href="/pricing" className="text-base px-8 py-3">
+              <Link href="/signup" className="text-base px-8 py-3">
                 Get Started
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -224,7 +224,7 @@ export default function HomePage() {
                 Pricing that Empowers
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                Affordable, transparent pricing for every stage of your music career. Your first hit is closer than you think.
+                Start for free, then choose a plan that fits your needs. Your first hit is closer than you think.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
@@ -248,10 +248,15 @@ export default function HomePage() {
                     <CardDescription className="text-muted-foreground h-10 text-sm">{tier.description}</CardDescription>
                   </CardHeader>
                   <CardContent className="flex-grow mt-4">
-                    <div className='text-center mb-6'>
-                        <span className="text-4xl font-extrabold">$[PRICE]</span>
-                        <span className="text-muted-foreground"> / song</span>
-                    </div>
+                    {tier.price ? (
+                        <div className='text-center mb-6'>
+                            <span className="text-4xl font-extrabold">Free</span>
+                        </div>
+                    ) : (
+                        <div className='text-center mb-6 h-[40px] flex items-center justify-center'>
+                            <span className="text-muted-foreground">Paid Submissions</span>
+                        </div>
+                    )}
                     <ul className="space-y-3 text-sm text-left">
                       {tier.features.map((feature) => (
                         <li key={feature} className="flex items-start">
@@ -270,7 +275,7 @@ export default function HomePage() {
               ))}
             </div>
              <div className="text-center mt-12">
-                <div className="text-sm text-muted-foreground flex items-center justify-center gap-2">Pay with USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</div>
+                <div className="text-sm text-muted-foreground flex items-center justify-center gap-2">Paid submissions use USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</div>
              </div>
           </div>
         </section>
