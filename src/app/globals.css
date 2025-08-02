@@ -5,8 +5,8 @@
 
 @layer base {
   :root {
-    --background: 260 10% 4%; /* Near Black */
-    --foreground: 240 5% 90%; /* Light Gray */
+    --background: 264 5% 8%; /* #262427 */
+    --foreground: 240 5% 90%;
 
     --card: 257 12% 9%;
     --card-foreground: 240 5% 90%;
@@ -14,7 +14,7 @@
     --popover: 257 12% 9%;
     --popover-foreground: 240 5% 90%;
 
-    --primary: 326 100% 45%; /* Saturated Magenta */
+    --primary: 329 100% 44%; /* #E0007F */
     --primary-foreground: 240 5% 98%;
 
     --secondary: 257 12% 14%;
@@ -23,7 +23,7 @@
     --muted: 257 12% 14%;
     --muted-foreground: 240 5% 60%;
 
-    --accent: 265 100% 44%; /* Violet */
+    --accent: 262 100% 44%; /* #6000DF */
     --accent-foreground: 240 5% 98%;
 
     --destructive: 0 84% 60%;
@@ -31,7 +31,7 @@
 
     --border: 257 12% 18%;
     --input: 257 12% 18%;
-    --ring: 326 100% 45%;
+    --ring: 329 100% 44%;
 
     --radius: 0.5rem;
 
@@ -43,7 +43,7 @@
   }
 
   .dark {
-    --background: 260 10% 4%;
+    --background: 264 5% 8%; /* #262427 */
     --foreground: 240 5% 90%;
 
     --card: 257 12% 9%;
@@ -52,7 +52,7 @@
     --popover: 257 12% 9%;
     --popover-foreground: 240 5% 90%;
 
-    --primary: 326 100% 45%;
+    --primary: 329 100% 44%; /* #E0007F */
     --primary-foreground: 240 5% 98%;
 
     --secondary: 257 12% 14%;
@@ -61,7 +61,7 @@
     --muted: 257 12% 14%;
     --muted-foreground: 240 5% 60%;
 
-    --accent: 265 100% 44%;
+    --accent: 262 100% 44%; /* #6000DF */
     --accent-foreground: 240 5% 98%;
 
     --destructive: 0 63% 31%;
@@ -69,7 +69,7 @@
 
     --border: 257 12% 18%;
     --input: 257 12% 18%;
-    --ring: 326 100% 45%;
+    --ring: 329 100% 44%;
     
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -84,7 +84,7 @@
     @apply border-border;
   }
   body {
-    @apply text-foreground;
+    @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
