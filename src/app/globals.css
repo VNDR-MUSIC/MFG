@@ -107,4 +107,22 @@
       background-size: 400% 400%;
       animation: gradient-animation 15s ease infinite;
   }
+  
+  @keyframes button-gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .btn-gradient-animated {
+      background-image: linear-gradient(-45deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)), hsl(var(--accent)));
+      background-size: 300% 300%;
+      animation: button-gradient-animation 6s ease infinite;
+      transition: all 0.4s ease-out;
+  }
+
+  .btn-gradient-animated:hover {
+      background-position: 100% 50%;
+      transform: scale(1.02);
+  }
 }
