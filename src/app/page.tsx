@@ -137,17 +137,17 @@ export default function HomePage() {
       <main className="flex-grow relative flex flex-col items-center text-center overflow-x-hidden">
         {/* Hero Section */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-4xl mx-auto pt-20 pb-16 md:pt-32 md:pb-24">
-          <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 text-center animate-fade-in-down bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
+          <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 text-center bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
             The Secret Weapon of Major Labels <br /> is Now Yours.
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl animate-fade-in-up [animation-delay:0.2s]">
+          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl">
              For the first time, anyone can have a hit song. We've unlocked the music industry's most powerful tool—the focus group—and made it available to every artist, everywhere.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
+          <div className="flex flex-col sm:flex-row gap-4">
             <Button asChild size="lg" className="group transition-transform hover:scale-105">
               <Link href="/signup" className="text-base px-8 py-3">
                 Get Started
-                <Zap className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 animate-pulse-slow" />
+                <Zap className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="group text-base px-8 py-3 transition-transform hover:scale-105">
@@ -159,7 +159,7 @@ export default function HomePage() {
         </div>
 
         {/* Benefits Section */}
-        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16 animate-fade-in-up [animation-delay:0.6s]">
+        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
                     {benefits.map((benefit, index) => (
@@ -178,7 +178,7 @@ export default function HomePage() {
         {/* How It Works Section */}
         <section className="w-full py-16 md:py-24">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16 animate-fade-in-up">
+            <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">
                  MusicFocus<span className="text-primary">.</span>Group
               </h2>
@@ -188,7 +188,7 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {howItWorksSteps.map((step, index) => (
-                <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${0.2 * (index + 1)}s` }}>
+                <div key={index}>
                   <Card className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col group h-full hover:-translate-y-2">
                     <CardHeader className="pb-4">
                        <div className="aspect-video relative rounded-md overflow-hidden mb-4">
@@ -220,7 +220,7 @@ export default function HomePage() {
 
         {/* Pricing Preview Section */}
         <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in-up">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-accent to-primary bg-clip-text text-transparent mb-4">
                 Pricing that Empowers
@@ -235,7 +235,7 @@ export default function HomePage() {
                   key={tier.name}
                   className={cn(
                     "flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2",
-                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative bg-gradient-animated" : "hover:border-primary/50"
+                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative" : "hover:border-primary/50"
                   )}
                 >
                   {tier.recommended && (
@@ -277,7 +277,7 @@ export default function HomePage() {
         {/* Testimonials Section */}
         <section className="w-full py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12 md:mb-16 animate-fade-in-up">
+                <div className="text-center mb-12 md:mb-16">
                     <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
                        Built for the New Music Economy
                     </h2>
@@ -287,7 +287,7 @@ export default function HomePage() {
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
-                       <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${0.2 * (index + 1)}s` }}>
+                       <div key={index}>
                         <Card className="bg-card/80 border-border/20 shadow-lg flex flex-col h-full transition-shadow duration-300 hover:shadow-primary/20 hover:-translate-y-2">
                            <CardContent className="pt-6 flex-grow">
                                 <p className="text-muted-foreground text-base">"{testimonial.quote}"</p>

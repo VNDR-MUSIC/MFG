@@ -128,12 +128,11 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <Card className={cn(
-      "w-full max-w-md mx-auto border-primary/20 shadow-2xl shadow-primary/20",
-      "bg-gradient-animated"
+      "w-full max-w-md mx-auto border-primary/20 shadow-2xl shadow-primary/20"
     )}>
       <CardHeader className="text-center">
         <div className="flex justify-center mb-4">
-            <Sparkles className="h-10 w-10 text-primary animate-pulse-slow"/>
+            <Sparkles className="h-10 w-10 text-primary"/>
         </div>
         <CardTitle className="font-headline text-2xl bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
           {mode === 'login' ? 'Unlock Your Dashboard' : 'Start Your Journey'}
