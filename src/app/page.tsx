@@ -9,6 +9,7 @@ import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, Bar
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
 import { VsdLogo } from "@/components/layout/VsdLogo";
+import { cn } from "@/lib/utils";
 
 const howItWorksSteps = [
   {
@@ -232,9 +233,10 @@ export default function HomePage() {
               {pricingTiers.map((tier) => (
                 <Card
                   key={tier.name}
-                  className={`flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2 ${
-                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative" : "hover:border-primary/50"
-                  }`}
+                  className={cn(
+                    "flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2",
+                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative bg-gradient-animated" : "hover:border-primary/50"
+                  )}
                 >
                   {tier.recommended && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold shadow-lg shadow-primary/30">

@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    --background: 264 5% 8%; /* #262427 */
+    --background: 264 5% 8%; /* #141315 */
     --foreground: 240 5% 90%;
 
     --card: 257 12% 9%;
@@ -43,7 +43,7 @@
   }
 
   .dark {
-    --background: 264 5% 8%; /* #262427 */
+    --background: 264 5% 8%; /* #141315 */
     --foreground: 240 5% 90%;
 
     --card: 257 12% 9%;
@@ -95,5 +95,16 @@
   }
   .animate-fade-in-up {
     animation: fade-in-up 0.8s ease-out forwards;
+  }
+
+  @keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .bg-gradient-animated {
+      background: linear-gradient(-45deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1), hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1));
+      background-size: 400% 400%;
+      animation: gradient-animation 15s ease infinite;
   }
 }

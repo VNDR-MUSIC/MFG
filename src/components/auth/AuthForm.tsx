@@ -16,11 +16,11 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   updateProfile, 
-  type UserCredential,
   type User as FirebaseUser
 } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp, getDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 interface AuthFormProps {
   mode: 'login' | 'signup';
@@ -38,12 +38,10 @@ export function AuthForm({ mode }: AuthFormProps) {
   const router = useRouter();
   const { toast } = useToast();
 
-  // Robust function to create user document in Firestore
   const handleUserCreationInFirestore = async (user: FirebaseUser, providedDisplayName?: string) => {
     const userRef = doc(db, 'users', user.uid);
     const userSnap = await getDoc(userRef);
     
-    // Create document only if it doesn't exist to prevent overwriting roles or other data
     if (!userSnap.exists()) { 
       const newDisplayName = providedDisplayName?.trim() || user.displayName || user.email?.split('@')[0] || 'Anonymous User';
       try {
@@ -52,18 +50,17 @@ export function AuthForm({ mode }: AuthFormProps) {
           email: user.email,
           displayName: newDisplayName,
           createdAt: serverTimestamp(),
-          role: 'neutral', // Default role for all new users
+          role: 'neutral',
           bio: '',
           profilePictureUrl: user.photoURL || '',
           spotifyLink: '',
           appleMusicLink: '',
           twitterLink: '',
           instagramLink: '',
-        }, { merge: true }); // Use merge:true as a safeguard
+        }, { merge: true });
       } catch (error) {
          console.error("Firestore user creation failed: ", error);
          toast({ title: "Account setup failed", description: "Could not create user profile in database.", variant: "destructive" });
-         // Throw error to be caught by calling function
          throw new Error("Could not create user profile.");
       }
     }
@@ -130,7 +127,10 @@ export function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto bg-gradient-to-br from-background via-card to-background border-primary/20 shadow-2xl shadow-primary/20">
+    <Card className={cn(
+      "w-full max-w-md mx-auto border-primary/20 shadow-2xl shadow-primary/20",
+      "bg-gradient-animated" // Added animated gradient
+    )}>
       <CardHeader className="text-center">
         <div className="flex justify-center mb-4">
             <Sparkles className="h-10 w-10 text-primary animate-pulse"/>
