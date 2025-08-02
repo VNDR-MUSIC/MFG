@@ -10,7 +10,7 @@ import { MailCheck, History, Music, UserCircle, Settings, Loader2, AlertTriangle
 import Link from "next/link";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
-import { collection, query, getDocs, orderBy, Timestamp, where } from 'firebase/firestore';
+import { collection, query, getDocs, orderBy, Timestamp, where, collectionGroup } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
 interface SongInvite {
@@ -41,28 +41,37 @@ export default function ListenerDashboardPage() {
       const fetchSongInvites = async () => {
         setIsLoadingInvites(true);
         try {
+          // 1. Get IDs of songs already reviewed by the user
+          const feedbacksRef = collectionGroup(db, 'feedbacks');
+          const userFeedbacksQuery = query(feedbacksRef, where('listenerId', '==', currentUser.uid));
+          const userFeedbacksSnapshot = await getDocs(userFeedbacksQuery);
+          const reviewedSongIds = userFeedbacksSnapshot.docs.map(doc => doc.data().songId);
+
+          // 2. Get all songs available for review
           const songsCollectionRef = collection(db, "songs");
-          // For now, let's assume listeners are invited to all 'submitted' or 'under review' songs.
-          // In a real system, there would be a specific 'invites' subcollection or field.
           const q = query(
             songsCollectionRef, 
-            where("status", "in", ["submitted", "Under Review"]), // Example filter
+            where("status", "in", ["submitted", "Under Review"]),
             orderBy("submittedAt", "desc")
           );
           const querySnapshot = await getDocs(q);
-          const fetchedSongs = querySnapshot.docs.map(doc => {
+          const allSongs = querySnapshot.docs.map(doc => {
             const data = doc.data();
             return {
               id: doc.id,
               songTitle: data.songTitle,
-              artistName: data.artistDisplayName || 'Unknown Artist', // Use stored artistDisplayName
+              artistName: data.artistDisplayName || 'Unknown Artist',
               genre: data.genre,
               submittedAt: data.submittedAt,
               status: data.status,
             } as SongInvite;
           });
-          // TODO: Filter out songs already reviewed by this listener
-          setSongInvites(fetchedSongs);
+
+          // 3. Filter out songs that have been reviewed
+          const unreviewedSongs = allSongs.filter(song => !reviewedSongIds.includes(song.id));
+          
+          setSongInvites(unreviewedSongs);
+
         } catch (error) {
           console.error("Error fetching song invites:", error);
           toast({
