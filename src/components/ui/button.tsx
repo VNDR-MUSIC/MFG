@@ -10,7 +10,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground btn-gradient-animated",
+        default: "bg-primary text-primary-foreground bg-[length:300%_300%] bg-gradient-to-br from-primary via-accent to-primary animate-button-gradient hover:scale-105 transition-transform",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
