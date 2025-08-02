@@ -37,27 +37,25 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
       if (user) {
-        // Set loading to true while fetching role
-        setLoading(true);
         try {
           const userDocRef = doc(db, 'users', user.uid);
           const userDocSnap = await getDoc(userDocRef);
           if (userDocSnap.exists()) {
             setUserRole(userDocSnap.data()?.role || 'neutral');
           } else {
-            // This case might happen if user doc creation failed or is delayed
-            // Or for users authenticated before role system was in place.
             setUserRole('neutral'); 
             console.warn(`User document not found for UID: ${user.uid}. Defaulting to 'neutral' role.`);
           }
         } catch (error) {
           console.error("Error fetching user role:", error);
-          setUserRole('neutral'); // Default to neutral on error
+          setUserRole('neutral');
+        } finally {
+          setLoading(false);
         }
       } else {
         setUserRole(null);
+        setLoading(false);
       }
-      setLoading(false);
     });
     return () => unsubscribe();
   }, []);
@@ -78,6 +76,5 @@ export function AuthProvider({ children }: AuthProviderProps) {
     logout,
   };
 
-  // Do not render children until loading is false
   return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
 }
