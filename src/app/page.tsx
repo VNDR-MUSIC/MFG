@@ -144,10 +144,10 @@ export default function HomePage() {
              For the first time, anyone can have a hit song. We've unlocked the music industry's most powerful tool—the focus group—and made it available to every artist, everywhere.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up [animation-delay:0.4s]">
-            <Button asChild size="lg" className="group transition-transform hover:scale-105 animate-pulse-slow">
+            <Button asChild size="lg" className="group transition-transform hover:scale-105">
               <Link href="/signup" className="text-base px-8 py-3">
                 Get Started
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <Zap className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 animate-pulse-slow" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="group text-base px-8 py-3 transition-transform hover:scale-105">
@@ -288,7 +288,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
                        <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${0.2 * (index + 1)}s` }}>
-                        <Card className="bg-card/80 border-border/20 shadow-lg flex flex-col h-full transition-transform duration-300 hover:-translate-y-2">
+                        <Card className="bg-card/80 border-border/20 shadow-lg flex flex-col h-full transition-shadow duration-300 hover:shadow-primary/20 hover:-translate-y-2">
                            <CardContent className="pt-6 flex-grow">
                                 <p className="text-muted-foreground text-base">"{testimonial.quote}"</p>
                            </CardContent>

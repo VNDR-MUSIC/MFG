@@ -5,8 +5,8 @@
 
 @layer base {
   :root {
-    --background: 264 5% 8%; /* #141315 */
-    --foreground: 240 5% 90%;
+    --background: 264 5% 15%; /* A slightly lighter dark grey */
+    --foreground: 240 5% 95%; /* Off-white for better contrast */
 
     --card: 257 12% 9%;
     --card-foreground: 240 5% 90%;
@@ -43,8 +43,8 @@
   }
 
   .dark {
-    --background: 264 5% 8%; /* #141315 */
-    --foreground: 240 5% 90%;
+    --background: 264 5% 15%;
+    --foreground: 240 5% 95%;
 
     --card: 257 12% 9%;
     --card-foreground: 240 5% 90%;
@@ -125,4 +125,19 @@
       background-position: 100% 50%;
       transform: scale(1.02);
   }
+
+   @keyframes pulse-slow {
+      '0%, 100%': {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px hsl(var(--primary) / 0.4));
+      }
+      '50%': {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 15px hsl(var(--primary) / 0.8));
+      }
+    }
+
+    .animate-pulse-slow {
+      animation: pulse-slow 3s infinite ease-in-out;
+    }
 }

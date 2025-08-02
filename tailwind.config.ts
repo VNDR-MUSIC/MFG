@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -101,8 +102,14 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         'pulse-slow': {
-            '0%, 100%': { boxShadow: '0 0 10px hsl(var(--primary) / 0.2)' },
-            '50%': { boxShadow: '0 0 20px hsl(var(--primary) / 0.6)' },
+            '0%, 100%': {
+              transform: 'scale(1)',
+              filter: 'drop-shadow(0 0 5px hsl(var(--primary) / 0.4))',
+            },
+            '50%': {
+              transform: 'scale(1.05)',
+              filter: 'drop-shadow(0 0 15px hsl(var(--primary) / 0.8))',
+            },
         }
       },
       animation: {
