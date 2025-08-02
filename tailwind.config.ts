@@ -72,6 +72,29 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      keyframes: {
+        'button-gradient-animation': {
+          '0%': { 'background-position': '0% 50%' },
+          '50%': { 'background-position': '100% 50%' },
+          '100%': { 'background-position': '0% 50%' },
+        },
+        'pulse-slow': {
+          '0%, 100%': {
+            opacity: '1',
+            transform: 'scale(1)',
+            filter: 'drop-shadow(0 0 2px hsl(var(--primary)))',
+          },
+          '50%': {
+            opacity: '0.8',
+            transform: 'scale(1.05)',
+            filter: 'drop-shadow(0 0 5px hsl(var(--primary)))',
+          },
+        },
+      },
+      animation: {
+        'button-gradient': 'button-gradient-animation 6s ease infinite',
+        'pulse-slow': 'pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
     },
   },
   plugins: [require('tailwindcss-animate')],

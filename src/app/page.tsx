@@ -144,10 +144,10 @@ export default function HomePage() {
              For the first time, anyone can have a hit song. We've unlocked the music industry's most powerful tool—the focus group—and made it available to every artist, everywhere.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="group transition-transform hover:scale-105">
+            <Button asChild size="lg" className="group">
               <Link href="/signup" className="text-base px-8 py-3">
                 Get Started
-                <Zap className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <Zap className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 animate-pulse-slow" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="group text-base px-8 py-3 transition-transform hover:scale-105">
@@ -261,7 +261,7 @@ export default function HomePage() {
                     </ul>
                   </CardContent>
                   <CardContent>
-                     <Button asChild className="w-full text-base py-5 mt-4 transition-transform hover:scale-105" variant={tier.recommended ? "default" : "outline"}>
+                     <Button asChild className="w-full text-base py-5 mt-4" variant={tier.recommended ? "default" : "outline"}>
                         <Link href={tier.href}>{tier.cta}</Link>
                     </Button>
                   </CardContent>

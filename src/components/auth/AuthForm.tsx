@@ -132,7 +132,7 @@ export function AuthForm({ mode }: AuthFormProps) {
     )}>
       <CardHeader className="text-center">
         <div className="flex justify-center mb-4">
-            <Sparkles className="h-10 w-10 text-primary"/>
+            <Sparkles className="h-10 w-10 text-primary animate-pulse-slow"/>
         </div>
         <CardTitle className="font-headline text-2xl bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
           {mode === 'login' ? 'Unlock Your Dashboard' : 'Start Your Journey'}
@@ -255,7 +255,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               </div>
             </div>
           )}
-          <Button type="submit" className="w-full text-base py-3 transition-transform hover:scale-105" disabled={isLoading || !!isSocialLoading}>
+          <Button type="submit" className="w-full text-base py-3" disabled={isLoading || !!isSocialLoading}>
             {isLoading ? <Loader2 className="animate-spin mr-2 h-5 w-5" /> : null}
             {mode === 'login' ? 'Login with Email' : 'Create Account'}
           </Button>

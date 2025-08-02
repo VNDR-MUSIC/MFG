@@ -88,3 +88,16 @@
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
+
+@layer utilities {
+  .btn-gradient-animated {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    background-size: 300% 300%;
+    animation: button-gradient-animation 6s ease infinite;
+    transition: all 0.2s ease-in-out;
+  }
+  .btn-gradient-animated:hover {
+      transform: scale(1.02);
+      background-position: 100% 50%;
+  }
+}
