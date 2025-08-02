@@ -98,18 +98,18 @@ export default function ArtistDashboardPage() {
     if (song.feedbackCount > 0) {
         return `${song.feedbackCount} comment${song.feedbackCount === 1 ? '' : 's'}`;
     }
-    if (song.status === "Under Review" || song.status === "submitted") {
+    if (song.status.toLowerCase().includes("submitted") || song.status.toLowerCase().includes("review")) {
         return "Awaiting feedback";
     }
     return "No feedback yet";
   };
 
   const getStatusClassName = (status: string) => {
-    status = status.toLowerCase();
-    if (status.includes('feedback') && !status.includes('awaiting')) return 'text-primary';
-    if (status === 'live') return 'text-green-500';
-    if (status === 'finished') return 'text-muted-foreground';
-    if (status === 'scheduled') return 'text-accent';
+    const lowerStatus = status.toLowerCase();
+    if (lowerStatus.includes('feedback') && !lowerStatus.includes('awaiting')) return 'text-primary';
+    if (lowerStatus === 'live') return 'text-green-500';
+    if (lowerStatus === 'finished') return 'text-muted-foreground';
+    if (lowerStatus === 'scheduled') return 'text-accent';
     return 'text-foreground';
   }
 
