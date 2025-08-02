@@ -112,7 +112,7 @@ export function Navbar() {
   if (!isMounted || loading) { 
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-black backdrop-blur supports-[backdrop-filter]:bg-black/60">
-        <div className="container mx-auto flex h-28 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto flex h-28 items-center justify-between px-2 sm:px-6 lg:px-8">
           <Logo />
         </div>
       </header>
@@ -121,7 +121,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-black backdrop-blur supports-[backdrop-filter]:bg-black/60">
-      <div className="container mx-auto flex h-28 items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto flex h-28 items-center justify-between px-2 sm:px-6 lg:px-8">
         <div className="md:w-64">
            <Logo />
         </div>
@@ -148,7 +148,7 @@ export function Navbar() {
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-full max-w-xs bg-background p-0">
+              <SheetContent side="right" className="w-full max-w-xs bg-background/95 p-0">
                    <div className="relative h-full w-full">
                       <Image
                           src={LOGO_URL}
@@ -157,7 +157,7 @@ export function Navbar() {
                           objectFit="cover"
                           className="opacity-10 z-0"
                       />
-                      <div className="absolute inset-0 bg-background/80 z-10 p-4 flex flex-col">
+                      <div className="absolute inset-0 bg-transparent z-10 p-4 flex flex-col">
                           <SheetHeader className="mb-4 text-left">
                               <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                               <SheetDescription className="sr-only">Navigation links for MusicFocus.Group.</SheetDescription>
