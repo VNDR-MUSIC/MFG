@@ -57,7 +57,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           appleMusicLink: '',
           twitterLink: '',
           instagramLink: '',
-        });
+        }, { merge: true });
       } catch (error) {
          console.error("Firestore user creation failed: ", error);
          toast({ title: "Account setup failed", description: "Could not create user profile in database.", variant: "destructive" });
