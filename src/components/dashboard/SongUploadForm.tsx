@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,10 +19,10 @@ import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { critiqueSong } from '@/ai/flows/critique-song-flow';
+import { getGenresFromBundle } from '@/lib/actions';
 
 const VSD_PURCHASE_URL = "https://vsd.network";
 
-const genres = ["Pop", "Rock", "Hip Hop", "Electronic", "R&B", "Country", "Jazz", "Classical", "Other"];
 const feedbackTiers = [
   { id: "ai-critique", name: "AI-Generated Critique (5 VSD)" },
   { id: "premium-review", name: "Premium Review (99 VSD)" },
@@ -32,6 +32,8 @@ const feedbackTiers = [
 export function SongUploadForm() {
   const [songTitle, setSongTitle] = useState('');
   const [genre, setGenre] = useState('');
+  const [genres, setGenres] = useState<{ id: string; name: string }[]>([]);
+  const [loadingGenres, setLoadingGenres] = useState(true);
   const [songFile, setSongFile] = useState<File | null>(null);
   const [lyrics, setLyrics] = useState('');
   const [tier, setTier] = useState('');
@@ -40,6 +42,38 @@ export function SongUploadForm() {
 
   const { currentUser } = useAuth();
   const { toast } = useToast();
+
+  useEffect(() => {
+    async function fetchGenres() {
+        try {
+            setLoadingGenres(true);
+            const fetchedGenres = await getGenresFromBundle();
+            setGenres(fetchedGenres);
+        } catch (error) {
+            console.error("Failed to fetch genres:", error);
+            toast({
+                title: "Could not load genres",
+                description: "Falling back to default list. Please try again later.",
+                variant: "destructive",
+            });
+            // Fallback to a hardcoded list if the bundle fails
+            setGenres([
+                { id: "pop", name: "Pop" },
+                { id: "rock", name: "Rock" },
+                { id: "hip-hop", name: "Hip Hop" },
+                { id: "electronic", name: "Electronic" },
+                { id: "r-and-b", name: "R&B" },
+                { id: "country", name: "Country" },
+                { id: "jazz", name: "Jazz" },
+                { id: "classical", name: "Classical" },
+                { id: "other", name: "Other" },
+            ]);
+        } finally {
+            setLoadingGenres(false);
+        }
+    }
+    fetchGenres();
+  }, [toast]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -197,13 +231,13 @@ export function SongUploadForm() {
             <Label htmlFor="genre">Genre</Label>
             <div className="relative">
               <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-               <Select onValueChange={setGenre} value={genre} disabled={isLoading}>
+               <Select onValueChange={setGenre} value={genre} disabled={isLoading || loadingGenres}>
                 <SelectTrigger id="genre" className="pl-9">
-                  <SelectValue placeholder="Select genre" />
+                  <SelectValue placeholder={loadingGenres ? "Loading genres..." : "Select genre"} />
                 </SelectTrigger>
                 <SelectContent>
                   {genres.map((g) => (
-                    <SelectItem key={g} value={g}>{g}</SelectItem>
+                    <SelectItem key={g.id} value={g.name}>{g.name}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
