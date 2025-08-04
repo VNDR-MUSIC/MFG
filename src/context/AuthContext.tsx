@@ -43,19 +43,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
           if (userDocSnap.exists()) {
             setUserRole(userDocSnap.data()?.role || 'neutral');
           } else {
-            setUserRole('neutral'); 
+            // This case handles the small delay between user creation and Firestore doc creation
             console.warn(`User document not found for UID: ${user.uid}. Defaulting to 'neutral' role.`);
+            setUserRole('neutral'); 
           }
         } catch (error) {
           console.error("Error fetching user role:", error);
-          setUserRole('neutral');
-        } finally {
-          setLoading(false);
+          setUserRole('neutral'); // Default to neutral on error
         }
       } else {
         setUserRole(null);
-        setLoading(false);
       }
+      setLoading(false);
     });
     return () => unsubscribe();
   }, []);
@@ -63,7 +62,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const logout = async () => {
     try {
       await firebaseSignOut(auth);
-      // onAuthStateChanged will handle setting user and role to null
     } catch (error) {
       console.error("Error signing out: ", error);
     }
