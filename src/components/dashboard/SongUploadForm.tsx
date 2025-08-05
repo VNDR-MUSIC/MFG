@@ -29,6 +29,15 @@ const feedbackTiers = [
   { id: "ar-special", name: "A&R Special (199 VSD)" },
 ];
 
+const fileToDataUri = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+};
+
 export function SongUploadForm() {
   const [songTitle, setSongTitle] = useState('');
   const [genre, setGenre] = useState('');
@@ -148,12 +157,13 @@ export function SongUploadForm() {
       if (tier === 'ai-critique') {
         setLoadingMessage('Generating AI critique...');
         try {
+            const audioDataUri = await fileToDataUri(songFile);
             const critiqueResult = await critiqueSong({
                 songTitle: songTitle.trim(),
                 artistName: currentUser.displayName || 'Anonymous Artist',
                 genre,
                 lyrics: lyrics.trim(),
-                storagePath: filePath,
+                audioDataUri,
             });
 
             // Save the critique as a feedback document

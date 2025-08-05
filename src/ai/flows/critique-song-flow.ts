@@ -9,15 +9,17 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { getDownloadURL, ref } from 'firebase/storage';
-import { storage } from '@/lib/firebase';
 
 const CritiqueSongInputSchema = z.object({
   songTitle: z.string().describe('The title of the song.'),
   artistName: z.string().describe("The artist's name."),
   genre: z.string().describe('The genre of the song.'),
   lyrics: z.string().optional().describe('The lyrics of the song.'),
-  storagePath: z.string().describe('The path to the song file in Firebase Storage.'),
+  audioDataUri: z
+    .string()
+    .describe(
+      "The song's audio file as a data URI that must include a MIME type."
+    ),
 });
 export type CritiqueSongInput = z.infer<typeof CritiqueSongInputSchema>;
 
@@ -40,13 +42,7 @@ const critiqueSongFlow = ai.defineFlow(
     const prompt = ai.definePrompt({
       name: 'critiqueSongPrompt',
       input: {
-          schema: z.object({
-            songTitle: z.string(),
-            artistName: z.string(),
-            genre: z.string(),
-            lyrics: z.string().optional(),
-            audioDataUri: z.string().describe("The song audio file as a data URI."),
-        })
+          schema: CritiqueSongInputSchema
       },
       output: {schema: CritiqueSongOutputSchema},
       model: 'googleai/gemini-1.5-flash-latest',
@@ -75,24 +71,7 @@ Here are the lyrics:
 `,
     });
 
-    // Get a download URL for the song file
-    const songRef = ref(storage, input.storagePath);
-    const downloadURL = await getDownloadURL(songRef);
-
-    // Fetch the audio file and convert it to a data URI
-    const response = await fetch(downloadURL);
-    if (!response.ok) {
-        throw new Error(`Failed to fetch audio file: ${response.statusText}`);
-    }
-    const audioBuffer = await response.arrayBuffer();
-    const audioBase64 = Buffer.from(audioBuffer).toString('base64');
-    const mimeType = response.headers.get('content-type') || 'audio/mpeg';
-    const audioDataUri = `data:${mimeType};base64,${audioBase64}`;
-
-    const {output} = await prompt({
-        ...input,
-        audioDataUri: audioDataUri,
-    });
+    const {output} = await prompt(input);
     return output!;
   }
 );
