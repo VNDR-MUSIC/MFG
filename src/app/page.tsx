@@ -79,7 +79,7 @@ const pricingTiers = [
     name: "Song Reviews",
     description: "Get detailed feedback reports from our listener panel.",
      features: [
-      "Starting at $2 or 10 VSD per song",
+      "Starting at $2 per song",
       "AI-Powered and Human-Led Reviews",
       "AI-Powered Analysis Reports",
       "A&R Professional Review Options",
@@ -268,9 +268,9 @@ export default function HomePage() {
                 </Card>
               ))}
             </div>
-             <div className="text-center mt-12">
+             {/* <div className="text-center mt-12">
                 <div className="text-sm text-muted-foreground flex items-center justify-center gap-2">Paid services use USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</div>
-             </div>
+             </div> */}
           </div>
         </section>
 

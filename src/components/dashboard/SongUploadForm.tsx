@@ -14,7 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { storage, db } from '@/lib/firebase';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, serverTimestamp, doc, updateDoc, writeBatch } from 'firebase/firestore';
-import { VsdLogo } from "@/components/layout/VsdLogo";
+// import { VsdLogo } from "@/components/layout/VsdLogo";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -24,9 +24,9 @@ import { getGenresFromBundle } from '@/lib/actions';
 const VSD_PURCHASE_URL = "https://vsd.network";
 
 const feedbackTiers = [
-  { id: "ai-critique", name: "AI-Generated Critique (5 VSD)" },
-  { id: "premium-review", name: "Premium Review (99 VSD)" },
-  { id: "ar-special", name: "A&R Special (199 VSD)" },
+  { id: "ai-critique", name: "AI-Generated Critique ($2)" },
+  { id: "premium-review", name: "Premium Review ($10)" },
+  { id: "ar-special", name: "A&R Special ($20)" },
 ];
 
 const fileToDataUri = (file: File): Promise<string> => {
@@ -215,7 +215,7 @@ export function SongUploadForm() {
           Submit Your Song
         </CardTitle>
         <CardDescription className="text-sm">
-          Upload your track (MP3 or WAV, max 10MB) and provide details to get valuable feedback. Payments are made using VSD Tokens.
+          Upload your track (MP3 or WAV, max 10MB) and provide details to get valuable feedback. Payments are processed securely.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -286,13 +286,13 @@ export function SongUploadForm() {
 
            <div className="space-y-1.5">
                 <Label htmlFor="tier" className="flex items-center gap-2">
-                    Feedback Tier (Paid with VSD Tokens)
+                    Feedback Tier
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help"/>
                         </TooltipTrigger>
                         <TooltipContent>
-                            <p className="max-w-xs text-sm">VSD Tokens are a cryptocurrency used for transactions on our platform. Select a tier to see the cost.</p>
+                            <p className="max-w-xs text-sm">Select the type of feedback you want to receive for your song.</p>
                         </TooltipContent>
                     </Tooltip>
                 </Label>
@@ -306,18 +306,6 @@ export function SongUploadForm() {
                 ))}
               </SelectContent>
             </Select>
-            <Alert variant="default" className="mt-2 bg-card border-input">
-                <Info className="h-4 w-4 text-accent" />
-                <AlertDescription className="text-xs text-muted-foreground flex items-center gap-2">
-                    Song submissions require VSD Tokens.
-                    <Button variant="link" size="sm" asChild className="p-0 h-auto text-xs">
-                        <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
-                            <VsdLogo className="h-4 w-4"/>
-                            Purchase VSD Tokens
-                        </Link>
-                    </Button>
-                </AlertDescription>
-            </Alert>
           </div>
         </form>
       </CardContent>

@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: false,
   },
-  transpilePackages: ['wagmi', '@rainbow-me/rainbowkit'],
+  // transpilePackages: ['wagmi', '@rainbow-me/rainbowkit'],
   images: {
     remotePatterns: [
       {

@@ -4,7 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { VideoBackground } from '@/components/layout/VideoBackground';
 import { AuthProvider } from '@/context/AuthContext';
-import { Web3Providers } from '@/components/providers/Web3Providers';
+// import { Web3Providers } from '@/components/providers/Web3Providers';
 import { config } from 'dotenv';
 
 config(); // Load environment variables at the very top
@@ -30,11 +30,11 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased" suppressHydrationWarning={true}>
         <AuthProvider>
-          <Web3Providers>
+          {/* <Web3Providers> */}
             <VideoBackground videoUrl={VIDEO_URL}>
               {children}
             </VideoBackground>
-          </Web3Providers>
+          {/* </Web3Providers> */}
           <Toaster />
         </AuthProvider>
       </body>

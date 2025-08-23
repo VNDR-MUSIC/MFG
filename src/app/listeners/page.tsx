@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: "How do I get paid?",
-    answer: "Payments are made in VSD tokens, which can be held, traded, or used for other services within our ecosystem. We are working on direct-to-fiat payout options for the future.",
+    answer: "Currently, payments are processed via traditional methods. We are exploring crypto payment options for the future.",
   },
   {
     question: "What makes a good review?",

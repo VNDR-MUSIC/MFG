@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { CheckCircle, Star, Zap, Users, UserPlus, PartyPopper, Music, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { VsdLogo } from "@/components/layout/VsdLogo";
+// import { VsdLogo } from "@/components/layout/VsdLogo";
 
 const VSD_PURCHASE_URL = "https://vsd.network";
 
@@ -139,13 +139,13 @@ export default function PricingPage() {
                             <span className="text-4xl font-extrabold text-foreground">${tier.price.usd}</span>
                             <span className="text-sm font-semibold text-muted-foreground ml-1">/ song</span>
                         </div>
-                        <p className="text-center text-xs text-muted-foreground">OR</p>
+                        {/* <p className="text-center text-xs text-muted-foreground">OR</p>
                         <div className="flex justify-center items-center text-center">
                             <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
                                 <VsdLogo className="h-5 w-5 group-hover:opacity-80 transition-opacity"/>
                                 <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
                             </Link>
-                        </div>
+                        </div> */}
                      </div>
                   </CardContent>
                   <CardContent className="flex-grow">
@@ -195,13 +195,13 @@ export default function PricingPage() {
                             <span className="text-4xl font-extrabold text-foreground">${tier.price.usd}</span>
                             <span className="text-sm font-semibold text-muted-foreground ml-1">/ event</span>
                         </div>
-                         <p className="text-center text-xs text-muted-foreground">OR</p>
+                         {/* <p className="text-center text-xs text-muted-foreground">OR</p>
                         <div className="flex justify-center items-center text-center">
                             <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
                                 <VsdLogo className="h-5 w-5 group-hover:opacity-80 transition-opacity"/>
                                 <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
                             </Link>
-                        </div>
+                        </div> */}
                      </div>
                   </CardContent>
                   <CardContent className="flex-grow">
