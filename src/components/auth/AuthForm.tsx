@@ -50,14 +50,14 @@ export function AuthForm({ mode }: AuthFormProps) {
           email: user.email,
           displayName: newDisplayName,
           createdAt: serverTimestamp(),
-          role: 'neutral',
+          role: 'neutral', // Explicitly set role on creation
           bio: '',
           profilePictureUrl: user.photoURL || '',
           spotifyLink: '',
           appleMusicLink: '',
           twitterLink: '',
           instagramLink: '',
-        }, { merge: true });
+        });
       } catch (error) {
          console.error("Firestore user creation failed: ", error);
          toast({ title: "Account setup failed", description: "Could not create user profile in database.", variant: "destructive" });
@@ -106,7 +106,6 @@ export function AuthForm({ mode }: AuthFormProps) {
   const handleGoogleSignIn = async () => {
     setIsSocialLoading('google');
     const provider = new GoogleAuthProvider();
-    // Request access to the user's basic profile and email
     provider.addScope('profile');
     provider.addScope('email');
     try {
