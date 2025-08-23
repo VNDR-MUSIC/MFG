@@ -2,36 +2,18 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    
-    // Helper function to check if the user is authenticated
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    // Helper function to check if the user is the owner of the file
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-
-    // Profile pictures can be read by anyone, but only written by the owner.
-    // File size must be less than 2MB.
+    // Profile pictures: only the user can upload/update their own picture.
+    // Anyone can read profile pictures.
     match /profile-pictures/{userId} {
       allow read: if true;
-      allow write: if isSignedIn() && isOwner(userId) && request.resource.size < 2 * 1024 * 1024;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Songs can be read by anyone (using the download URL), but only written by the owner (artist).
-    // File size must be less than 10MB and must be an audio file.
+    // Song files: only the artist can upload songs into their own folder.
+    // All authenticated users can read song files for playback.
     match /songs/{userId}/{fileName} {
-      allow read: if true;
-      allow write: if isSignedIn() && isOwner(userId) 
-                   && request.resource.size < 10 * 1024 * 1024
-                   && request.resource.contentType.matches('audio/.*');
-    }
-    
-    // Disallow all other writes by default
-    match /{allPaths=**} {
-      allow read, write: if false;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
