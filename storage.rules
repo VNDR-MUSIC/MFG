@@ -1,46 +1,20 @@
 
 rules_version = '2';
-
 service firebase.storage {
   match /b/{bucket}/o {
-  
-    // Helper function to check if a user is authenticated
-    function isAuthenticated() {
-      return request.auth != null;
-    }
-
-    // Helper function to check if a user is the owner
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-  
-    // Profile pictures:
-    // - Only the owner can upload/update their own profile picture.
-    // - Filename must be the user's UID.
-    // - Max size of 2MB.
-    // - Only jpeg or png.
-    match /profile-pictures/{userId} {
-      allow read: if true;
-      allow write: if isAuthenticated() && isOwner(userId)
-                   && request.resource.size < 2 * 1024 * 1024
-                   && request.resource.contentType.matches('image/jpeg|image/png');
-    }
-
-    // Song files:
-    // - Only an authenticated user (artist) can upload songs.
-    // - The file must be uploaded to a folder corresponding to their user ID.
-    // - Max size of 10MB.
-    // - Only mp3 or wav audio types.
+    
+    // Rules for song files.
+    // Allow artists to upload songs into a folder matching their user ID.
     match /songs/{userId}/{fileName} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated() && isOwner(userId)
-                   && request.resource.size < 10 * 1024 * 1024
-                   && request.resource.contentType.matches('audio/mpeg|audio/wav|audio/mp3');
+      allow read: if request.auth != null;
+      allow write: if request.auth.uid == userId;
     }
     
-    // Deny all other writes by default
-    match /{allPaths=**} {
-      allow write: if false;
+    // Rules for profile pictures.
+    // Allow users to upload/update their own profile picture.
+    match /profile-pictures/{userId} {
+       allow read: if true; // Profile pictures are public
+       allow write: if request.auth.uid == userId;
     }
   }
 }
