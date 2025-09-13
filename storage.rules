@@ -8,24 +8,17 @@ service firebase.storage {
       return request.auth != null;
     }
 
-    // Rules for profile pictures
-    match /profile-pictures/{userId}/{fileName} {
-      // Only the authenticated user can upload their own profile picture
-      allow create: if isAuthenticated() && request.auth.uid == userId;
-      // Anyone can read profile pictures (as they are public)
-      allow read: if true;
-      // Only the user can update or delete their profile picture
-      allow update, delete: if isAuthenticated() && request.auth.uid == userId;
+    // Artists can upload their profile picture, and anyone can read it.
+    match /profile-pictures/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == userId;
     }
     
-    // Rules for song files
+    // Artists can upload songs to their own folder.
+    // All authenticated users can read (play) songs.
     match /songs/{userId}/{fileName} {
-       // Only an authenticated user can upload songs to their own folder
-       allow create: if isAuthenticated() && request.auth.uid == userId;
-       // All authenticated users can read song files for playback
-       allow read: if isAuthenticated();
-       // Only the artist who uploaded the song can delete it
-       allow delete: if isAuthenticated() && request.auth.uid == userId;
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == userId;
     }
 
     // Default deny all other paths

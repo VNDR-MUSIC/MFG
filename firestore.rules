@@ -3,94 +3,70 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper function to check if a user is authenticated
-    function isAuthenticated() {
-      return request.auth != null;
+    // Helper function to check if a user has a specific role
+    function isUser(userId) {
+      return request.auth.uid == userId;
     }
 
-    // Helper function to get user data
-    function getUserData(userId) {
-      return get(/databases/$(database)/documents/users/$(userId)).data;
-    }
-
-    // Helper function to check user role
-    function isUserRole(userId, role) {
-      return getUserData(userId).role == role;
+    function hasRole(role) {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
     }
     
-    // User profile documents
+    function isRegisteredForParty(partyId) {
+      return exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
+    }
+    
+    // Users can create their own document, and can only read/update their own.
     match /users/{userId} {
-      // Anyone can create their own user profile document upon signup
+      allow read, update: if isUser(userId);
       allow create: if request.auth.uid == userId;
-      // Only the authenticated user can read or update their own profile
-      allow read, update: if isAuthenticated() && request.auth.uid == userId;
-      // Deletes are disallowed from the client
-      allow delete: if false;
     }
 
-    // Song documents
+    // User preferences can only be managed by the owner.
+    match /userPreferences/{userId} {
+      allow read, write: if isUser(userId);
+    }
+    
+    // Songs can be created by artists. Artists can only manage their own songs.
+    // All authenticated users can read song details.
     match /songs/{songId} {
-      // Allow creation only by authenticated artists
-      allow create: if isAuthenticated() && isUserRole(request.auth.uid, 'artist');
-      // Allow artists to update their own songs, but not other artists' songs
-      allow update: if isAuthenticated() && resource.data.artistId == request.auth.uid;
-      // Allow any authenticated user to read song details
-      allow read: if isAuthenticated();
-       // Artists should not be able to delete songs from the client to preserve data integrity.
-      allow delete: if false;
-
-      // Feedback subcollection for each song
+      allow read: if request.auth != null;
+      allow create: if hasRole('artist');
+      allow update: if hasRole('artist') && request.auth.uid == resource.data.artistId;
+      
+      // Feedback can be created by authenticated listeners.
+      // Listeners cannot read other feedback. Artist can read all feedback for their song.
       match /feedbacks/{feedbackId} {
-        // A listener can only create feedback, and only once per song
-        allow create: if isAuthenticated() && isUserRole(request.auth.uid, 'listener') && !exists(/databases/$(database)/documents/songs/$(songId)/feedbacks/$(request.auth.uid));
-        // The artist of the song can read all feedback
-        allow read: if isAuthenticated() && get(/databases/$(database)/documents/songs/$(songId)).data.artistId == request.auth.uid;
-        // Feedback is immutable
+        allow read: if request.auth.uid == get(/databases/$(database)/documents/songs/$(songId)).data.artistId;
+        allow create: if hasRole('listener');
         allow update, delete: if false;
       }
     }
     
-    // User genre preferences
-    match /userPreferences/{userId} {
-      // Users can create and update their own preferences document
-      allow write: if isAuthenticated() && request.auth.uid == userId;
-      // Only the user can read their own preferences
-      allow read: if isAuthenticated() && request.auth.uid == userId;
-    }
-
-    // Contact form submissions
-    match /contactSubmissions/{submissionId} {
-        // Anyone can create a contact submission. Security is low as it's a public form.
-        allow create: if true;
-        // Reading/writing should be done by an admin role via a server environment.
-        allow read, update, delete: if false;
-    }
-
-    // Listening party documents
+    // Artists can create listening parties.
+    // Artists can manage their own parties.
     match /listeningParties/{partyId} {
-       // Only artists can create a listening party
-       allow create: if isAuthenticated() && isUserRole(request.auth.uid, 'artist');
-       // Only the artist who created it can update it (e.g., change status)
-       allow update: if isAuthenticated() && get(/databases/$(database)/documents/listeningParties/$(partyId)).data.artistId == request.auth.uid;
-       // Any authenticated user can read party details to see the lobby
-       allow read: if isAuthenticated();
-       allow delete: if false;
-
-       // Registrations for a party
-       match /registrations/{userId} {
-         // A user can register themselves for a party
-         allow create, update: if isAuthenticated() && request.auth.uid == userId;
-         // Only the user themselves or the party host can read registration info
-         allow read: if isAuthenticated() && (request.auth.uid == userId || get(/databases/$(database)/documents/listeningParties/$(partyId)).data.artistId == request.auth.uid);
-       }
-       
-       // Chat messages within a party
-       match /messages/{messageId} {
-         // Only registered users can create messages
-         allow create: if isAuthenticated() && exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
-         // All registered users can read chat messages
-         allow list, read: if isAuthenticated() && exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
-       }
+      allow read: if request.auth != null;
+      allow create: if hasRole('artist');
+      allow update: if hasRole('artist') && request.auth.uid == resource.data.artistId;
+      
+      // Any authenticated user can register for a party (by creating a registration doc).
+      match /registrations/{registrationId} {
+        allow read, create: if request.auth.uid == registrationId;
+        allow update, delete: if false;
+      }
+      
+      // Only registered attendees and the artist host can post or read messages.
+      match /messages/{messageId} {
+         allow read, create: if isRegisteredForParty(partyId) || request.auth.uid == get(/databases/$(database)/documents/listeningParties/$(partyId)).data.artistId;
+         allow update, delete: if false;
+      }
+    }
+    
+    // Contact submissions can be created by anyone.
+    match /contactSubmissions/{submissionId} {
+      allow create: if true;
+      allow read, update, delete: if false;
     }
   }
 }
