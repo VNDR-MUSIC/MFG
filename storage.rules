@@ -1,20 +1,23 @@
-
 rules_version = '2';
+
 service firebase.storage {
   match /b/{bucket}/o {
-    
-    // Rules for song files.
-    // Allow artists to upload songs into a folder matching their user ID.
-    match /songs/{userId}/{fileName} {
-      allow read: if request.auth != null;
-      allow write: if request.auth.uid == userId;
+  
+    // Profile Pictures:
+    // - Users can only write (upload/update/delete) their own profile picture.
+    // - Anyone can read profile pictures (as they are public).
+    match /profile-pictures/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
     
-    // Rules for profile pictures.
-    // Allow users to upload/update their own profile picture.
-    match /profile-pictures/{userId} {
-       allow read: if true; // Profile pictures are public
-       allow write: if request.auth.uid == userId;
+    // Song Files:
+    // - Artists can only upload songs into a path that contains their UID.
+    // - Only the artist can delete their song file.
+    // - All authenticated users can read (download/play) song files.
+    match /songs/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }

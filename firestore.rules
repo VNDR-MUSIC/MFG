@@ -1,86 +1,81 @@
-
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Helper function to check if a user has a specific role.
-    function isUserRole(role) {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+  
+    // Helper function to check user role
+    function isUserRole(userId, role) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.role == role;
     }
     
-    // User profile data
-    match /users/{userId} {
-      // A user can read their own profile, or if they are an admin.
-      allow read: if request.auth.uid == userId || isUserRole('admin');
-      
-      // A user can create their own profile document. THIS IS THE FIX for the signup error.
-      allow create: if request.auth.uid == userId;
-      
-      // A user can update their own profile.
-      allow update: if request.auth.uid == userId;
-      
-      // Nobody can delete user profiles through the client.
-      allow delete: if false;
-    }
-    
-    // User preferences (like favorite genres)
-    match /userPreferences/{userId} {
-      // Users can only read and write their own preferences.
-      allow read, write: if request.auth.uid == userId;
+    // Helper function to check if user has submitted feedback for a song
+    function hasSubmittedFeedback(songId, userId) {
+      return exists(/databases/$(database)/documents/songs/$(songId)/feedbacks/$(userId));
     }
 
-    // Song submissions
+    // Users Collection:
+    // - Anyone can create their own user document on signup.
+    // - Users can only read or update their own document.
+    // - Nobody can delete user documents through the client.
+    match /users/{userId} {
+      allow read, update: if request.auth.uid == userId;
+      allow create: if request.auth.uid == userId;
+      allow delete: if false; 
+    }
+    
+    // User Preferences:
+    // - Users can only read and write their own preferences.
+    match /userPreferences/{userId} {
+        allow read, write: if request.auth.uid == userId;
+    }
+
+    // Songs Collection:
+    // - Authenticated artists can create songs.
+    // - Only the artist who owns the song can update or delete it.
+    // - All authenticated users can read song details.
     match /songs/{songId} {
-      // Any authenticated user can read song details.
       allow read: if request.auth != null;
+      allow create: if request.auth != null && isUserRole(request.auth.uid, 'artist');
+      allow update, delete: if request.auth != null && resource.data.artistId == request.auth.uid;
       
-      // Only users with the 'artist' role can create songs.
-      allow create: if isUserRole('artist');
-      
-      // Only the artist who owns the song can update or delete it.
-      allow update, delete: if resource.data.artistId == request.auth.uid;
-      
-      // Feedback is a subcollection of songs.
+      // Feedbacks Subcollection:
+      // - Authenticated listeners can create feedback.
+      // - To prevent bias, listeners cannot read other feedbacks.
+      // - The artist who owns the song can read all feedbacks.
+      // - Nobody can update or delete feedback.
       match /feedbacks/{feedbackId} {
-        // A listener can create feedback. We check they haven't submitted before in the client.
-        allow create: if isUserRole('listener');
-        
-        // Only the user who wrote the feedback or the song's artist can read it.
-        allow read: if request.auth.uid == resource.data.listenerId || get(/databases/$(database)/documents/songs/$(songId)).data.artistId == request.auth.uid;
-        
-        // Nobody can update or delete feedback.
+        allow create: if request.auth != null && 
+                       isUserRole(request.auth.uid, 'listener') &&
+                       !hasSubmittedFeedback(songId, request.auth.uid);
+        allow read: if request.auth != null && get(/databases/$(database)/documents/songs/$(songId)).data.artistId == request.auth.uid;
         allow update, delete: if false;
       }
     }
     
-    // Contact form submissions
-    match /contactSubmissions/{submissionId} {
-      // Allow anyone to create a contact message.
-      allow create: if true;
-      // Only admins should be able to read them (not enforceable on client-side, but good practice).
-      allow read, update, delete: if false; 
+    // Listening Parties Collection
+    match /listeningParties/{partyId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null && isUserRole(request.auth.uid, 'artist');
+        allow update: if request.auth != null && resource.data.artistId == request.auth.uid;
+        
+        // Registrations Subcollection
+        match /registrations/{userId} {
+            allow read: if request.auth != null;
+            allow create: if request.auth.uid == userId;
+        }
+        
+        // Messages Subcollection
+        match /messages/{messageId} {
+            allow read: if request.auth != null;
+            // Allow creation if user is registered for the party
+            allow create: if request.auth != null && exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
+        }
     }
     
-    // Listening Party data
-    match /listeningParties/{partyId} {
-      // Any authenticated user can read party details (for the lobby page).
-      allow read: if request.auth != null;
-      
-      // Only artists can create parties. The artist who owns it can update it (e.g., change status).
-      allow create: if isUserRole('artist');
-      allow update: if get(/databases/$(database)/documents/listeningParties/$(partyId)).data.artistId == request.auth.uid;
-      
-      // Subcollections for a party
-      match /registrations/{userId} {
-        // Any authenticated user can register themselves for a party.
-        allow create, read: if request.auth.uid == userId;
-      }
-      
-      match /messages/{messageId} {
-         // Users must be registered to read/write messages.
-         // We check for registration by seeing if their user document exists in the subcollection.
-         allow read, create: if exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
-      }
+    // Contact Submissions
+    match /contactSubmissions/{submissionId} {
+        allow create: if true;
+        allow read, update, delete: if false; // Only accessible by backend/admins
     }
   }
 }
