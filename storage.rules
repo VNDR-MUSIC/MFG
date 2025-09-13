@@ -2,28 +2,34 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    
-    // Helper function to check if a user is authenticated
-    function isAuthenticated() {
+  
+    // Helper function to check if the user is authenticated.
+    function isSignedIn() {
       return request.auth != null;
     }
+    
+    // Helper function to check if the requesting user has the 'artist' role.
+    // This requires reading from Firestore.
+    function isArtist(userId) {
+      return isSignedIn() && get(/databases/(default)/documents/users/$(userId)).data.role == 'artist';
+    }
 
-    // Artists can upload their profile picture, and anyone can read it.
-    match /profile-pictures/{userId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated() && request.auth.uid == userId;
+    // Profile Pictures: /profile-pictures/{userId}
+    // Users can only upload/update their own profile picture.
+    match /profile-pictures/{userId}/{allPaths=**} {
+      // Only the user themselves can write (upload/update/delete) their profile picture.
+      allow write: if request.auth.uid == userId;
+      // Anyone can read profile pictures (e.g., to display on artist pages).
+      allow read: if true;
     }
     
-    // Artists can upload songs to their own folder.
-    // All authenticated users can read (play) songs.
-    match /songs/{userId}/{fileName} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated() && request.auth.uid == userId;
-    }
-
-    // Default deny all other paths
-    match /{allPaths=**} {
-      allow read, write: if false;
+    // Song Files: /songs/{userId}/{allPaths=**}
+    // Artists can only upload songs into their own folder.
+    match /songs/{userId}/{allPaths=**} {
+        // Only a user with the 'artist' role who is also the owner of this folder can write files.
+        allow write: if isArtist(userId) && request.auth.uid == userId;
+        // Any authenticated user can read song files for playback.
+        allow read: if isSignedIn();
     }
   }
 }
