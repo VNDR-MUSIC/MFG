@@ -1,35 +1,32 @@
+
 rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-  
-    // Helper function to check if the user is authenticated.
-    function isSignedIn() {
-      return request.auth != null;
-    }
-    
-    // Helper function to check if the requesting user has the 'artist' role.
-    // This requires reading from Firestore.
-    function isArtist(userId) {
-      return isSignedIn() && get(/databases/(default)/documents/users/$(userId)).data.role == 'artist';
+    // Helper function to check if the user is an artist
+    function isArtist() {
+      return get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'artist';
     }
 
-    // Profile Pictures: /profile-pictures/{userId}
-    // Users can only upload/update their own profile picture.
-    match /profile-pictures/{userId}/{allPaths=**} {
-      // Only the user themselves can write (upload/update/delete) their profile picture.
-      allow write: if request.auth.uid == userId;
-      // Anyone can read profile pictures (e.g., to display on artist pages).
-      allow read: if true;
+    // Default-deny all reads and writes
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
-    
-    // Song Files: /songs/{userId}/{allPaths=**}
-    // Artists can only upload songs into their own folder.
-    match /songs/{userId}/{allPaths=**} {
-        // Only a user with the 'artist' role who is also the owner of this folder can write files.
-        allow write: if isArtist(userId) && request.auth.uid == userId;
-        // Any authenticated user can read song files for playback.
-        allow read: if isSignedIn();
+
+    // Profile pictures
+    match /profile-pictures/{userId}/{fileName} {
+      // Anyone can read profile pictures
+      allow read: if request.auth != null;
+      // Only the authenticated user can upload their own profile picture
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Song files
+    match /songs/{userId}/{fileName} {
+      // Any authenticated user can read (play) song files
+      allow read: if request.auth != null;
+      // Only authenticated artists can upload songs into their own folder
+      allow write: if request.auth != null && request.auth.uid == userId && isArtist();
     }
   }
 }

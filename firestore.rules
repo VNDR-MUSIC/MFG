@@ -1,106 +1,77 @@
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions
-    function isSignedIn() {
-      return request.auth != null;
+    // Helper function to check user role
+    function isUserRole(role) {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
     }
 
-    function isUser(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-    
-    function getUserRole(userId) {
-      return get(/databases/$(database)/documents/users/$(userId)).data.role;
+    // Default-deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
     }
 
-    function isArtist() {
-      return isSignedIn() && getUserRole(request.auth.uid) == 'artist';
-    }
-
-    function isListener() {
-        return isSignedIn() && getUserRole(request.auth.uid) == 'listener';
-    }
-    
-    function isOwner(resource) {
-      return isUser(resource.data.artistId);
-    }
-
-    // USER PROFILES: /users/{userId}
+    // Users Collection
     match /users/{userId} {
-      // A user can create their own profile document, and only their own.
-      allow create: if isUser(userId);
-      // A user can only read and update their own profile.
-      allow read, update: if isUser(userId);
-      // No one can delete a user profile for now.
-      allow delete: if false;
+      // Allow a user to create their own user document
+      allow create: if request.auth.uid == userId;
+      // Allow a user to read or update their own document
+      allow read, update: if request.auth.uid == userId;
     }
     
-    // USER PREFERENCES: /userPreferences/{userId}
+    // User Preferences Collection
     match /userPreferences/{userId} {
-        // A user can create and update their own preferences.
-        allow create, update: if isUser(userId);
-        // Only the user can read their own preferences.
-        allow read: if isUser(userId);
+       allow read, write: if request.auth.uid == userId;
     }
 
-    // SONGS: /songs/{songId}
+    // Songs Collection
     match /songs/{songId} {
-      // Only an authenticated artist can create a song.
-      allow create: if isArtist();
-      // Any authenticated user can read song details.
-      allow read: if isSignedIn();
-      // Only the artist who owns the song can update it.
-      allow update: if isOwner(resource);
-      // Only the artist who owns the song can delete it.
-      allow delete: if isOwner(resource);
-      
-      // FEEDBACK: /songs/{songId}/feedbacks/{feedbackId}
-      match /feedbacks/{feedbackId} {
-        // A listener can create feedback, but only if they haven't submitted one for this song before.
-        allow create: if isListener() && !exists(/databases/$(database)/documents/songs/$(songId)/feedbacks/$(request.auth.uid));
-        // The artist who owns the song can read all feedback.
-        allow read: if isOwner(get(/databases/$(database)/documents/songs/$(songId)));
-        // No one can update or delete feedback once submitted.
-        allow update, delete: if false;
-      }
+      // Allow any authenticated user to read a song's details
+      allow read: if request.auth != null;
+      // Only allow users with the 'artist' role to create songs
+      allow create: if request.auth != null && isUserRole('artist');
+      // Only allow the artist who owns the song to update it
+      allow update: if request.auth != null && resource.data.artistId == request.auth.uid;
+    }
+
+    // Feedback Subcollection
+    match /songs/{songId}/feedbacks/{feedbackId} {
+      // The artist who owns the song can read all feedback
+      allow read: if request.auth != null && get(/databases/$(database)/documents/songs/$(songId)).data.artistId == request.auth.uid;
+      // An authenticated user can create feedback only if they haven't submitted one for this song already
+      // and they have the 'listener' role.
+      allow create: if request.auth != null && isUserRole('listener')
+                    && !exists(/databases/$(database)/documents/songs/$(songId)/feedbacks/$(request.auth.uid));
     }
     
-    // CONTACT SUBMISSIONS: /contactSubmissions/{submissionId}
+    // Contact Submissions
     match /contactSubmissions/{submissionId} {
-      // Anyone can send a message via the contact form.
+      // Allow anyone to create a contact submission
       allow create: if true;
-      // Only admins should be able to read/manage these (not implemented yet).
-      allow read, update, delete: if false;
     }
     
-    // LISTENING PARTIES: /listeningParties/{partyId}
+    // Listening Parties Collection
     match /listeningParties/{partyId} {
-        // Only an artist can create a listening party.
-        allow create: if isArtist();
-        // The owner/artist can update the party status.
-        allow update: if isOwner(get(/databases/$(database)/documents/listeningParties/$(partyId)));
-        // Any signed in user can read the basic party details.
-        allow read: if isSignedIn();
-        
-        // REGISTRATIONS: /listeningParties/{partyId}/registrations/{userId}
-        match /registrations/{userId} {
-            // A signed in user can register themselves for a party.
-            allow create: if isUser(userId);
-            // The artist and the user themselves can read the registration.
-            allow read: if isUser(userId) || isOwner(get(/databases/$(database)/documents/listeningParties/$(partyId)));
-        }
-        
-        // MESSAGES: /listeningParties/{partyId}/messages/{messageId}
-        match /messages/{messageId} {
-            // Only users who are registered for the party (or the host) can post messages.
-            // Host is implicitly registered.
-            allow create: if exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
-            // All registered users can read chat messages.
-            allow read: if exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
-        }
+        // Only artists can create a party
+        allow create: if request.auth != null && isUserRole('artist');
+        // Any authenticated user can read party details (for the lobby)
+        // More specific read/write access is controlled on subcollections
+        allow read, update: if request.auth != null;
+    }
+    
+    // Registrations for a party
+    match /listeningParties/{partyId}/registrations/{userId} {
+        // An authenticated user can register themselves for a party
+        allow create, read: if request.auth.uid == userId;
+    }
+    
+    // Messages in a party
+    match /listeningParties/{partyId}/messages/{messageId} {
+        // Any user who is registered for the party can read messages and create new ones
+        allow read, create: if request.auth != null && exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
     }
   }
 }
