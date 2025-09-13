@@ -47,7 +47,7 @@ export default function ListenersPage() {
              Your Taste Has Value.
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-            Stop just listening to music—start shaping it. At AudioFocus, you're not a passive consumer; you're a paid tastemaker. We connect you with emerging artists who will pay for your expert opinion on their unreleased tracks.
+            Stop just listening to music—start shaping it. At MusicFocus.Group, you're not a passive consumer; you're a paid tastemaker. We connect you with emerging artists who will pay for your expert opinion on their unreleased tracks.
           </p>
            <Button asChild size="lg" className="mt-8">
                 <Link href="/signup?role=listener">Become a Listener & Get Paid</Link>

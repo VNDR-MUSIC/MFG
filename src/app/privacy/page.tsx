@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
             <ul>
               <li>With listeners on our panel for the purpose of reviewing your songs (anonymized where appropriate).</li>
               <li>With service providers who assist us in operating our Service (e.g., cloud hosting, payment processors), under confidentiality agreements.</li>
-              <li>If required by law or to protect the rights, property, or safety of AudioFocus, our users, or others.</li>
+              <li>If required by law or to protect the rights, property, or safety of MusicFocus.Group, our users, or others.</li>
               <li>In connection with a merger, acquisition, or sale of assets.</li>
             </ul>
 

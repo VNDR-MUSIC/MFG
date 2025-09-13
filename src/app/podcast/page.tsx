@@ -202,7 +202,7 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
                 
                 <div className="row-span-1 text-white p-6 self-start">
                     <CardTitle className="font-headline text-2xl drop-shadow-lg">Episode 1: The Hit-Making Machine</CardTitle>
-                    <CardDescription className="text-white/80 drop-shadow-md">The Focus Group Podcast</CardDescription>
+                    <CardDescription className="text-white/80 drop-shadow-md">The MusicFocus.Group Podcast</CardDescription>
                 </div>
 
                 <div className="row-span-2 space-y-4 self-end p-6">
@@ -260,7 +260,7 @@ export default function PodcastPage() {
       <div className="max-w-xl mx-auto space-y-8">
         <section className="text-center">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4 flex items-center justify-center gap-3">
-            <Podcast className="h-8 w-8 text-accent" /> The Focus Group Podcast
+            <Podcast className="h-8 w-8 text-accent" /> The MusicFocus.Group Podcast
           </h1>
           <p className="text-base md:text-lg text-muted-foreground">
             Go behind the scenes and learn the secrets of the music industry. An insider's guide to how major labels turn songs into global hits using the power of focus groups.

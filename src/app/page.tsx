@@ -106,7 +106,7 @@ const pricingTiers = [
 
 const testimonials = [
   {
-    quote: "I always thought real focus groups were just for major label artists. AudioFocus balanced the scales. The feedback was brutally honest and exactly what I needed to hear.",
+    quote: "I always thought real focus groups were just for major label artists. MusicFocus.Group balanced the scales. The feedback was brutally honest and exactly what I needed to hear.",
     name: "INDIE ROCKER",
     role: "Independent Artist",
     avatar: "https://picsum.photos/seed/musician/100/100",
@@ -179,7 +179,7 @@ export default function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">
-                 AudioFocus<span className="text-primary">.</span>Group
+                 MusicFocus<span className="text-primary">.</span>Group
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto mt-4">
                 Our four-step process transforms your raw talent into a market-tested hit. This is how the pros do it.

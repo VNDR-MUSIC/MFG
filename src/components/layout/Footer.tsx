@@ -60,7 +60,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
-          <p>&copy; {currentYear} AudioFocus by IMG. All rights reserved.</p>
+          <p>&copy; {currentYear} MusicFocus.Group by IMG. All rights reserved.</p>
         </div>
       </div>
     </footer>
