@@ -8,12 +8,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, ThumbsUp, ThumbsDown, BarChart2, Info, Lightbulb, HelpCircle } from 'lucide-react';
+import { Loader2, ThumbsUp, ThumbsDown, BarChart2, Info, Lightbulb, HelpCircle, AlertTriangle } from 'lucide-react';
 import { summarizeFocusGroupFeedback, type SummarizeFocusGroupFeedbackInput, type SummarizeFocusGroupFeedbackOutput } from '@/ai/flows/summarize-focus-group-feedback';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { useAuth } from '@/context/AuthContext';
+import Link from 'next/link';
 
 const howToSteps = [
     {
@@ -34,6 +36,7 @@ const howToSteps = [
 ];
 
 export default function FeedbackAnalysisPage() {
+  const { currentUser, loading: authLoading } = useAuth();
   const [songTitle, setSongTitle] = useState('');
   const [artistName, setArtistName] = useState('');
   const [feedbackText, setFeedbackText] = useState('');
@@ -68,6 +71,29 @@ export default function FeedbackAnalysisPage() {
       setIsLoading(false);
     }
   };
+
+  if (authLoading) {
+    return (
+      <AppLayout>
+        <div className="flex justify-center items-center h-[60vh]">
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        </div>
+      </AppLayout>
+    );
+  }
+
+  if (!currentUser) {
+    return (
+      <AppLayout>
+        <div className="text-center py-10">
+          <AlertTriangle className="h-12 w-12 text-destructive mx-auto mb-4" />
+          <h1 className="font-headline text-xl font-bold text-destructive mb-3">Access Denied</h1>
+          <p className="text-muted-foreground mb-6 text-sm">You must be logged in to access the Feedback Analysis Engine.</p>
+          <Button asChild><Link href="/login">Login</Link></Button>
+        </div>
+      </AppLayout>
+    );
+  }
 
   return (
     <TooltipProvider>
