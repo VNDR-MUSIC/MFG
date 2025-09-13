@@ -237,7 +237,7 @@ export default function ListeningPartyRoom() {
                         </CardHeader>
                         <CardContent className="flex flex-col items-center justify-center space-y-6 p-8">
                              <div className="relative w-64 h-64">
-                                <Image src="https://placehold.co/256x256.png" alt="Album Art" className="rounded-lg shadow-2xl shadow-black" width={256} height={256} data-ai-hint="album cover" />
+                                <Image src="https://picsum.photos/seed/album-art/256/256" alt="Album Art" className="rounded-lg shadow-2xl shadow-black" width={256} height={256} data-ai-hint="album cover" />
                                 <div className="absolute inset-0 bg-black/20 rounded-lg"></div>
                             </div>
                             {isHost && (

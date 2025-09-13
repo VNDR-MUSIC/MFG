@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -20,16 +21,23 @@ interface Song {
   submittedAt: Timestamp;
 }
 
+const placeholderSongs: Song[] = [
+    { id: 'placeholder-1', songTitle: 'Cybernetic Dreams', artistDisplayName: 'Synthwave Rider', genre: 'Electronic', submittedAt: new Timestamp(1672531200, 0) },
+    { id: 'placeholder-2', songTitle: 'Lost in the Echoes', artistDisplayName: 'The Voids', genre: 'Indie Rock', submittedAt: new Timestamp(1672444800, 0) },
+    { id: 'placeholder-3', songTitle: 'Midnight Groove', artistDisplayName: 'Funk Foundation', genre: 'Funk', submittedAt: new Timestamp(1672358400, 0) },
+];
+
 export default function NeutralDashboardPage() {
-  const { currentUser, userRole } = useAuth();
+  const { currentUser, userRole, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const [songs, setSongs] = useState<Song[]>([]);
   const [isLoadingSongs, setIsLoadingSongs] = useState(true);
 
   useEffect(() => {
+    // Only fetch songs if a user is logged in. Otherwise, we'll show placeholders.
     if (currentUser) {
+      setIsLoadingSongs(true);
       const fetchSongs = async () => {
-        setIsLoadingSongs(true);
         try {
           const songsCollectionRef = collection(db, "songs");
           const q = query(songsCollectionRef, orderBy("submittedAt", "desc"));
@@ -58,17 +66,18 @@ export default function NeutralDashboardPage() {
       };
       fetchSongs();
     } else {
-      setIsLoadingSongs(false);
+        // If no user, stop loading and we will use placeholder data.
+        setIsLoadingSongs(false);
     }
   }, [currentUser, toast]);
 
-  if (!currentUser && !isLoadingSongs) {
+  const songsToDisplay = currentUser ? songs : placeholderSongs;
+
+  if (authLoading) {
      return (
         <AppLayout>
-            <div className="text-center py-10">
-                <h1 className="font-headline text-2xl font-bold text-primary mb-4">Access Denied</h1>
-                <p className="text-muted-foreground mb-6 text-sm">Please log in to view this page.</p>
-                <Button asChild><Link href="/login">Login</Link></Button>
+            <div className="flex justify-center items-center h-[60vh]">
+                <Loader2 className="h-12 w-12 animate-spin text-primary" />
             </div>
         </AppLayout>
      )
@@ -78,7 +87,7 @@ export default function NeutralDashboardPage() {
     <AppLayout>
       <div className="space-y-8">
         <section>
-          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Welcome to SongSmith Analytics!</h1>
+          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Welcome to AudioFocus!</h1>
           <p className="text-muted-foreground text-base">
             You're currently in browse mode. Explore submitted songs or choose your path.
           </p>
@@ -109,8 +118,7 @@ export default function NeutralDashboardPage() {
             </CardContent>
             <CardFooter>
               <Button asChild className="w-full" variant="outline">
-                 {/* Link to a future listener sign-up/preferences page */}
-                <Link href="/dashboard/listener/preferences">Set Listener Preferences (Coming Soon)</Link>
+                <Link href="/signup?role=listener">Set Listener Preferences</Link>
               </Button>
             </CardFooter>
           </Card>
@@ -124,9 +132,9 @@ export default function NeutralDashboardPage() {
              <div className="flex justify-center items-center h-40">
               <Loader2 className="h-10 w-10 animate-spin text-primary" />
             </div>
-          ) : songs.length > 0 ? (
+          ) : songsToDisplay.length > 0 ? (
             <div className="space-y-4">
-              {songs.map((song) => (
+              {songsToDisplay.map((song) => (
                 <Card key={song.id} className="bg-card">
                   <CardHeader>
                     <CardTitle className="font-headline text-lg">{song.songTitle}</CardTitle>

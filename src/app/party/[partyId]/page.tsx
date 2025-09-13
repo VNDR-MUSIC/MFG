@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -163,10 +164,10 @@ export default function PartyLobbyPage() {
 
                 <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
                     <Image 
-                        src="https://placehold.co/800x450.png"
+                        src="https://picsum.photos/seed/event/800/450"
                         alt="Listening party promo"
-                        data-ai-hint="music event concert"
-                        layout="fill"
+                        data-ai-hint="music event"
+                        fill
                         objectFit="cover"
                         className="opacity-50"
                     />

@@ -76,15 +76,15 @@ export default function ContactPage() {
           </p>
           <div className="space-y-3 text-muted-foreground text-sm">
             <p><strong>Support Hours:</strong> Monday - Friday, 9 AM - 5 PM (EST)</p>
-            <p><strong>Email:</strong> <a href="mailto:support@musicfocus.group" className="text-primary hover:underline">support@musicfocus.group</a></p>
+            <p><strong>Email:</strong> <a href="mailto:support@audiofocus.group" className="text-primary hover:underline">support@audiofocus.group</a></p>
             <p>For frequently asked questions, please visit our <a href="/faq" className="text-primary hover:underline">FAQ page</a>.</p>
           </div>
            <div className="aspect-video relative rounded-lg overflow-hidden shadow-lg">
             <Image 
-                src="https://placehold.co/600x400.png" 
+                src="https://picsum.photos/seed/office/600/400" 
                 alt="Contact us illustration" 
                 data-ai-hint="office contact"
-                layout="fill"
+                fill
                 objectFit="cover"
             />
           </div>

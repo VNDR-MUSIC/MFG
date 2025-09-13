@@ -10,8 +10,8 @@ import { HelpCircle } from "lucide-react";
 
 const faqs = [
   {
-    question: "What is MusicFocus.Group (MFG)?",
-    answer: "MusicFocus.Group is a platform designed to help musicians get valuable feedback on their songs. We connect artists with a curated panel of listeners and provide AI-powered summaries to offer actionable insights.",
+    question: "What is AudioFocus?",
+    answer: "AudioFocus is a platform designed to help musicians get valuable feedback on their songs. We connect artists with a curated panel of listeners and provide AI-powered summaries to offer actionable insights.",
   },
   {
     question: "How do I submit a song for review?",
@@ -52,7 +52,7 @@ export default function FaqPage() {
              <HelpCircle className="h-8 w-8" /> Frequently Asked Questions
           </h1>
           <p className="text-base md:text-lg text-muted-foreground">
-            Find answers to common questions about MusicFocus.Group services and platform.
+            Find answers to common questions about AudioFocus services and platform.
           </p>
         </section>
 

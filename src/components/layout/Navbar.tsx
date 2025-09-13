@@ -11,10 +11,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
-// import { ConnectButton } from '@rainbow-me/rainbowkit';
 import Image from 'next/image';
-
-const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png";
 
 const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
   <>
@@ -134,11 +131,6 @@ export function Navbar() {
            <div className="hidden md:flex items-center gap-2">
               <div className="w-px h-6 bg-border mx-1"></div>
               {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
-              {/* <ConnectButton 
-                accountStatus={{smallScreen: 'avatar', largeScreen: 'avatar'}}
-                showBalance={false}
-                chainStatus={{smallScreen: 'none', largeScreen: 'none'}}
-              /> */}
           </div>
           <div className="md:hidden">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -151,16 +143,17 @@ export function Navbar() {
               <SheetContent side="right" className="w-full max-w-xs bg-background/95 p-0">
                    <div className="relative h-full w-full">
                       <Image
-                          src={LOGO_URL}
-                          alt="MusicFocus.Group Logo Background"
-                          layout="fill"
+                          src="https://picsum.photos/seed/menu-bg/400/800"
+                          alt="Menu background"
+                          data-ai-hint="abstract texture"
+                          fill
                           objectFit="cover"
                           className="opacity-10 z-0"
                       />
                       <div className="absolute inset-0 bg-transparent z-10 p-4 flex flex-col">
                           <SheetHeader className="mb-4 text-left">
                               <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
-                              <SheetDescription className="sr-only">Navigation links for MusicFocus.Group.</SheetDescription>
+                              <SheetDescription className="sr-only">Navigation links for AudioFocus.</SheetDescription>
                               <Logo />
                           </SheetHeader>
                           <div className="flex flex-col space-y-2 flex-grow">
@@ -170,13 +163,6 @@ export function Navbar() {
                               <hr className="my-2 border-border" />
                               {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
                           </div>
-                          {/* <div className="mt-auto pt-4 border-t border-border/20">
-                             <ConnectButton 
-                                accountStatus="full"
-                                showBalance={true}
-                                chainStatus="full"
-                              />
-                          </div> */}
                       </div>
                    </div>
               </SheetContent>

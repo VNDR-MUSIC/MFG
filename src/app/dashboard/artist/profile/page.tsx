@@ -18,7 +18,7 @@ import { updateProfile } from 'firebase/auth';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const defaultProfilePic = 'https://placehold.co/128x128/1a0b2e/ffffff.png';
+const defaultProfilePic = 'https://picsum.photos/seed/avatar/128/128';
 
 export default function ArtistProfilePage() {
   const { currentUser, loading: authLoading } = useAuth();
@@ -163,6 +163,7 @@ export default function ArtistProfilePage() {
                         width={128}
                         height={128}
                         className="rounded-full object-cover w-32 h-32 border-4 border-primary/50"
+                        data-ai-hint="profile picture"
                       />
                        <Button asChild size="icon" className="absolute bottom-1 right-1 h-8 w-8">
                          <Label htmlFor="profilePicture" className="cursor-pointer">

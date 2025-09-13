@@ -6,11 +6,11 @@ const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center" aria-label="MusicFocus.Group Home">
+    <Link href="/" className="flex items-center" aria-label="AudioFocus Home">
       <div className="relative h-16 w-64">
         <Image 
           src={LOGO_URL} 
-          alt="MusicFocus.Group Logo" 
+          alt="AudioFocus Logo" 
           fill
           priority 
           className="object-contain"

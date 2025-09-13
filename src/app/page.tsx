@@ -8,7 +8,6 @@ import Link from "next/link";
 import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, BarChart3, CheckCircle, Star, Zap, UserPlus, Music, PartyPopper } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
-import { VsdLogo } from "@/components/layout/VsdLogo";
 import { cn } from "@/lib/utils";
 
 const howItWorksSteps = [
@@ -16,28 +15,28 @@ const howItWorksSteps = [
     icon: UploadCloud,
     title: "1. Upload Your Song",
     description: "Securely upload your track (MP3/WAV). You're now doing what A&R teams at major labels do every day.",
-    image: "https://placehold.co/600x400.png",
+    image: "https://picsum.photos/seed/music-producer/600/400",
     aiHint: "music producer"
   },
   {
     icon: Users,
     title: "2. Reach a Real Audience",
     description: "Your song is sent to a curated panel of listeners—a real focus group—whose tastes match your genre.",
-    image: "https://placehold.co/600x400.png",
-    aiHint: "people listening music"
+    image: "https://picsum.photos/seed/listening/600/400",
+    aiHint: "people listening"
   },
   {
     icon: MessageSquareText,
     title: "3. Gather Actionable Data",
     description: "Receive detailed, structured feedback on everything from the mix to marketability, just like an industry report.",
-    image: "https://placehold.co/600x400.png",
+    image: "https://picsum.photos/seed/analytics/600/400",
     aiHint: "analytics data"
   },
   {
     icon: Sparkles,
     title: "4. Unlock Key Insights",
     description: "Our analysis engine reviews every comment to give you a clear, executive-level summary. Find your 'it' factor in seconds.",
-    image: "https://placehold.co/600x400.png",
+    image: "https://picsum.photos/seed/dashboard/600/400",
     aiHint: "data dashboard"
   },
 ];
@@ -107,24 +106,24 @@ const pricingTiers = [
 
 const testimonials = [
   {
-    quote: "I always thought real focus groups were just for major label artists. MusicFocus.Group balanced the scales. The feedback was brutally honest and exactly what I needed to hear.",
+    quote: "I always thought real focus groups were just for major label artists. AudioFocus balanced the scales. The feedback was brutally honest and exactly what I needed to hear.",
     name: "INDIE ROCKER",
     role: "Independent Artist",
-    avatar: "https://placehold.co/100x100.png",
+    avatar: "https://picsum.photos/seed/musician/100/100",
     aiHint: "musician portrait"
   },
   {
     quote: "The analysis pinpointed that my chorus wasn't landing. I rewrote it based on the constructive themes, and the track is now my most popular release. It's like having an A&R team in my pocket.",
     name: "Chloe M.",
     role: "Singer-Songwriter",
-    avatar: "https://placehold.co/100x100.png",
+    avatar: "https://picsum.photos/seed/singer/100/100",
     aiHint: "singer portrait"
   },
   {
     quote: "This is the disruption the music industry needed. We use MFG to validate tracks for our entire roster. It's faster and more effective than any other method we've tried.",
     name: "David Lee",
     role: "Artist Manager, IMG",
-    avatar: "https://placehold.co/100x100.png",
+    avatar: "https://picsum.photos/seed/manager/100/100",
     aiHint: "manager portrait"
   },
 ];
@@ -180,7 +179,7 @@ export default function HomePage() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">
-                 MusicFocus<span className="text-primary">.</span>Group
+                 AudioFocus<span className="text-primary">.</span>Group
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto mt-4">
                 Our four-step process transforms your raw talent into a market-tested hit. This is how the pros do it.
@@ -196,7 +195,7 @@ export default function HomePage() {
                           src={step.image}
                           alt={step.title}
                           data-ai-hint={step.aiHint}
-                          layout="fill"
+                          fill
                           objectFit="cover"
                           className="group-hover:scale-105 transition-transform duration-500"
                         />
@@ -268,9 +267,6 @@ export default function HomePage() {
                 </Card>
               ))}
             </div>
-             {/* <div className="text-center mt-12">
-                <div className="text-sm text-muted-foreground flex items-center justify-center gap-2">Paid services use USD or <VsdLogo className="inline h-4 w-4"/> VSD Tokens. <Link href="/pricing" className="text-primary font-semibold hover:underline">See all options</Link>.</div>
-             </div> */}
           </div>
         </section>
 

@@ -1,3 +1,4 @@
+
 import { AppLayout } from "@/components/layout/AppLayout";
 
 export default function RoadmapPage() {
@@ -7,7 +8,7 @@ export default function RoadmapPage() {
         <section className="text-center">
           <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">Roadmap</h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Here's a look at where we're heading with the Music Focus Group (MFG) service.
+            Here's a look at where we're heading with the AudioFocus service.
           </p>
         </section>
 

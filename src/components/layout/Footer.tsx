@@ -4,7 +4,6 @@
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Logo } from './Logo';
-import { VsdLogo } from './VsdLogo';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -61,13 +60,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
-          <div className="mb-4 flex flex-col items-center justify-center space-y-2">
-            <Link href="https://vsd.network" target="_blank" rel="noopener noreferrer" className="inline-block">
-                <VsdLogo className="h-8 w-8"/>
-            </Link>
-            <p className="text-xs">Powered by: VSD Network</p>
-          </div>
-          <p>&copy; {currentYear} MusicFocus.Group by IMG. All rights reserved.</p>
+          <p>&copy; {currentYear} AudioFocus by IMG. All rights reserved.</p>
         </div>
       </div>
     </footer>
