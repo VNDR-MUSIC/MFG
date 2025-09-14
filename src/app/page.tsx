@@ -45,8 +45,8 @@ export default function Home() {
             <Button size="lg" variant="premium" asChild>
                 <Link href="/membership">Enroll Now <ArrowRight /></Link>
             </Button>
-            <Button size="lg" variant="outline">
-                <Link href="#quarter-1">Explore Curriculum</Link>
+            <Button size="lg" variant="outline" asChild>
+                <Link href="/curriculum">Explore Curriculum</Link>
             </Button>
         </div>
       </section>

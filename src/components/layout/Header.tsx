@@ -14,7 +14,8 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '/', label: 'Courses' },
+  { href: '/', label: 'Home' },
+  { href: '/curriculum', label: 'Curriculum' },
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/dashboard/notes', label: 'My Notes' },
   { href: '/membership', label: 'Membership' },
