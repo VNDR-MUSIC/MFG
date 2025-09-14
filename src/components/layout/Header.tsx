@@ -32,7 +32,7 @@ export function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Music className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline sm:inline-block">
-              The Underground Playbook
+              Music Industry University
             </span>
           </Link>
           <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
@@ -66,7 +66,7 @@ export function Header() {
                 <div className="flex items-center justify-between pb-6">
                     <Link href="/" className="flex items-center space-x-2" onClick={() => setSheetOpen(false)}>
                         <Music className="h-6 w-6 text-primary" />
-                        <span className="font-bold font-headline">The Underground Playbook</span>
+                        <span className="font-bold font-headline">Music Industry University</span>
                     </Link>
                 </div>
                 <div className="flex flex-col space-y-4">

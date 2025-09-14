@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'The Underground Playbook',
+  title: 'Music Industry University',
   description: 'Music Industry Secrets for the Rebel Artist',
 };
 
