@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DollarSign, Globe, Link as LinkIcon, Lock } from "lucide-react";
+import BlockchainQA from "./BlockchainQA";
 
 const concepts = [
   {
@@ -39,21 +40,26 @@ export default function BlockchainPage() {
         </p>
       </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
         {concepts.map((concept, index) => (
-          <Card key={index} className="border-border/60 hover:border-primary/50 transition-all duration-300">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <concept.icon className="w-8 h-8 text-primary" />
-                <CardTitle className="text-2xl font-headline">{concept.title}</CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">{concept.description}</p>
-            </CardContent>
-          </Card>
+          <div key={index} className="animated-gradient-border">
+            <Card className="flex flex-col h-full bg-card/80 backdrop-blur-sm">
+              <CardHeader>
+                <div className="flex items-center gap-4">
+                  <concept.icon className="w-8 h-8 text-primary" />
+                  <CardTitle className="text-2xl font-headline">{concept.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">{concept.description}</p>
+              </CardContent>
+            </Card>
+          </div>
         ))}
       </div>
+      
+      <BlockchainQA />
+
     </div>
   );
 }
