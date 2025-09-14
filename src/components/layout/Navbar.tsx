@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck, ChevronDown, UserCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -12,6 +12,16 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+
 
 const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
   <>
@@ -22,7 +32,7 @@ const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
   </>
 );
 
-const LoggedInLinks = ({ handleLogout, mobile, userRole }: { handleLogout: () => void; mobile?: boolean; userRole: string | null }) => {
+const LoggedInLinks = ({ user, userRole, handleLogout }: { user: any, userRole: string | null, handleLogout: () => void; }) => {
   let dashboardHref = '/dashboard/neutral'; // Default for neutral or unknown role
   if (userRole === 'artist') {
     dashboardHref = '/dashboard/artist';
@@ -31,25 +41,47 @@ const LoggedInLinks = ({ handleLogout, mobile, userRole }: { handleLogout: () =>
   } else if (userRole === 'admin') {
     dashboardHref = '/dashboard/admin';
   }
+  
+  const userDisplayName = user.displayName || user.email?.split('@')[0] || 'User';
+  const userEmail = user.email;
 
   return (
-    <>
-      <NavLinkItem href={dashboardHref} label="Dashboard" icon={LayoutDashboard} mobile={mobile} />
-      {userRole === 'admin' && (
-        <NavLinkItem href="/dashboard/admin" label="Admin" icon={ShieldCheck} mobile={mobile} />
-      )}
-      <Button
-        variant={mobile ? 'ghost' : 'default'}
-        onClick={handleLogout}
-        className={cn(
-          "justify-start w-full md:w-auto text-sm",
-          mobile && "text-foreground hover:bg-accent/10"
+     <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="flex items-center gap-2">
+            <Avatar className="h-8 w-8">
+              <AvatarImage src={user.photoURL || ''} alt={userDisplayName} />
+              <AvatarFallback>{userDisplayName.charAt(0)}</AvatarFallback>
+            </Avatar>
+          <span className="hidden md:inline">{userDisplayName}</span>
+          <ChevronDown className="h-4 w-4 opacity-50" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuLabel className="font-normal">
+          <div className="flex flex-col space-y-1">
+            <p className="text-sm font-medium leading-none">{userDisplayName}</p>
+            <p className="text-xs leading-none text-muted-foreground">
+              {userEmail}
+            </p>
+          </div>
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href={dashboardHref}><LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard</Link>
+        </DropdownMenuItem>
+         {userRole === 'admin' && (
+           <DropdownMenuItem asChild>
+             <Link href="/dashboard/admin"><ShieldCheck className="mr-2 h-4 w-4" />Admin Panel</Link>
+           </DropdownMenuItem>
         )}
-      >
-        <LogOut className="mr-2 h-4 w-4" />
-        Logout
-      </Button>
-    </>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={handleLogout}>
+          <LogOut className="mr-2 h-4 w-4" />
+          <span>Logout</span>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
 
@@ -135,7 +167,7 @@ export function Navbar() {
           </nav>
            <div className="hidden md:flex items-center gap-2">
               <div className="w-px h-6 bg-border mx-1"></div>
-              {currentUser ? <LoggedInLinks handleLogout={handleLogout} userRole={userRole} /> : <LoggedOutLinks />}
+              {currentUser ? <LoggedInLinks user={currentUser} userRole={userRole} handleLogout={handleLogout} /> : <LoggedOutLinks />}
           </div>
           <div className="md:hidden">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -166,7 +198,22 @@ export function Navbar() {
                               <NavLinkItem key={link.href} {...link} mobile={true} onClick={() => setIsMobileMenuOpen(false)} />
                               ))}
                               <hr className="my-2 border-border" />
-                              {currentUser ? <LoggedInLinks handleLogout={handleLogout} mobile={true} userRole={userRole} /> : <LoggedOutLinks mobile={true} />}
+                               {currentUser ? (
+                                  <div className="space-y-2">
+                                    <NavLinkItem href={userRole === 'artist' ? '/dashboard/artist' : '/dashboard/listener'} label="Dashboard" icon={LayoutDashboard} mobile={true} onClick={() => setIsMobileMenuOpen(false)}/>
+                                    {userRole === 'admin' && <NavLinkItem href="/dashboard/admin" label="Admin" icon={ShieldCheck} mobile={true} onClick={() => setIsMobileMenuOpen(false)}/>}
+                                    <Button variant="ghost" onClick={handleLogout} className="justify-start w-full text-foreground hover:bg-accent/10">
+                                      <LogOut className="mr-2 h-4 w-4" /> Logout
+                                    </Button>
+                                  </div>
+                                ) : (
+                                  <div className="space-y-2">
+                                     <Button variant="ghost" asChild className="justify-start w-full text-foreground hover:bg-accent/10">
+                                        <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
+                                    </Button>
+                                    <NavLinkItem href="/signup" label="Get Started" icon={UserPlus} primary mobile={true} onClick={() => setIsMobileMenuOpen(false)}/>
+                                  </div>
+                                )}
                           </div>
                       </div>
                    </div>
