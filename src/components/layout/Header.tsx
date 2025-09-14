@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/', label: 'Courses' },
   { href: '/dashboard', label: 'Dashboard' },
+  { href: '/dashboard/notes', label: 'My Notes' },
   { href: '/membership', label: 'Membership' },
   { href: '/tools/social-media-analyzer', label: 'Social Analyzer' },
   { href: '/tools/contract-analyzer', label: 'Contract Analyzer' },

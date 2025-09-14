@@ -1,0 +1,125 @@
+'use client';
+import { useState } from 'react';
+import { format } from 'date-fns';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { PlusCircle, StickyNote, Edit, Trash2 } from "lucide-react";
+import { notes as initialNotes } from "@/lib/notes";
+import type { Note } from "@/lib/types";
+import NoteForm from './NoteForm';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { courses } from '@/lib/courses';
+
+export default function NotesPage() {
+  const [notes, setNotes] = useState<Note[]>(initialNotes);
+  const [selectedNote, setSelectedNote] = useState<Note | null>(null);
+  const [isFormOpen, setFormOpen] = useState(false);
+
+  const handleCreateNew = () => {
+    setSelectedNote(null);
+    setFormOpen(true);
+  };
+
+  const handleEdit = (note: Note) => {
+    setSelectedNote(note);
+    setFormOpen(true);
+  };
+
+  const handleDelete = (noteId: string) => {
+    setNotes(notes.filter(note => note.id !== noteId));
+  };
+  
+  const handleSave = (note: Note) => {
+    if (selectedNote) {
+      setNotes(notes.map(n => n.id === note.id ? note : n));
+    } else {
+      setNotes([...notes, { ...note, id: `note-${Date.now()}` }]);
+    }
+    setFormOpen(false);
+  };
+
+  const getCourseTitle = (courseId: string | null) => {
+    if (!courseId) return "General Note";
+    return courses.find(c => c.id === courseId)?.title || "Unknown Course";
+  };
+
+
+  if (isFormOpen) {
+    return <NoteForm note={selectedNote} onSave={handleSave} onCancel={() => setFormOpen(false)} />;
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <section className="flex justify-between items-center mb-12">
+        <div>
+          <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight mb-2">
+            My Notes
+          </h1>
+          <p className="text-lg text-muted-foreground">
+            Your personal space for ideas, strategies, and course takeaways.
+          </p>
+        </div>
+        <Button onClick={handleCreateNew}>
+          <PlusCircle className="mr-2" />
+          Create Note
+        </Button>
+      </section>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {notes.length > 0 ? notes.map(note => (
+          <Card key={note.id} className="border-border/60 flex flex-col">
+            <CardHeader>
+              <CardTitle className="font-headline text-xl flex items-center gap-2">
+                <StickyNote className="w-5 h-5 text-primary" />
+                {note.title}
+              </CardTitle>
+              <CardDescription>
+                For: <span className="font-medium text-foreground">{getCourseTitle(note.courseId)}</span>
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <p className="text-muted-foreground line-clamp-4">{note.content}</p>
+            </CardContent>
+            <div className="p-6 pt-0 mt-auto">
+              <p className="text-xs text-muted-foreground mb-4">
+                Last updated: {format(new Date(note.lastUpdated), "MMM d, yyyy")}
+              </p>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={() => handleEdit(note)}>
+                  <Edit className="mr-1" /> Edit
+                </Button>
+                 <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" size="sm">
+                        <Trash2 className="mr-1" /> Delete
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This action cannot be undone. This will permanently delete your note titled &quot;{note.title}&quot;.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => handleDelete(note.id)}>
+                        Continue
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
+            </div>
+          </Card>
+        )) : (
+          <div className="col-span-full text-center py-16 bg-card rounded-lg border-2 border-dashed">
+            <StickyNote className="mx-auto h-12 w-12 text-muted-foreground" />
+            <h3 className="mt-4 text-lg font-semibold">No notes yet</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Click &quot;Create Note&quot; to get started.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -13,3 +13,11 @@ export type Course = {
   image: string;
   imageHint: string;
 };
+
+export type Note = {
+  id: string;
+  title: string;
+  content: string;
+  courseId: string | null;
+  lastUpdated: string;
+};
