@@ -151,7 +151,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Sales Toolkit", "IndieStore Framework"],
     deliverables: ["Direct Distribution Plan", "Platform Ownership Map"],
     icon: Package,
-    image: "https://images.unsplash.com/photo-1588117269382-2c639c439a48?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1607968545541-c1c099c432b4?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
     imageHint: "merchandise ecommerce",
     modules: directAccessModules,
   },

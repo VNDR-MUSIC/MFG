@@ -42,7 +42,7 @@ export default function Home() {
           Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to conquer the music business.
         </p>
         <div className="mt-8 flex justify-center gap-4">
-            <Button size="lg" variant="premium" asChild>
+            <Button size="lg" asChild>
                 <Link href="/membership">Enroll Now <ArrowRight /></Link>
             </Button>
             <Button size="lg" variant="outline" asChild>

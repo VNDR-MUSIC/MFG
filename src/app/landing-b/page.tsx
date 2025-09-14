@@ -162,7 +162,7 @@ export default function LandingBPage() {
         <div className="container mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">The Industry Is Changing. Lead The Charge.</h2>
             <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">Stop waiting for permission. The tools, the network, and the knowledge are all here. The only thing missing is you.</p>
-            <Button size="lg" variant="default" asChild>
+            <Button size="lg" variant="accent" asChild>
                 <Link href="/membership">Enroll and Seize Control</Link>
             </Button>
         </div>
