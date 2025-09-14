@@ -55,6 +55,7 @@ export function Footer() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/dashboard/artist" className="hover:text-primary transition-colors">Artist Dashboard</Link></li>
                 <li><Link href="/dashboard/listener" className="hover:text-primary transition-colors">Listener Dashboard</Link></li>
+                <li><Link href="/dashboard/admin" className="hover:text-primary transition-colors">Admin Dashboard</Link></li>
               </ul>
             </div>
           </div>
