@@ -169,7 +169,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Cipher Invite Codes", "ND Radio Backstage Network"],
     deliverables: ["Event Infiltration Strategy", "Industry Pro Contact List"],
     icon: KeyRound,
-    image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1549499331-270836513c72?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
     imageHint: "backstage event",
     modules: theGhostKeyModules,
   },
