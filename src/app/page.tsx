@@ -33,7 +33,7 @@ export default function LandingBPage() {
       <section className="relative py-20 md:py-32 text-center text-primary-foreground overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-background to-primary/80 z-0"></div>
         <Image
-          src="https://images.unsplash.com/photo-1516223725307-6f76b9ec8742?ixlib=rb-4.0.3&q=80&w=2070&fit=crop"
+          src="https://picsum.photos/seed/hero-artist/1920/1080"
           alt="Artist performing on stage"
           fill
           className="object-cover object-center z-[-1] opacity-20"
