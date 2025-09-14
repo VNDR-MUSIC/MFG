@@ -47,7 +47,7 @@ export default function LandingBPage() {
             A year-long covert operation to master the music business, weaponize your independence, and build an empire that answers to no one.
           </p>
           <div className="flex justify-center gap-4">
-            <Button size="lg" variant="premium" asChild>
+            <Button size="lg" asChild>
               <Link href="/membership">Begin Your Initiation <ArrowRight /></Link>
             </Button>
             <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" asChild>
@@ -103,7 +103,7 @@ export default function LandingBPage() {
                         className="w-full h-48 md:w-48 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         data-ai-hint={course.imageHint}
                       />
-                    <div className="p-6 flex-grow flex flex-col">
+                    <CardContent className="p-6 flex-grow flex flex-col">
                       <Badge variant="secondary" className="mb-2 w-fit">{`Quarter ${course.quarter}`}</Badge>
                       <h3 className="text-xl font-headline font-semibold mb-2">{course.title}</h3>
                       <p className="text-muted-foreground text-sm mb-4 flex-grow">{course.purpose}</p>
@@ -162,7 +162,7 @@ export default function LandingBPage() {
         <div className="container mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">The Industry Is Changing. Lead The Charge.</h2>
             <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-8">Stop waiting for permission. The tools, the network, and the knowledge are all here. The only thing missing is you.</p>
-            <Button size="lg" variant="premium" asChild>
+            <Button size="lg" variant="default" asChild>
                 <Link href="/membership">Enroll and Seize Control</Link>
             </Button>
         </div>

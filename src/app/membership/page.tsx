@@ -74,7 +74,7 @@ export default function MembershipPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg" variant="premium">Enroll for the Long Haul</Button>
+              <Button className="w-full" size="lg">Enroll for the Long Haul</Button>
             </CardFooter>
           </Card>
         </div>
