@@ -29,6 +29,21 @@ import { theRevenueHydraModules } from "./course-content/the-revenue-hydra";
 import { legacyCodeModules } from "./course-content/legacy-code";
 import { blockchainBanditModules } from "./course-content/blockchain-bandit";
 import { artistsCodeModules } from "./course-content/the-artists-code";
+import { PlaceHolderImages } from "./placeholder-images";
+
+const getImageData = (id: string) => {
+    const imageData = PlaceHolderImages.find(img => img.id === id);
+    if (!imageData) {
+        return {
+            image: "https://picsum.photos/seed/placeholder/600/400",
+            imageHint: "placeholder image"
+        }
+    }
+    return {
+        image: imageData.imageUrl,
+        imageHint: imageData.imageHint
+    }
+}
 
 export const courses: Course[] = [
   {
@@ -46,8 +61,7 @@ export const courses: Course[] = [
     toolsUsed: ["Career Map Planner", "Budgeting Template", "Brand Guide Creator"],
     deliverables: ["1-Year and 5-Year Career Map", "Artist Financial Plan", "Personal Brand Guide"],
     icon: BookUser,
-    image: "https://picsum.photos/seed/artists-code/600/400",
-    imageHint: "artist blueprint",
+    ...getImageData("course-artists-code"),
     modules: artistsCodeModules,
   },
   {
@@ -64,8 +78,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Music Share", "Document Timestamping Toolkit"],
     deliverables: ["Custom IP Protection Plan", "Artist Ownership Checklist"],
     icon: ShieldCheck,
-    image: "https://picsum.photos/seed/paper-trail/600/400",
-    imageHint: "copyright security",
+    ...getImageData("course-paper-trail"),
     modules: paperTrailModules,
   },
   {
@@ -82,8 +95,7 @@ export const courses: Course[] = [
     toolsUsed: ["IVTV Sync Finder", "SoundKlix Licensing Portal"],
     deliverables: ["Independent Royalty Flowchart", "Direct Licensing Scripts"],
     icon: CircleDollarSign,
-    image: "https://picsum.photos/seed/monetize-shadows/600/400",
-    imageHint: "money music",
+    ...getImageData("course-monetize-shadows"),
     modules: monetizeTheShadowsModules,
   },
    {
@@ -100,8 +112,7 @@ export const courses: Course[] = [
     toolsUsed: ["VSD Token Wallet", "NFT Minting Starter Kit"],
     deliverables: ["Personal Web3 Strategy", "Beginner's Guide to Crypto for Musicians"],
     icon: LinkIcon,
-    image: "https://picsum.photos/seed/blockchain-bandit/600/400",
-    imageHint: "blockchain crypto",
+    ...getImageData("course-blockchain-bandit"),
     modules: blockchainBanditModules,
   },
   {
@@ -118,8 +129,7 @@ export const courses: Course[] = [
     toolsUsed: ["Contract Templates", "Admin Deal Calculators", "Indie Artist Network Dashboard"],
     deliverables: ["Publish or Perish Decision Matrix", "Custom Contract Analyzer"],
     icon: FileText,
-    image: "https://picsum.photos/seed/publishers-gambit/600/400",
-    imageHint: "contract document",
+    ...getImageData("course-publishers-gambit"),
     modules: publishersGambitModules,
   },
   {
@@ -136,8 +146,7 @@ export const courses: Course[] = [
     toolsUsed: ["IMG Social Hacking Panel", "Newsletter Studio"],
     deliverables: ["Viral Content Calendar", "Platform Algorithm Blueprint"],
     icon: Waypoints,
-    image: "https://picsum.photos/seed/algorithm-override/600/400",
-    imageHint: "social media",
+    ...getImageData("course-algorithm-override"),
     modules: algorithmOverrideModules,
   },
   {
@@ -154,8 +163,7 @@ export const courses: Course[] = [
     toolsUsed: ["Streaming Income Tracker", "ND Radio Curator Access"],
     deliverables: ["Streaming Optimization Toolkit", "Supporter Segmentation List"],
     icon: Radio,
-    image: "https://picsum.photos/seed/streaming-secrets/600/400",
-    imageHint: "music streaming",
+    ...getImageData("course-streaming-secrets"),
     modules: streamingsDirtySecretsModules,
   },
   {
@@ -172,8 +180,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Sales Toolkit", "IndieStore Framework"],
     deliverables: ["Direct Distribution Plan", "Platform Ownership Map"],
     icon: Package,
-    image: "https://picsum.photos/seed/direct-access/600/400",
-    imageHint: "merchandise ecommerce",
+    ...getImageData("course-direct-access"),
     modules: directAccessModules,
   },
   {
@@ -190,8 +197,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Cipher Invite Codes", "ND Radio Backstage Network"],
     deliverables: ["Event Infiltration Strategy", "Industry Pro Contact List"],
     icon: KeyRound,
-    image: "https://picsum.photos/seed/ghost-key/600/400",
-    imageHint: "backstage event",
+    ...getImageData("course-ghost-key"),
     modules: theGhostKeyModules,
   },
   {
@@ -208,8 +214,7 @@ export const courses: Course[] = [
     toolsUsed: ["Scam Spotter Toolkit", "Verified Services Directory"],
     deliverables: ["Fake vs. Real Promo Comparison Guide", "Artist Protection Protocol"],
     icon: AlertTriangle,
-    image: "https://picsum.photos/seed/scam-bible/600/400",
-    imageHint: "warning scam",
+    ...getImageData("course-scam-bible"),
     modules: theScamBibleModules,
   },
   {
@@ -226,8 +231,7 @@ export const courses: Course[] = [
     toolsUsed: ["Project Manager Blueprint Generator", "Industry Email Templates"],
     deliverables: ["Power Script Packet", "Negotiation Mind Map"],
     icon: PenSquare,
-    image: "https://picsum.photos/seed/negotiators-art/600/400",
-    imageHint: "negotiation meeting",
+    ...getImageData("course-negotiators-art"),
     modules: theNegotiatorsArtModules,
   },
   {
@@ -244,8 +248,7 @@ export const courses: Course[] = [
     toolsUsed: ["IMG Tour Budget Planner", "Local Plug Database"],
     deliverables: ["Smart Tour Blueprint", "Sponsorship Outreach Kit"],
     icon: Truck,
-    image: "https://picsum.photos/seed/tour-of-duty/600/400",
-    imageHint: "tour bus",
+    ...getImageData("course-tour-of-duty"),
     modules: tourOfDutyModules,
   },
   {
@@ -262,8 +265,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Seminar Builder", "IMG Membership Hub"],
     deliverables: ["Income Stream Mapping Template", "Revenue Diversification Strategy"],
     icon: Network,
-    image: "https://picsum.photos/seed/revenue-hydra/600/400",
-    imageHint: "income streams",
+    ...getImageData("course-revenue-hydra"),
     modules: theRevenueHydraModules,
   },
   {
@@ -280,8 +282,9 @@ export const courses: Course[] = [
     toolsUsed: ["Legacy Builder Toolkit", "Master Valuation Calculator"],
     deliverables: ["Exit Strategy Roadmap", "IP Archive Plan"],
     icon: Archive,
-    image: "https://picsum.photos/seed/legacy-code/600/400",
-    imageHint: "archive vault",
+    ...getImageData("course-legacy-code"),
     modules: legacyCodeModules,
   },
 ];
+
+    
