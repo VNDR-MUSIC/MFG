@@ -41,7 +41,7 @@ export default function LandingBPage() {
         <div className="container relative z-10">
           <Badge variant="accent" className="mb-4 text-sm">Stop Playing Their Game. Change It.</Badge>
           <h1 className="text-4xl md:text-7xl font-headline font-bold tracking-tight mb-4 text-shadow-lg">
-            The University for the Music Industry's Outlaws
+            Don't Just Play the Game. Rewrite the Rules.
           </h1>
           <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8">
             A year-long covert operation to master the music business, weaponize your independence, and build an empire that answers to no one.
