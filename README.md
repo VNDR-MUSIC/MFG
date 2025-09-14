@@ -1,4 +1,4 @@
-# MusicFocus.Group
+# musicfocusgroup
 
 This is a NextJS starter in Firebase Studio.
 
