@@ -1,32 +1,25 @@
-
 rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // Helper function to check if the user is an artist
-    function isArtist() {
-      return get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'artist';
-    }
 
-    // Default-deny all reads and writes
-    match /{allPaths=**} {
-      allow read, write: if false;
+    function isUserRole(role) {
+        return exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
+               get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == role;
     }
-
-    // Profile pictures
-    match /profile-pictures/{userId}/{fileName} {
-      // Anyone can read profile pictures
-      allow read: if request.auth != null;
-      // Only the authenticated user can upload their own profile picture
+  
+    // Profile pictures can be read by anyone.
+    // A user can only write to their own profile picture file.
+    match /profile-pictures/{userId} {
+      allow read: if true;
       allow write: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Song files
-    match /songs/{userId}/{fileName} {
-      // Any authenticated user can read (play) song files
-      allow read: if request.auth != null;
-      // Only authenticated artists can upload songs into their own folder
-      allow write: if request.auth != null && request.auth.uid == userId && isArtist();
+    // Song files can be read by anyone with the link.
+    // Only authenticated artists can upload songs into their own folder.
+    match /songs/{artistId}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == artistId && isUserRole('artist');
     }
   }
 }
