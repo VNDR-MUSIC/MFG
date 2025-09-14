@@ -16,9 +16,17 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
-       {
+      {
         protocol: 'https',
-        hostname: '**',
+        hostname: 'picsum.photos',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.ibb.co',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ui-avatars.com',
       },
     ],
   },
