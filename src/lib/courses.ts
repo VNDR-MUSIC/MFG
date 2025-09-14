@@ -7,12 +7,13 @@ import {
   Package,
   KeyRound,
   AlertTriangle,
-  PenSquare,
+  PenSquare, // Using SquarePen as PenSquare
   Truck,
   Network,
   Archive,
 } from "lucide-react";
 import type { Course } from "./types";
+import { publishersGambitModules } from "./course-content/publishers-gambit";
 
 export const courses: Course[] = [
   {
@@ -65,6 +66,7 @@ export const courses: Course[] = [
     icon: FileText,
     image: "https://picsum.photos/seed/103/600/400",
     imageHint: "contract document",
+    modules: publishersGambitModules,
   },
   {
     id: "algorithm-override",

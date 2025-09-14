@@ -1,5 +1,35 @@
 import type { LucideIcon } from "lucide-react";
 
+export type Question = {
+  id: string;
+  questionText: string;
+  questionType: 'multiple-choice';
+  options: string[];
+  correctAnswer: string | string[];
+};
+
+export type Quiz = {
+  id: string;
+  title: string;
+  questions: Question[];
+};
+
+export type Lesson = {
+  id: string;
+  title: string;
+  // For now, content can be a simple string. We can expand this later.
+  content: string; 
+  videoUrl?: string;
+  quiz?: Quiz;
+};
+
+export type Module = {
+  id: string;
+  title: string;
+  description: string;
+  lessons: Lesson[];
+};
+
 export type Course = {
   id: string;
   quarter: number;
@@ -12,6 +42,7 @@ export type Course = {
   icon: LucideIcon;
   image: string;
   imageHint: string;
+  modules?: Module[]; // Optional detailed curriculum
 };
 
 export type Note = {
