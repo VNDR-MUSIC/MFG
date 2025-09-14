@@ -1,5 +1,6 @@
 import SocialMediaAnalysis from "./SocialMediaAnalysis";
 import { Badge } from "@/components/ui/badge";
+import SocialMediaAnalysisExample from "./SocialMediaAnalysisExample";
 
 export default function SocialMediaAnalyzerPage() {
   return (
@@ -14,7 +15,10 @@ export default function SocialMediaAnalyzerPage() {
         </p>
       </section>
       
-      <SocialMediaAnalysis />
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-12">
+        <SocialMediaAnalysisExample />
+        <SocialMediaAnalysis />
+      </div>
     </div>
   );
 }

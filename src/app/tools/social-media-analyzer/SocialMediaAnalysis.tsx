@@ -84,10 +84,10 @@ export default function SocialMediaAnalysis() {
 
   return (
     <TooltipProvider>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+      <div className="flex flex-col space-y-4">
         <Card className="border-border/60">
           <CardHeader>
-            <CardTitle className="font-headline text-2xl">Analysis Input</CardTitle>
+            <CardTitle className="font-headline text-2xl">Run Your Own Analysis</CardTitle>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -149,7 +149,6 @@ export default function SocialMediaAnalysis() {
         </Card>
         
         <div className="flex flex-col space-y-4">
-          <h2 className="font-headline text-2xl text-center lg:text-left">AI Analysis Report</h2>
           {loading && (
               <div className="flex flex-col items-center justify-center h-full min-h-[300px] bg-card rounded-lg border border-dashed">
                   <Loader2 className="h-8 w-8 animate-spin text-primary mb-4" />
