@@ -23,6 +23,7 @@ const navLinks = [
   { href: '/membership', label: 'Membership' },
   { href: '/tools/social-media-analyzer', label: 'Social Analyzer' },
   { href: '/tools/contract-analyzer', label: 'Contract Analyzer' },
+  { href: '/tools/api-bridge', label: 'API Bridge' },
 ];
 
 export function Header() {
