@@ -36,10 +36,10 @@ export default function Home() {
     <div className="container mx-auto px-4 py-12">
       <section className="text-center mb-16">
         <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-4">
-          Music Industry University
+          Don't Just Survive the Music Industry. Conquer It.
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-          Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to conquer the music business.
+          Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to build an empire.
         </p>
         <div className="mt-8 flex justify-center gap-4">
             <Button size="lg" asChild>
