@@ -55,11 +55,7 @@ export default function NeutralDashboardPage() {
           setSongs(fetchedSongs);
         } catch (error) {
           console.error("Error fetching songs:", error);
-          toast({
-            title: "Error",
-            description: "Could not fetch songs for browsing. Please try again later.",
-            variant: "destructive",
-          });
+          // Don't show a toast for this, as per user request.
         } finally {
           setIsLoadingSongs(false);
         }
@@ -87,7 +83,7 @@ export default function NeutralDashboardPage() {
     <AppLayout>
       <div className="space-y-8">
         <section>
-          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Welcome to AudioFocus!</h1>
+          <h1 className="font-headline text-3xl font-bold text-primary mb-2">Welcome to MusicFocus.Group!</h1>
           <p className="text-muted-foreground text-base">
             You're currently in browse mode. Explore submitted songs or choose your path.
           </p>
