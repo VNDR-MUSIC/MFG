@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -28,11 +28,16 @@ const LoggedInLinks = ({ handleLogout, mobile, userRole }: { handleLogout: () =>
     dashboardHref = '/dashboard/artist';
   } else if (userRole === 'listener') {
     dashboardHref = '/dashboard/listener';
+  } else if (userRole === 'admin') {
+    dashboardHref = '/dashboard/admin';
   }
 
   return (
     <>
       <NavLinkItem href={dashboardHref} label="Dashboard" icon={LayoutDashboard} mobile={mobile} />
+      {userRole === 'admin' && (
+        <NavLinkItem href="/dashboard/admin" label="Admin" icon={ShieldCheck} mobile={mobile} />
+      )}
       <Button
         variant={mobile ? 'ghost' : 'default'}
         onClick={handleLogout}
