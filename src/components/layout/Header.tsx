@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/landing-b', label: 'Home (Alt)' },
+  { href: '/syllabus', label: 'Syllabus' },
   { href: '/curriculum', label: 'Curriculum' },
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/dashboard/notes', label: 'My Notes' },

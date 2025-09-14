@@ -3,7 +3,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Check } from "lucide-react";
 
 const annualPerks = [
-  "All courses and materials",
+  "Access to the 12-Month Success Syllabus",
+  "All specialized 'Operation' courses",
   "$500 VSD tokens upon enrollment",
   "Free SoundKlix.com artist membership",
   "Guaranteed artist interview and radio air play",
@@ -38,7 +39,7 @@ export default function MembershipPage() {
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Annual</CardTitle>
               <CardDescription className="text-lg">The 12-Month Campaign</CardDescription>
-              <p className="text-4xl font-bold font-headline mt-4 text-primary">$999<span className="text-lg font-normal text-muted-foreground">/year</span></p>
+              <p className="text-4xl font-bold font-headline mt-4 text-primary">$1499<span className="text-lg font-normal text-muted-foreground">/year</span></p>
             </CardHeader>
             <CardContent className="flex-grow">
               <ul className="space-y-3">
@@ -61,7 +62,7 @@ export default function MembershipPage() {
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Biannual</CardTitle>
               <CardDescription className="text-lg">The 2-Year Siege</CardDescription>
-              <p className="text-4xl font-bold font-headline mt-4 text-accent">$1799<span className="text-lg font-normal text-muted-foreground">/two years</span></p>
+              <p className="text-4xl font-bold font-headline mt-4 text-accent">$2499<span className="text-lg font-normal text-muted-foreground">/two years</span></p>
             </CardHeader>
             <CardContent className="flex-grow">
               <ul className="space-y-3">

@@ -12,6 +12,7 @@ import {
   Network,
   Archive,
   Link as LinkIcon,
+  BookUser,
 } from "lucide-react";
 import type { Course } from "./types";
 import { publishersGambitModules } from "./course-content/publishers-gambit";
@@ -27,8 +28,28 @@ import { tourOfDutyModules } from "./course-content/tour-of-duty";
 import { theRevenueHydraModules } from "./course-content/the-revenue-hydra";
 import { legacyCodeModules } from "./course-content/legacy-code";
 import { blockchainBanditModules } from "./course-content/blockchain-bandit";
+import { artistsCodeModules } from "./course-content/the-artists-code";
 
 export const courses: Course[] = [
+  {
+    id: "the-artists-code",
+    quarter: 1,
+    title: "Operation: The Artist's Code",
+    duration: "4 weeks",
+    purpose: "Master the foundational pillars of a successful modern music career, from self-discipline and financial literacy to branding and digital strategy.",
+    keyLearnings: [
+      "Build unshakable discipline and a growth mindset to handle industry pressures.",
+      "Master financial literacy, including budgeting, royalties, and revenue streams.",
+      "Develop a powerful personal brand and learn to network effectively.",
+      "Control your digital presence and leverage data to grow your audience."
+    ],
+    toolsUsed: ["Career Map Planner", "Budgeting Template", "Brand Guide Creator"],
+    deliverables: ["1-Year and 5-Year Career Map", "Artist Financial Plan", "Personal Brand Guide"],
+    icon: BookUser,
+    image: "https://images.unsplash.com/photo-1484925281982-382f303a2f8b?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
+    imageHint: "artist blueprint",
+    modules: artistsCodeModules,
+  },
   {
     id: "paper-trail",
     quarter: 1,
@@ -151,7 +172,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Sales Toolkit", "IndieStore Framework"],
     deliverables: ["Direct Distribution Plan", "Platform Ownership Map"],
     icon: Package,
-    image: "https://images.unsplash.com/photo-1607968545541-c1c099c432b4?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1599050751982-a9f854a80e40?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
     imageHint: "merchandise ecommerce",
     modules: directAccessModules,
   },
@@ -169,7 +190,7 @@ export const courses: Course[] = [
     toolsUsed: ["VNDR Cipher Invite Codes", "ND Radio Backstage Network"],
     deliverables: ["Event Infiltration Strategy", "Industry Pro Contact List"],
     icon: KeyRound,
-    image: "https://images.unsplash.com/photo-1549499331-270836513c72?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?ixlib=rb-4.0.3&q=80&w=600&h=400&fit=crop",
     imageHint: "backstage event",
     modules: theGhostKeyModules,
   },
