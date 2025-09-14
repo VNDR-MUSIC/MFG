@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import ContractAnalysis from "./ContractAnalysis";
+import ContractAnalysisExample from "./ContractAnalysisExample";
 
 export default function ContractAnalyzerPage() {
   return (
@@ -10,11 +11,14 @@ export default function ContractAnalyzerPage() {
           Contract Analyzer
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-          Deconstruct the legalese. Unmask the traps. Paste your contract below, and our AI will dissect it, highlighting predatory clauses and translating complex terms into plain English.
+          Deconstruct the legalese. Unmask the traps. Our AI will dissect your contract, highlighting predatory clauses and translating complex terms into plain English.
         </p>
       </section>
       
-      <ContractAnalysis />
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-12">
+        <ContractAnalysisExample />
+        <ContractAnalysis />
+      </div>
     </div>
   );
 }
