@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "course-paper-trail",
+      "description": "An image representing intellectual property and security.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "copyright security"
+    },
+    {
+      "id": "course-monetize-shadows",
+      "description": "An image representing alternative income streams and royalties.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "money music"
+    },
+    {
+      "id": "course-publishers-gambit",
+      "description": "An image of contracts and legal documents.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "contract document"
+    },
+    {
+      "id": "course-algorithm-override",
+      "description": "An abstract image representing social media algorithms.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "social media"
+    },
+    {
+      "id": "course-streaming-secrets",
+      "description": "An image related to music streaming services.",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "music streaming"
+    },
+    {
+      "id": "course-direct-access",
+      "description": "An image showing direct-to-consumer sales, like merchandise.",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "merchandise ecommerce"
+    },
+    {
+      "id": "course-ghost-key",
+      "description": "An image of a backstage pass or exclusive event.",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "backstage event"
+    },
+    {
+      "id": "course-scam-bible",
+      "description": "An image with a warning or alert sign, representing scams.",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "warning scam"
+    },
+    {
+      "id": "course-negotiators-art",
+      "description": "An image of a negotiation or meeting.",
+      "imageUrl": "https://picsum.photos/seed/109/600/400",
+      "imageHint": "negotiation meeting"
+    },
+    {
+      "id": "course-tour-of-duty",
+      "description": "An image of a tour bus or live concert.",
+      "imageUrl": "https://picsum.photos/seed/110/600/400",
+      "imageHint": "tour bus"
+    },
+    {
+      "id": "course-revenue-hydra",
+      "description": "An image showing multiple branching paths, representing diverse income.",
+      "imageUrl": "https://picsum.photos/seed/111/600/400",
+      "imageHint": "income streams"
+    },
+    {
+      "id": "course-legacy-code",
+      "description": "An image of an archive or vault, representing legacy.",
+      "imageUrl": "https://picsum.photos/seed/112/600/400",
+      "imageHint": "archive vault"
+    }
+  ]
 }

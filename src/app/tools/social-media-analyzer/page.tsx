@@ -1,0 +1,20 @@
+import SocialMediaAnalysis from "./SocialMediaAnalysis";
+import { Badge } from "@/components/ui/badge";
+
+export default function SocialMediaAnalyzerPage() {
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <section className="text-center mb-12">
+        <Badge variant="outline" className="mb-4">AI-POWERED INTEL</Badge>
+        <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-4">
+          Social Media Impact Analyzer
+        </h1>
+        <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+          Before you post, run it through the "Oracle". Our AI analyzes your content against your brand persona to predict its impact, identify risks, and give you the strategic edge.
+        </p>
+      </section>
+      
+      <SocialMediaAnalysis />
+    </div>
+  );
+}
