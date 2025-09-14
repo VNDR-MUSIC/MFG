@@ -9,6 +9,7 @@ import type { Note } from "@/lib/types";
 import NoteForm from './NoteForm';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { courses } from '@/lib/courses';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 export default function NotesPage() {
   const [notes, setNotes] = useState<Note[]>(initialNotes);
@@ -49,77 +50,100 @@ export default function NotesPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <section className="flex justify-between items-center mb-12">
-        <div>
-          <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight mb-2">
-            My Notes
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Your personal space for ideas, strategies, and course takeaways.
-          </p>
-        </div>
-        <Button onClick={handleCreateNew}>
-          <PlusCircle className="mr-2" />
-          Create Note
-        </Button>
-      </section>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {notes.length > 0 ? notes.map(note => (
-          <Card key={note.id} className="border-border/60 flex flex-col">
-            <CardHeader>
-              <CardTitle className="font-headline text-xl flex items-center gap-2">
-                <StickyNote className="w-5 h-5 text-primary" />
-                {note.title}
-              </CardTitle>
-              <CardDescription>
-                For: <span className="font-medium text-foreground">{getCourseTitle(note.courseId)}</span>
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <p className="text-muted-foreground line-clamp-4">{note.content}</p>
-            </CardContent>
-            <div className="p-6 pt-0 mt-auto">
-              <p className="text-xs text-muted-foreground mb-4">
-                Last updated: {format(new Date(note.lastUpdated), "MMM d, yyyy")}
-              </p>
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={() => handleEdit(note)}>
-                  <Edit className="mr-1" /> Edit
-                </Button>
-                 <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="destructive" size="sm">
-                        <Trash2 className="mr-1" /> Delete
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        This action cannot be undone. This will permanently delete your note titled &quot;{note.title}&quot;.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => handleDelete(note.id)}>
-                        Continue
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </div>
-            </div>
-          </Card>
-        )) : (
-          <div className="col-span-full text-center py-16 bg-card rounded-lg border-2 border-dashed">
-            <StickyNote className="mx-auto h-12 w-12 text-muted-foreground" />
-            <h3 className="mt-4 text-lg font-semibold">No notes yet</h3>
-            <p className="mt-1 text-sm text-muted-foreground">Click &quot;Create Note&quot; to get started.</p>
+    <TooltipProvider>
+      <div className="container mx-auto px-4 py-12">
+        <section className="flex justify-between items-center mb-12">
+          <div>
+            <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight mb-2">
+              My Notes
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              Your personal space for ideas, strategies, and course takeaways.
+            </p>
           </div>
-        )}
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button onClick={handleCreateNew}>
+                <PlusCircle className="mr-2" />
+                Create Note
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Create a new note to capture your thoughts.</p>
+            </TooltipContent>
+          </Tooltip>
+        </section>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {notes.length > 0 ? notes.map(note => (
+            <Card key={note.id} className="border-border/60 flex flex-col">
+              <CardHeader>
+                <CardTitle className="font-headline text-xl flex items-center gap-2">
+                  <StickyNote className="w-5 h-5 text-primary" />
+                  {note.title}
+                </CardTitle>
+                <CardDescription>
+                  For: <span className="font-medium text-foreground">{getCourseTitle(note.courseId)}</span>
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-muted-foreground line-clamp-4">{note.content}</p>
+              </CardContent>
+              <div className="p-6 pt-0 mt-auto">
+                <p className="text-xs text-muted-foreground mb-4">
+                  Last updated: {format(new Date(note.lastUpdated), "MMM d, yyyy")}
+                </p>
+                <div className="flex gap-2">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="outline" size="sm" onClick={() => handleEdit(note)}>
+                        <Edit className="mr-1" /> Edit
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Edit this note.</p>
+                    </TooltipContent>
+                  </Tooltip>
+                  <AlertDialog>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="destructive" size="sm">
+                              <Trash2 className="mr-1" /> Delete
+                          </Button>
+                        </AlertDialogTrigger>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Delete this note.</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This action cannot be undone. This will permanently delete your note titled &quot;{note.title}&quot;.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => handleDelete(note.id)}>
+                          Continue
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </div>
+              </div>
+            </Card>
+          )) : (
+            <div className="col-span-full text-center py-16 bg-card rounded-lg border-2 border-dashed">
+              <StickyNote className="mx-auto h-12 w-12 text-muted-foreground" />
+              <h3 className="mt-4 text-lg font-semibold">No notes yet</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Click &quot;Create Note&quot; to get started.</p>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </TooltipProvider>
   );
 }
