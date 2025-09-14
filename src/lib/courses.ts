@@ -14,6 +14,17 @@ import {
 } from "lucide-react";
 import type { Course } from "./types";
 import { publishersGambitModules } from "./course-content/publishers-gambit";
+import { paperTrailModules } from "./course-content/paper-trail";
+import { monetizeTheShadowsModules } from "./course-content/monetize-the-shadows";
+import { algorithmOverrideModules } from "./course-content/algorithm-override";
+import { streamingsDirtySecretsModules } from "./course-content/streamings-dirty-secrets";
+import { directAccessModules } from "./course-content/direct-access";
+import { theGhostKeyModules } from "./course-content/the-ghost-key";
+import { theScamBibleModules } from "./course-content/the-scam-bible";
+import { theNegotiatorsArtModules } from "./course-content/the-negotiators-art";
+import { tourOfDutyModules } from "./course-content/tour-of-duty";
+import { theRevenueHydraModules } from "./course-content/the-revenue-hydra";
+import { legacyCodeModules } from "./course-content/legacy-code";
 
 export const courses: Course[] = [
   {
@@ -32,6 +43,7 @@ export const courses: Course[] = [
     icon: ShieldCheck,
     image: "https://picsum.photos/seed/101/600/400",
     imageHint: "copyright security",
+    modules: paperTrailModules,
   },
   {
     id: "monetize-the-shadows",
@@ -49,6 +61,7 @@ export const courses: Course[] = [
     icon: CircleDollarSign,
     image: "https://picsum.photos/seed/102/600/400",
     imageHint: "money music",
+    modules: monetizeTheShadowsModules,
   },
   {
     id: "the-publishers-gambit",
@@ -84,6 +97,7 @@ export const courses: Course[] = [
     icon: Waypoints,
     image: "https://picsum.photos/seed/104/600/400",
     imageHint: "social media",
+    modules: algorithmOverrideModules,
   },
   {
     id: "streamings-dirty-secrets",
@@ -101,6 +115,7 @@ export const courses: Course[] = [
     icon: Radio,
     image: "https://picsum.photos/seed/105/600/400",
     imageHint: "music streaming",
+    modules: streamingsDirtySecretsModules,
   },
   {
     id: "direct-access",
@@ -118,6 +133,7 @@ export const courses: Course[] = [
     icon: Package,
     image: "https://picsum.photos/seed/106/600/400",
     imageHint: "merchandise ecommerce",
+    modules: directAccessModules,
   },
   {
     id: "the-ghost-key",
@@ -135,6 +151,7 @@ export const courses: Course[] = [
     icon: KeyRound,
     image: "https://picsum.photos/seed/107/600/400",
     imageHint: "backstage event",
+    modules: theGhostKeyModules,
   },
   {
     id: "the-scam-bible",
@@ -152,6 +169,7 @@ export const courses: Course[] = [
     icon: AlertTriangle,
     image: "https://picsum.photos/seed/108/600/400",
     imageHint: "warning scam",
+    modules: theScamBibleModules,
   },
   {
     id: "the-negotiators-art",
@@ -169,6 +187,7 @@ export const courses: Course[] = [
     icon: PenSquare,
     image: "https://picsum.photos/seed/109/600/400",
     imageHint: "negotiation meeting",
+    modules: theNegotiatorsArtModules,
   },
   {
     id: "tour-of-duty",
@@ -186,6 +205,7 @@ export const courses: Course[] = [
     icon: Truck,
     image: "https://picsum.photos/seed/110/600/400",
     imageHint: "tour bus",
+    modules: tourOfDutyModules,
   },
   {
     id: "the-revenue-hydra",
@@ -203,6 +223,7 @@ export const courses: Course[] = [
     icon: Network,
     image: "https://picsum.photos/seed/111/600/400",
     imageHint: "income streams",
+    modules: theRevenueHydraModules,
   },
   {
     id: "legacy-code",
@@ -220,5 +241,6 @@ export const courses: Course[] = [
     icon: Archive,
     image: "https://picsum.photos/seed/112/600/400",
     imageHint: "archive vault",
+    modules: legacyCodeModules,
   },
 ];
