@@ -5,7 +5,7 @@ export default function ContractAnalyzerPage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <section className="text-center mb-12">
-        <Badge variant="outline" className="mb-4">AI-POWERED INTEL</Badge>
+        <Badge variant="accent" className="mb-4">AI-POWERED INTEL</Badge>
         <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-4">
           Contract Analyzer
         </h1>

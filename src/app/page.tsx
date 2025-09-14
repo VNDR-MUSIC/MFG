@@ -56,7 +56,7 @@ export default function Home() {
         return (
           <section key={quarter} id={`quarter-${quarter}`} className="mb-20 scroll-mt-20">
             <div className="mb-10 text-center">
-              <Badge variant="outline" className="text-sm mb-4">Year-Long Operation: Deconstructing the Machine</Badge>
+              <Badge variant="accent" className="text-sm mb-4">Year-Long Operation: Deconstructing the Machine</Badge>
               <h2 className="text-3xl md:text-4xl font-headline font-bold mb-2">{quarterInfo.title}</h2>
               <p className="text-md md:text-lg text-muted-foreground max-w-2xl mx-auto">{quarterInfo.objective}</p>
             </div>

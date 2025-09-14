@@ -30,7 +30,7 @@ export default function BlockchainPage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <section className="text-center mb-16">
-        <Badge variant="outline" className="mb-4">KNOWLEDGE IS POWER</Badge>
+        <Badge variant="accent" className="mb-4">KNOWLEDGE IS POWER</Badge>
         <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-4">
           Crypto & Blockchain, Demystified
         </h1>
