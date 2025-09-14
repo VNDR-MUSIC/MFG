@@ -11,6 +11,7 @@ import {
   Truck,
   Network,
   Archive,
+  Link as LinkIcon,
 } from "lucide-react";
 import type { Course } from "./types";
 import { publishersGambitModules } from "./course-content/publishers-gambit";
@@ -25,6 +26,7 @@ import { theNegotiatorsArtModules } from "./course-content/the-negotiators-art";
 import { tourOfDutyModules } from "./course-content/tour-of-duty";
 import { theRevenueHydraModules } from "./course-content/the-revenue-hydra";
 import { legacyCodeModules } from "./course-content/legacy-code";
+import { blockchainBanditModules } from "./course-content/blockchain-bandit";
 
 export const courses: Course[] = [
   {
@@ -62,6 +64,24 @@ export const courses: Course[] = [
     image: "https://picsum.photos/seed/102/600/400",
     imageHint: "money music",
     modules: monetizeTheShadowsModules,
+  },
+   {
+    id: "blockchain-bandit",
+    quarter: 1,
+    title: "Operation: Blockchain Bandit",
+    duration: "2 weeks",
+    purpose: "Demystify crypto and blockchain to reclaim ownership and create new revenue streams.",
+    keyLearnings: [
+      "Understand what blockchain is in simple terms for artists.",
+      "Learn how Web3 tokens can be used for community building.",
+      "Explore real-world use cases for NFTs, DAOs, and smart contracts in music.",
+    ],
+    toolsUsed: ["VSD Token Wallet", "NFT Minting Starter Kit"],
+    deliverables: ["Personal Web3 Strategy", "Beginner's Guide to Crypto for Musicians"],
+    icon: LinkIcon,
+    image: "https://picsum.photos/seed/113/600/400",
+    imageHint: "blockchain crypto",
+    modules: blockchainBanditModules,
   },
   {
     id: "the-publishers-gambit",

@@ -71,6 +71,12 @@
       "description": "An image of an archive or vault, representing legacy.",
       "imageUrl": "https://picsum.photos/seed/112/600/400",
       "imageHint": "archive vault"
+    },
+    {
+      "id": "course-blockchain-bandit",
+      "description": "An image representing blockchain or cryptocurrency.",
+      "imageUrl": "https://picsum.photos/seed/113/600/400",
+      "imageHint": "blockchain crypto"
     }
   ]
 }
