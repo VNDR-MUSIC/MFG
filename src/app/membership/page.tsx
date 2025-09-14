@@ -33,47 +33,51 @@ export default function MembershipPage() {
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        <Card className="flex flex-col border-border/60 hover:border-primary/50 transition-all duration-300">
-          <CardHeader className="text-center">
-            <CardTitle className="text-3xl font-headline">Annual</CardTitle>
-            <CardDescription className="text-lg">The 12-Month Campaign</CardDescription>
-            <p className="text-4xl font-bold font-headline mt-4 text-primary">$999<span className="text-lg font-normal text-muted-foreground">/year</span></p>
-          </CardHeader>
-          <CardContent className="flex-grow">
-            <ul className="space-y-3">
-              {annualPerks.map((perk, index) => (
-                <li key={index} className="flex items-start">
-                  <Check className="w-5 h-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
-                  <span className="text-muted-foreground">{perk}</span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-          <CardFooter>
-            <Button className="w-full" size="lg">Enroll Annually</Button>
-          </CardFooter>
-        </Card>
+        <div className="animated-gradient-border">
+          <Card className="flex flex-col h-full">
+            <CardHeader className="text-center">
+              <CardTitle className="text-3xl font-headline">Annual</CardTitle>
+              <CardDescription className="text-lg">The 12-Month Campaign</CardDescription>
+              <p className="text-4xl font-bold font-headline mt-4 text-primary">$999<span className="text-lg font-normal text-muted-foreground">/year</span></p>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <ul className="space-y-3">
+                {annualPerks.map((perk, index) => (
+                  <li key={index} className="flex items-start">
+                    <Check className="w-5 h-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+                    <span className="text-muted-foreground">{perk}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full" size="lg">Enroll Annually</Button>
+            </CardFooter>
+          </Card>
+        </div>
 
-        <Card className="flex flex-col border-accent/80 ring-2 ring-accent/60 shadow-lg shadow-accent/10 transition-all duration-300">
-           <CardHeader className="text-center">
-            <CardTitle className="text-3xl font-headline">Biannual</CardTitle>
-            <CardDescription className="text-lg">The 2-Year Siege</CardDescription>
-            <p className="text-4xl font-bold font-headline mt-4 text-accent">$1799<span className="text-lg font-normal text-muted-foreground">/two years</span></p>
-          </CardHeader>
-          <CardContent className="flex-grow">
-            <ul className="space-y-3">
-              {biannualPerks.map((perk, index) => (
-                <li key={index} className="flex items-start">
-                  <Check className="w-5 h-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
-                  <span>{perk}</span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-          <CardFooter>
-            <Button className="w-full" size="lg" variant="accent">Enroll for the Long Haul</Button>
-          </CardFooter>
-        </Card>
+        <div className="animated-gradient-border">
+          <Card className="flex flex-col h-full">
+            <CardHeader className="text-center">
+              <CardTitle className="text-3xl font-headline">Biannual</CardTitle>
+              <CardDescription className="text-lg">The 2-Year Siege</CardDescription>
+              <p className="text-4xl font-bold font-headline mt-4 text-accent">$1799<span className="text-lg font-normal text-muted-foreground">/two years</span></p>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              <ul className="space-y-3">
+                {biannualPerks.map((perk, index) => (
+                  <li key={index} className="flex items-start">
+                    <Check className="w-5 h-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+                    <span>{perk}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full" size="lg" variant="premium">Enroll for the Long Haul</Button>
+            </CardFooter>
+          </Card>
+        </div>
       </div>
     </div>
   );

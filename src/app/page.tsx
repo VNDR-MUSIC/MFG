@@ -42,8 +42,8 @@ export default function Home() {
           Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to conquer the music business.
         </p>
         <div className="mt-8 flex justify-center gap-4">
-            <Button size="lg" asChild>
-                <Link href="/membership">Enroll Now <ArrowRight className="ml-2" /></Link>
+            <Button size="lg" variant="premium" asChild>
+                <Link href="/membership">Enroll Now <ArrowRight /></Link>
             </Button>
             <Button size="lg" variant="outline">
                 <Link href="#quarter-1">Explore Curriculum</Link>
@@ -62,41 +62,43 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {quarterCourses.map((course) => (
-                <Card key={course.id} className="bg-card/80 backdrop-blur-sm border-border/60 hover:border-primary/50 transition-all duration-300 flex flex-col group overflow-hidden">
-                  <CardHeader className="relative p-0">
-                    <Image
-                      src={course.image}
-                      alt={course.title}
-                      width={600}
-                      height={400}
-                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                      data-ai-hint={course.imageHint}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                    <div className="absolute bottom-0 left-0 p-4">
-                      <div className="flex items-center gap-3">
-                        <div className="bg-primary/20 border border-primary/50 rounded-lg p-2">
-                           <course.icon className="w-6 h-6 text-primary" />
-                        </div>
-                        <div>
-                          <Badge variant="secondary" className="mb-1">{course.duration}</Badge>
-                          <CardTitle className="text-xl font-headline text-primary-foreground">{course.title}</CardTitle>
+                <div key={course.id} className="animated-gradient-border group">
+                  <Card className="bg-card/80 backdrop-blur-sm h-full flex flex-col overflow-hidden">
+                    <CardHeader className="relative p-0">
+                      <Image
+                        src={course.image}
+                        alt={course.title}
+                        width={600}
+                        height={400}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                        data-ai-hint={course.imageHint}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                      <div className="absolute bottom-0 left-0 p-4">
+                        <div className="flex items-center gap-3">
+                          <div className="bg-primary/20 border border-primary/50 rounded-lg p-2">
+                            <course.icon className="w-6 h-6 text-primary" />
+                          </div>
+                          <div>
+                            <Badge variant="secondary" className="mb-1">{course.duration}</Badge>
+                            <CardTitle className="text-xl font-headline text-primary-foreground">{course.title}</CardTitle>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-6 flex-grow flex flex-col">
-                    <CardDescription className="mb-4 flex-grow">{course.purpose}</CardDescription>
-                    <div className="space-y-2 text-sm">
-                      {course.keyLearnings.slice(0, 2).map((learning, i) => (
-                        <div key={i} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 mt-0.5 text-accent flex-shrink-0" />
-                          <span className="text-muted-foreground">{learning}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardHeader>
+                    <CardContent className="p-6 flex-grow flex flex-col">
+                      <CardDescription className="mb-4 flex-grow">{course.purpose}</CardDescription>
+                      <div className="space-y-2 text-sm">
+                        {course.keyLearnings.slice(0, 2).map((learning, i) => (
+                          <div key={i} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-4 h-4 mt-0.5 text-accent flex-shrink-0" />
+                            <span className="text-muted-foreground">{learning}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
               ))}
             </div>
           </section>
