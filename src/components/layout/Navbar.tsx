@@ -132,6 +132,20 @@ export function Navbar() {
     setIsMounted(true);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (userRole === 'admin' && event.shiftKey && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a') {
+        event.preventDefault();
+        router.push('/dashboard/admin');
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [userRole, router]);
+
   const handleLogout = async () => {
     setIsMobileMenuOpen(false);
     try {
