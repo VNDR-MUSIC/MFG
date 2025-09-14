@@ -170,7 +170,14 @@ export default function ArtistDashboardPage() {
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-xs font-medium">Account</CardTitle>
-                    <UserCircle className="h-4 w-4 text-muted-foreground" />
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <UserCircle className="h-4 w-4 text-muted-foreground cursor-help" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>This is your artist display name. Click below to edit your profile.</p>
+                        </TooltipContent>
+                    </Tooltip>
                 </CardHeader>
                 <CardContent>
                     <div className="text-xl font-bold truncate" title={userName}>{userName}</div>
@@ -180,7 +187,14 @@ export default function ArtistDashboardPage() {
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-xs font-medium">Total Submissions</CardTitle>
-                    <ListMusic className="h-4 w-4 text-muted-foreground" />
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <ListMusic className="h-4 w-4 text-muted-foreground cursor-help" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>The total number of songs you have submitted for feedback.</p>
+                        </TooltipContent>
+                    </Tooltip>
                 </CardHeader>
                 <CardContent>
                     <div className="text-xl font-bold">{songs.length}</div>
@@ -190,7 +204,14 @@ export default function ArtistDashboardPage() {
              <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-xs font-medium">Listening Parties</CardTitle>
-                    <PartyPopper className="h-4 w-4 text-muted-foreground" />
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <PartyPopper className="h-4 w-4 text-muted-foreground cursor-help" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>The total number of live listening events you have created.</p>
+                        </TooltipContent>
+                    </Tooltip>
                 </CardHeader>
                 <CardContent>
                      <div className="text-xl font-bold">{parties.length}</div>
@@ -204,7 +225,14 @@ export default function ArtistDashboardPage() {
             <Card className="bg-card">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-xs font-medium">Feedback Received</CardTitle>
-                    <MessageSquare className="h-4 w-4 text-muted-foreground" />
+                     <Tooltip>
+                        <TooltipTrigger asChild>
+                            <MessageSquare className="h-4 w-4 text-muted-foreground cursor-help" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>The total number of individual feedback comments received across all your songs.</p>
+                        </TooltipContent>
+                    </Tooltip>
                 </CardHeader>
                 <CardContent>
                     <div className="text-xl font-bold">{songs.reduce((acc, song) => acc + (song.feedbackCount || 0), 0)}</div>

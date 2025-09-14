@@ -135,6 +135,18 @@ export default function ArtistSongFeedbackPage() {
     { name: '4 Stars', count: feedbacks.filter(f => Math.floor(f.overallRating) === 4).length },
     { name: '5 Stars', count: feedbacks.filter(f => Math.floor(f.overallRating) === 5).length },
   ];
+  
+  const isSummaryDisabled = isGeneratingSummary || feedbacks.length < 5 || (song?.tier !== 'premium-review' && song?.tier !== 'ar-special');
+  
+  const getDisabledTooltipMessage = () => {
+    if (feedbacks.length < 5) {
+      return "Requires at least 5 feedback entries to generate a meaningful summary.";
+    }
+    if (song?.tier !== 'premium-review' && song?.tier !== 'ar-special') {
+      return "This feature is only available for 'Premium Review' or 'A&R Special' tiers.";
+    }
+    return "";
+  }
 
   if (authLoading || isLoading) {
     return (
@@ -221,7 +233,7 @@ export default function ArtistSongFeedbackPage() {
                  <Card className="bg-card shadow-xl">
                     <CardHeader>
                         <CardTitle className="font-headline text-xl flex items-center gap-2"><Sparkles className="text-accent"/>AI-Powered Analysis</CardTitle>
-                        <CardDescription>Click to generate a summary of all feedback. Requires 'Premium Review' tier or higher.</CardDescription>
+                        <CardDescription>Click to generate a summary of all feedback. Requires 'Premium Review' tier or higher and at least 5 feedback entries.</CardDescription>
                     </CardHeader>
                     <CardContent>
                        {aiSummary ? (
@@ -264,23 +276,34 @@ export default function ArtistSongFeedbackPage() {
                                <Info className="h-4 w-4" />
                                <AlertTitle>{summaryError ? 'Error' : 'Ready to Analyze'}</AlertTitle>
                                <AlertDescription>
-                                   {summaryError ? summaryError : "Once you have feedback, generate an AI summary to get key insights."}
+                                   {summaryError ? summaryError : "Once you have at least 5 reviews, generate an AI summary to get key insights."}
                                </AlertDescription>
                            </Alert>
                        )}
                     </CardContent>
                     <CardFooter>
-                        <Button 
-                            onClick={handleGenerateSummary} 
-                            disabled={isGeneratingSummary || feedbacks.length === 0 || (song.tier !== 'premium-review' && song.tier !== 'ar-special')}
-                            className="w-full"
-                        >
-                            {isGeneratingSummary ? (
-                                <><Loader2 className="mr-2 h-4 w-4 animate-spin"/> Generating...</>
-                            ) : (
-                                <><Sparkles className="mr-2 h-4 w-4"/> Generate AI Summary</>
+                         <Tooltip>
+                            <TooltipTrigger asChild>
+                                <div className="w-full">
+                                    <Button 
+                                        onClick={handleGenerateSummary} 
+                                        disabled={isSummaryDisabled}
+                                        className="w-full"
+                                    >
+                                        {isGeneratingSummary ? (
+                                            <><Loader2 className="mr-2 h-4 w-4 animate-spin"/> Generating...</>
+                                        ) : (
+                                            <><Sparkles className="mr-2 h-4 w-4"/> Generate AI Summary</>
+                                        )}
+                                    </Button>
+                                </div>
+                            </TooltipTrigger>
+                            {isSummaryDisabled && !isGeneratingSummary && (
+                                <TooltipContent>
+                                    <p>{getDisabledTooltipMessage()}</p>
+                                </TooltipContent>
                             )}
-                        </Button>
+                        </Tooltip>
                     </CardFooter>
                  </Card>
             </div>

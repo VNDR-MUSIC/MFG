@@ -185,7 +185,7 @@ export default function CreateListeningPartyPage() {
                                              <Info className="h-4 w-4 text-accent cursor-help" />
                                         </TooltipTrigger>
                                         <TooltipContent>
-                                            <p className="max-w-xs text-sm">The platform fee covers hosting, streaming, and support for your event.</p>
+                                            <p className="max-w-xs text-sm">The platform fee covers hosting, streaming, support, and payment processing for your event.</p>
                                         </TooltipContent>
                                     </Tooltip>
                                     <AlertTitle>How It Works</AlertTitle>
