@@ -10,7 +10,6 @@ export const monetizeTheShadowsModules: Module[] = [
         id: "lesson-1-1",
         title: "Hunting for Placements: Using IVTV Sync Finder",
         content: "Learn how to use intelligence tools to find indie films, games, and web series that are actively looking for music. We'll teach you how to identify the right contacts and what they're looking for.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

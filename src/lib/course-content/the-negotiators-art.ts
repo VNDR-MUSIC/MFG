@@ -10,7 +10,6 @@ export const theNegotiatorsArtModules: Module[] = [
         id: "lesson-1-1",
         title: "What is Leverage? (It's Not What You Think)",
         content: "Leverage isn't about having a hit song. It's about having options. This lesson redefines leverage for the indie artist and shows you how to build it from day one.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

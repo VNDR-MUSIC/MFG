@@ -10,7 +10,6 @@ export const theRevenueHydraModules: Module[] = [
         id: "lesson-1-1",
         title: "What Do You Know? Identifying Your 'Secret Sauce'",
         content: "Every artist has a unique skill. Are you a master of melody? A social media genius? A wiz at home recording? This lesson helps you identify the knowledge you can sell.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

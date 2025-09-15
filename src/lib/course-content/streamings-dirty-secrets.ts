@@ -10,7 +10,6 @@ export const streamingsDirtySecretsModules: Module[] = [
         id: "lesson-1-1",
         title: "Decoding the Royalty Pool",
         content: "A detailed breakdown of how Spotify and Apple Music calculate royalties. Understand the pro-rata system and why your per-stream rate is constantly changing.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

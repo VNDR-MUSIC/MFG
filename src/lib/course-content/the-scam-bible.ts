@@ -10,7 +10,6 @@ export const theScamBibleModules: Module[] = [
         id: "lesson-1-1",
         title: "The Playlist Lie: Pay-for-Placement Schemes",
         content: "A deep dive into the world of fraudulent playlists. Learn how to spot bot-driven streams, identify scam playlisters, and understand why these services do more harm than good.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

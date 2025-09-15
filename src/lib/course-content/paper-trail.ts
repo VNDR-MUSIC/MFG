@@ -10,7 +10,6 @@ export const paperTrailModules: Module[] = [
         id: "lesson-1-1",
         title: "The 'Poor Man's Copyright' 2.0: Digital Timestamps",
         content: "Forget mailing CDs to yourself. Learn how to create verifiable, third-party digital timestamps for your project files, lyrics, and demos. We'll cover services and techniques that hold up.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

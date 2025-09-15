@@ -10,7 +10,6 @@ export const theGhostKeyModules: Module[] = [
         id: "lesson-1-1",
         title: "Digital Eavesdropping: Using Social Listening",
         content: "Monitor the conversations of A&Rs, managers, and music supervisors. Learn to use tools to track industry chatter and identify opportunities before they're announced.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

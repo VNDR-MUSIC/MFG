@@ -10,7 +10,6 @@ export const algorithmOverrideModules: Module[] = [
         id: "lesson-1-1",
         title: "The Feed is a Battlefield: Know Your Enemy",
         content: "A breakdown of the core metrics that drive each platform's algorithm: watch time, engagement velocity, session duration, and more. Learn to think like the machine.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

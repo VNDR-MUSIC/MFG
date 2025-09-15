@@ -10,7 +10,6 @@ export const legacyCodeModules: Module[] = [
         id: "lesson-1-1",
         title: "Catalog Valuation 101",
         content: "Learn the basic formulas the industry uses to value a music catalog. Understand concepts like multiples, royalty streams, and future earnings potential.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

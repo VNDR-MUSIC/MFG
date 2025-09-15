@@ -10,7 +10,6 @@ export const publishersGambitModules: Module[] = [
         id: "lesson-1-1",
         title: "What is Music Publishing and Why Should You Care?",
         content: "A deep dive into the world of music publishing. Learn the difference between a master recording and a composition, and why owning your publishing is non-negotiable for long-term success.",
-        videoUrl: "https://www.youtube.com/embed/oV-dy914JmE",
       },
       {
         id: "lesson-1-2",
@@ -73,7 +72,6 @@ export const publishersGambitModules: Module[] = [
             id: "lesson-2-1",
             title: "Types of Publishing Deals: Full, Co-Pub, and Admin",
             content: "Explore the most common types of publishing deals. We'll break down what each one means for your ownership, control, and income.",
-            videoUrl: "https://www.youtube.com/embed/J412h3f7tA0",
         },
         {
             id: "lesson-2-2",

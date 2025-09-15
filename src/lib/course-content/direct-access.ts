@@ -10,7 +10,6 @@ export const directAccessModules: Module[] = [
         id: "lesson-1-1",
         title: "Why D2C is Non-Negotiable",
         content: "An essential lesson on the importance of owning your audience and data. We'll break down the fees you're losing to distributors and platforms and show you the path to true ownership.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

@@ -11,7 +11,6 @@ export const tourOfDutyModules: Module[] = [
         id: "lesson-1-1",
         title: "The Tour is a Business, Not a Party",
         content: "A complete mindset shift. This lesson teaches you how to create a detailed P&L (Profit & Loss) statement for your tour before you even book a single venue.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",

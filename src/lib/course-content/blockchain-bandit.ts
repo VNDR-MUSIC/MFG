@@ -10,7 +10,6 @@ export const blockchainBanditModules: Module[] = [
         id: "lesson-1-1",
         title: "What is a Blockchain? (The Unchangeable Receipt)",
         content: "Think of it as a public, digital receipt book that's copied across thousands of computers. Once a transaction is recorded, it's permanent and can't be altered. This creates trust without needing a middleman like a bank or a label.",
-        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
       },
       {
         id: "lesson-1-2",
