@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { LogOut, Menu, User } from 'lucide-react';
+import { LogOut, Menu, User, Shield } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -26,6 +26,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { ADMIN_EMAILS } from '@/lib/admins';
 
 
 const navLinks = [
@@ -49,14 +50,13 @@ const allNavLinks = [
 
 const Logo = () => (
     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path fillRule="evenodd" clipRule="evenodd" d="M20 36.6667C29.2048 36.6667 36.6667 29.2048 36.6667 20C36.6667 10.7953 29.2048 3.33334 20 3.33334C10.7953 3.33334 3.33333 10.7953 3.33333 20C3.33333 29.2048 10.7953 36.6667 20 36.6667ZM20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40Z" fill="url(#paint0_radial_1_120)"/>
-        <path d="M19.9992 27.5C18.7061 27.5 17.5 26.9692 17.5 25.8333V20.8333H12.5C11.5833 20.8333 11.25 20.0308 11.25 19.1667C11.25 18.3025 11.25 15 11.25 15H28.75C28.75 15 28.75 18.3025 28.75 19.1667C28.75 20.0308 28.4167 20.8333 27.5 20.8333H22.5V25.8333C22.5 26.9692 21.2939 27.5 19.9992 27.5Z" fill="hsl(var(--primary))"/>
-        <path d="M28.75 15H31.25V10.8333C31.25 10.8333 25 10 20 10C15 10 8.75 10.8333 8.75 10.8333V15H11.25V12.5C11.25 12.5 15 11.6667 20 11.6667C25 11.6667 28.75 12.5 28.75 12.5V15Z" fill="hsl(var(--primary))"/>
+        <path fillRule="evenodd" clipRule="evenodd" d="M20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40ZM19.5 29L34 21.5V14.5L19.5 22L5 14.5V21.5L19.5 29Z" fill="url(#paint0_linear_1_2)"/>
+        <path d="M5 14.5L19.5 7L34 14.5L19.5 22L5 14.5Z" fill="hsl(var(--primary))"/>
         <defs>
-            <radialGradient id="paint0_radial_1_120" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 20) rotate(90) scale(20)">
-            <stop stopColor="hsl(var(--accent))"/>
-            <stop offset="1" stopColor="hsl(var(--accent) / 0.5)"/>
-            </radialGradient>
+            <linearGradient id="paint0_linear_1_2" x1="20" y1="14" x2="20" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stopColor="hsl(var(--accent))"/>
+                <stop offset="1" stopColor="hsl(var(--accent))" stopOpacity="0.5"/>
+            </linearGradient>
         </defs>
     </svg>
 )
@@ -76,6 +76,8 @@ export function Header() {
     if (!email) return '..';
     return email.substring(0, 2).toUpperCase();
   };
+
+  const isUserAdmin = user && ADMIN_EMAILS.includes(user.email || '');
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -127,6 +129,12 @@ export function Header() {
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
+                {isUserAdmin && (
+                  <DropdownMenuItem onClick={() => router.push('/admin')}>
+                    <Shield className="mr-2 h-4 w-4" />
+                    <span>Admin Panel</span>
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Log out</span>
@@ -170,6 +178,20 @@ export function Header() {
                       </Link>
                     </SheetClose>
                   ))}
+                  {isUserAdmin && (
+                     <SheetClose asChild>
+                      <Link
+                        href='/admin'
+                        className={cn(
+                          'text-lg transition-colors hover:text-primary',
+                           pathname.startsWith('/admin') ? 'text-primary font-semibold' : 'text-muted-foreground'
+                        )}
+                        onClick={() => setSheetOpen(false)}
+                      >
+                        Admin Panel
+                      </Link>
+                    </SheetClose>
+                  )}
                 </div>
                 <div className="mt-auto pt-6">
                     {user ? (
