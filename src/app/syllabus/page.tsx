@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, ClipboardList, Milestone, Target, BrainCircuit, Mic, FileVideo, Dna, Briefcase, Gem } from "lucide-react";
+import { Check, ClipboardList, Milestone, Target, BrainCircuit, Mic, FileVideo, Dna, Briefcase, Gem, FileText, Waypoints } from "lucide-react";
 
 const quarters = [
     {
