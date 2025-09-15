@@ -44,28 +44,28 @@ const Logo = () => (
         <path d="M90.395 105.74L90.395 107.24C85.535 107.24 81.695 111.08 81.695 115.94L81.695 125.72C81.695 127.35 80.975 128.84 79.735 129.9L79.735 129.9C74.695 134.1 68.165 136.22 61.46 135.92L61.46 135.92C59.645 135.81 57.92 135.41 56.345 134.75L56.345 134.75" fill="#FF008A"/>
         <defs>
             <linearGradient id="paint0_linear_1_2" x1="89.5" y1="34" x2="89.5" y2="93.7121" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#2D2D2D"/>
-                <stop offset="1" stop-color="#141414"/>
+                <stop stopColor="#2D2D2D"/>
+                <stop offset="1" stopColor="#141414"/>
             </linearGradient>
             <linearGradient id="paint1_linear_1_2" x1="67.6135" y1="45.94" x2="67.6135" y2="101.408" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#212121"/>
-                <stop offset="1" stop-color="#141414"/>
+                <stop stopColor="#212121"/>
+                <stop offset="1" stopColor="#141414"/>
             </linearGradient>
             <linearGradient id="paint2_linear_1_2" x1="111.386" y1="45.94" x2="111.386" y2="101.408" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#212121"/>
-                <stop offset="1" stop-color="#141414"/>
+                <stop stopColor="#212121"/>
+                <stop offset="1" stopColor="#141414"/>
             </linearGradient>
             <linearGradient id="paint3_linear_1_2" x1="31.604" y1="85.174" x2="44.18" y2="85.174" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#F2A23A"/>
-                <stop offset="1" stop-color="#F5B43C"/>
+                <stop stopColor="#F2A23A"/>
+                <stop offset="1" stopColor="#F5B43C"/>
             </linearGradient>
             <linearGradient id="paint4_linear_1_2" x1="31.604" y1="83.57" x2="37.892" y2="83.57" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#E28D38"/>
-                <stop offset="1" stop-color="#E59939"/>
+                <stop stopColor="#E28D38"/>
+                <stop offset="1" stopColor="#E59939"/>
             </linearGradient>
             <linearGradient id="paint5_linear_1_2" x1="21.301" y1="85.08" x2="21.301" y2="101.892" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#F5B53C"/>
-                <stop offset="1" stop-color="#F2A33A"/>
+                <stop stopColor="#F5B53C"/>
+                <stop offset="1" stopColor="#F2A33A"/>
             </linearGradient>
         </defs>
     </svg>
