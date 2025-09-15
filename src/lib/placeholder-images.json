@@ -89,6 +89,78 @@
       "description": "Artist performing on stage for the hero section.",
       "imageUrl": "https://picsum.photos/seed/concertstage/1920/1080",
       "imageHint": "artist stage"
+    },
+    {
+      "id": "syllabus-discipline",
+      "description": "Image for discipline month.",
+      "imageUrl": "https://picsum.photos/seed/discipline/1920/1080",
+      "imageHint": "artist working"
+    },
+    {
+      "id": "syllabus-mindset",
+      "description": "Image for mindset month.",
+      "imageUrl": "https://picsum.photos/seed/mindset/1920/1080",
+      "imageHint": "focused artist"
+    },
+    {
+      "id": "syllabus-communication",
+      "description": "Image for communication month.",
+      "imageUrl": "https://picsum.photos/seed/microphone/1920/1080",
+      "imageHint": "microphone recording"
+    },
+    {
+      "id": "syllabus-financial",
+      "description": "Image for financial month.",
+      "imageUrl": "https://picsum.photos/seed/money/1920/1080",
+      "imageHint": "money cash"
+    },
+    {
+      "id": "syllabus-branding",
+      "description": "Image for branding month.",
+      "imageUrl": "https://picsum.photos/seed/branding/1920/1080",
+      "imageHint": "brand design"
+    },
+    {
+      "id": "syllabus-digital",
+      "description": "Image for digital mastery month.",
+      "imageUrl": "https://picsum.photos/seed/digitalmastery/1920/1080",
+      "imageHint": "social media"
+    },
+    {
+      "id": "syllabus-creativity",
+      "description": "Image for creativity month.",
+      "imageUrl": "https://picsum.photos/seed/creativity/1920/1080",
+      "imageHint": "artist painting"
+    },
+    {
+      "id": "syllabus-health",
+      "description": "Image for health month.",
+      "imageUrl": "https://picsum.photos/seed/health/1920/1080",
+      "imageHint": "healthy lifestyle"
+    },
+    {
+      "id": "syllabus-culture",
+      "description": "Image for culture month.",
+      "imageUrl": "https://picsum.photos/seed/culture/1920/1080",
+      "imageHint": "diverse people"
+    },
+    {
+      "id": "syllabus-learning",
+      "description": "Image for learning month.",
+      "imageUrl": "https://picsum.photos/seed/learning/1920/1080",
+      "imageHint": "person reading"
+    },
+    {
+      "id": "syllabus-expansion",
+      "description": "Image for expansion month.",
+      "imageUrl": "https://picsum.photos/seed/business/1920/1080",
+      "imageHint": "business meeting"
+    },
+    {
+      "id": "syllabus-legacy",
+      "description": "Image for legacy month.",
+      "imageUrl": "https://picsum.photos/seed/legacy/1920/1080",
+      "imageHint": "old book"
     }
   ]
 }
