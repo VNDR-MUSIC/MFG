@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check } from "lucide-react";
+import Link from "next/link";
 
 const annualPerks = [
   "Access to the 12-Month Success Syllabus",
@@ -52,7 +53,9 @@ export default function MembershipPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg">Enroll Annually</Button>
+              <Button className="w-full" size="lg" asChild>
+                <Link href="/login">Enroll Annually</Link>
+              </Button>
             </CardFooter>
           </Card>
         </div>
@@ -75,7 +78,9 @@ export default function MembershipPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg">Enroll for the Long Haul</Button>
+              <Button className="w-full" size="lg" asChild>
+                <Link href="/login">Enroll for the Long Haul</Link>
+              </Button>
             </CardFooter>
           </Card>
         </div>

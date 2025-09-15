@@ -1,6 +1,8 @@
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, ClipboardList, Milestone, Target, BrainCircuit, Mic, FileVideo, Dna, Briefcase, Gem, FileText, Waypoints } from "lucide-react";
+import { Check, ClipboardList, Milestone, Target, BrainCircuit, Mic, FileVideo, Dna, Briefcase, Gem, FileText, Waypoints, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const quarters = [
     {
@@ -285,6 +287,20 @@ export default function SyllabusPage() {
                     <div className="bg-card p-4 rounded-lg flex items-center gap-3"><Check className="text-accent"/> A full business pitch deck</div>
                     <div className="bg-card p-4 rounded-lg flex items-center gap-3"><Check className="text-accent"/> A 10-year career strategy</div>
                 </div>
+            </section>
+            
+            <section className="mt-20 text-center bg-card border rounded-lg p-10 max-w-4xl mx-auto">
+                 <h2 className="text-3xl md:text-4xl font-headline font-bold tracking-tight mb-4">
+                    Ready to Build Your Empire?
+                </h2>
+                <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+                    You've seen the blueprint. Now it's time to take action. Enroll now and start your journey from artist to industry powerhouse.
+                </p>
+                <Button asChild size="lg">
+                    <Link href="/membership">
+                        Join the Uprising <ArrowRight className="ml-2" />
+                    </Link>
+                </Button>
             </section>
         </div>
     );

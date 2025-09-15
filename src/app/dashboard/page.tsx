@@ -55,29 +55,29 @@ export default function DashboardPage() {
               <Card className="border-border/60">
                   <CardHeader>
                       <CardTitle className="font-headline text-2xl">Achievements</CardTitle>
-                      <CardDescription>Badges you've earned.</CardDescription>
+                      <CardDescription>Badges you&apos;ve earned.</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4 text-center text-muted-foreground py-12">
                      <p>Your achievements will be displayed here as you earn them.</p>
                   </CardContent>
               </Card>
 
-              <Card className="border-border/60 bg-gradient-to-br from-primary/5 to-transparent">
+              <Card className="border-border/60 bg-gradient-to-br from-primary/10 to-transparent">
                   <CardHeader>
-                      <CardTitle className="font-headline text-2xl">Explore New Courses</CardTitle>
-                      <CardDescription>Expand your arsenal with new knowledge.</CardDescription>
+                      <CardTitle className="font-headline text-2xl">Ready to Begin?</CardTitle>
+                      <CardDescription>Join the university and unlock your potential.</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <Button asChild>
-                            <Link href="/curriculum">
-                                View Full Curriculum <ArrowRight className="ml-2" />
+                        <Button asChild size="lg">
+                            <Link href="/membership">
+                                Enroll Now <ArrowRight className="ml-2" />
                             </Link>
                         </Button>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>See all available courses in the curriculum.</p>
+                        <p>View membership options and join today.</p>
                       </TooltipContent>
                     </Tooltip>
                   </CardContent>

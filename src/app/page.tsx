@@ -43,7 +43,7 @@ export default function Home() {
         </p>
         <div className="mt-8 flex justify-center gap-4">
             <Button size="lg" asChild>
-                <Link href="/membership">Enroll Now <ArrowRight /></Link>
+                <Link href="/membership">Enroll Now <ArrowRight className="ml-2" /></Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
                 <Link href="/curriculum">Explore Curriculum</Link>
