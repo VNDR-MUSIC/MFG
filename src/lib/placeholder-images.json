@@ -3,88 +3,86 @@
     {
       "id": "course-artists-code",
       "description": "An image representing an artist's blueprint or plan.",
-      "imageUrl": "https://picsum.photos/seed/artists-code/600/400",
-      "imageHint": "artist blueprint"
+      "imageUrl": "https://picsum.photos/seed/artist-desk/600/400",
+      "imageHint": "artist desk"
     },
     {
       "id": "course-paper-trail",
       "description": "An image representing intellectual property and security.",
-      "imageUrl": "https://picsum.photos/seed/paper-trail/600/400",
-      "imageHint": "copyright security"
+      "imageUrl": "https://picsum.photos/seed/legal-document/600/400",
+      "imageHint": "legal document"
     },
     {
       "id": "course-monetize-shadows",
       "description": "An image representing alternative income streams and royalties.",
-      "imageUrl": "https://picsum.photos/seed/monetize-shadows/600/400",
+      "imageUrl": "https://picsum.photos/seed/cash-music/600/400",
       "imageHint": "money music"
     },
     {
       "id": "course-publishers-gambit",
       "description": "An image of contracts and legal documents.",
-      "imageUrl": "https://picsum.photos/seed/publishers-gambit/600/400",
-      "imageHint": "contract document"
+      "imageUrl": "https://picsum.photos/seed/contract-signing/600/400",
+      "imageHint": "contract signing"
     },
     {
       "id": "course-algorithm-override",
       "description": "An abstract image representing social media algorithms.",
-      "imageUrl": "https://picsum.photos/seed/algorithm-override/600/400",
+      "imageUrl": "https://picsum.photos/seed/social-network/600/400",
       "imageHint": "social media"
     },
     {
       "id": "course-streaming-secrets",
       "description": "An image related to music streaming services.",
-      "imageUrl": "https://picsum.photos/seed/streaming-secrets/600/400",
+      "imageUrl": "https://picsum.photos/seed/headphones-listening/600/400",
       "imageHint": "music streaming"
     },
     {
       "id": "course-direct-access",
       "description": "An image showing direct-to-consumer sales, like merchandise.",
-      "imageUrl": "https://picsum.photos/seed/direct-access/600/400",
+      "imageUrl": "https://picsum.photos/seed/tshirt-store/600/400",
       "imageHint": "merchandise ecommerce"
     },
     {
       "id": "course-ghost-key",
       "description": "An image of a backstage pass or exclusive event.",
-      "imageUrl": "https://picsum.photos/seed/ghost-key/600/400",
+      "imageUrl": "https://picsum.photos/seed/velvet-rope/600/400",
       "imageHint": "backstage event"
     },
     {
       "id": "course-scam-bible",
       "description": "An image with a warning or alert sign, representing scams.",
-      "imageUrl": "https://picsum.photos/seed/scam-bible/600/400",
+      "imageUrl": "https://picsum.photos/seed/computer-scam/600/400",
       "imageHint": "warning scam"
     },
     {
       "id": "course-negotiators-art",
       "description": "An image of a negotiation or meeting.",
-      "imageUrl": "https://picsum.photos/seed/negotiators-art/600/400",
+      "imageUrl": "https://picsum.photos/seed/boardroom-meeting/600/400",
       "imageHint": "negotiation meeting"
     },
     {
       "id": "course-tour-of-duty",
       "description": "An image of a tour bus or live concert.",
-      "imageUrl": "https://picsum.photos/seed/tour-of-duty/600/400",
-      "imageHint": "tour bus"
+      "imageUrl": "https://picsum.photos/seed/tour-van/600/400",
+      "imageHint": "tour van"
     },
     {
       "id": "course-revenue-hydra",
       "description": "An image showing multiple branching paths, representing diverse income.",
-      "imageUrl": "https://picsum.photos/seed/revenue-hydra/600/400",
+      "imageUrl": "https://picsum.photos/seed/business-chart/600/400",
       "imageHint": "income streams"
     },
     {
       "id": "course-legacy-code",
       "description": "An image of an archive or vault, representing legacy.",
-      "imageUrl": "https://picsum.photos/seed/legacy-code/600/400",
+      "imageUrl": "https://picsum.photos/seed/library-archive/600/400",
       "imageHint": "archive vault"
     },
     {
       "id": "course-blockchain-bandit",
       "description": "An image representing blockchain or cryptocurrency.",
-      "imageUrl": "https://picsum.photos/seed/blockchain-bandit/600/400",
+      "imageUrl": "https://picsum.photos/seed/digital-currency/600/400",
       "imageHint": "blockchain crypto"
     }
   ]
 }
-
-    
