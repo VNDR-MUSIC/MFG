@@ -1,6 +1,6 @@
 import { courses } from "@/lib/courses";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ArrowRight, BrainCircuit, KeyRound, Network, ShieldCheck } from "lucide-react";
+import { ArrowRight, BrainCircuit, KeyRound, Network, ShieldCheck, SquarePen } from "lucide-react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
@@ -33,7 +33,7 @@ export default function LandingBPage() {
       <section className="relative py-20 md:py-32 text-center text-primary-foreground overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-background to-primary/80 z-0"></div>
         <Image
-          src="https://picsum.photos/seed/stage-performance/1920/1080"
+          src="https://images.unsplash.com/photo-1594819047050-99defca6a267?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="Artist performing on stage"
           fill
           className="object-cover object-center z-[-1] opacity-20"
