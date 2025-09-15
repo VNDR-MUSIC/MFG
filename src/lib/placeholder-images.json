@@ -3,86 +3,92 @@
     {
       "id": "course-artists-code",
       "description": "An image representing an artist's blueprint or plan.",
-      "imageUrl": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/musicdesk/600/400",
       "imageHint": "artist desk"
     },
     {
       "id": "course-paper-trail",
       "description": "An image representing intellectual property and security.",
-      "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/legaldoc/600/400",
       "imageHint": "legal document"
     },
     {
       "id": "course-monetize-shadows",
       "description": "An image representing alternative income streams and royalties.",
-      "imageUrl": "https://images.unsplash.com/photo-1579621970795-87f91d908377?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/moneymusic/600/400",
       "imageHint": "money music"
     },
     {
       "id": "course-publishers-gambit",
       "description": "An image of contracts and legal documents.",
-      "imageUrl": "https://images.unsplash.com/photo-1560520455-OO4d4d2b2174?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/contractsign/600/400",
       "imageHint": "contract signing"
     },
     {
       "id": "course-algorithm-override",
       "description": "An abstract image representing social media algorithms.",
-      "imageUrl": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/socialmedia/600/400",
       "imageHint": "social media"
     },
     {
       "id": "course-streaming-secrets",
       "description": "An image related to music streaming services.",
-      "imageUrl": "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/musicstream/600/400",
       "imageHint": "music streaming"
     },
     {
       "id": "course-direct-access",
       "description": "An image showing direct-to-consumer sales, like merchandise.",
-      "imageUrl": "https://images.unsplash.com/photo-1523381294911-8d3cead13475?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/merch/600/400",
       "imageHint": "merchandise ecommerce"
     },
     {
       "id": "course-ghost-key",
       "description": "An image of a backstage pass or exclusive event.",
-      "imageUrl": "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/backstage/600/400",
       "imageHint": "backstage event"
     },
     {
       "id": "course-scam-bible",
       "description": "An image with a warning or alert sign, representing scams.",
-      "imageUrl": "https://images.unsplash.com/photo-1588698188824-d533a0767295?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/warningscam/600/400",
       "imageHint": "warning scam"
     },
     {
       "id": "course-negotiators-art",
       "description": "An image of a negotiation or meeting.",
-      "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/negotiation/600/400",
       "imageHint": "negotiation meeting"
     },
     {
       "id": "course-tour-of-duty",
       "description": "An image of a tour bus or live concert.",
-      "imageUrl": "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/tourbus/600/400",
       "imageHint": "tour van"
     },
     {
       "id": "course-revenue-hydra",
       "description": "An image showing multiple branching paths, representing diverse income.",
-      "imageUrl": "https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/income/600/400",
       "imageHint": "income streams"
     },
     {
       "id": "course-legacy-code",
       "description": "An image of an archive or vault, representing legacy.",
-      "imageUrl": "https://images.unsplash.com/photo-1588282322673-c31965a75c3e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/archive/600/400",
       "imageHint": "archive vault"
     },
     {
       "id": "course-blockchain-bandit",
       "description": "An image representing blockchain or cryptocurrency.",
-      "imageUrl": "https://images.unsplash.com/photo-1640826514534-33d7d5945e46?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://picsum.photos/seed/blockchain/600/400",
       "imageHint": "blockchain crypto"
+    },
+    {
+      "id": "hero-artist-stage",
+      "description": "Artist performing on stage for the hero section.",
+      "imageUrl": "https://picsum.photos/seed/herostage/1920/1080",
+      "imageHint": "artist stage"
     }
   ]
 }

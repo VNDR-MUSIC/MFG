@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const features = [
   {
@@ -25,6 +26,7 @@ const features = [
 ];
 
 const featuredCourses = courses.filter(c => ["the-publishers-gambit", "algorithm-override", "direct-access", "the-negotiators-art"].includes(c.id));
+const heroImage = PlaceHolderImages.find(img => img.id === 'hero-artist-stage');
 
 export default function LandingBPage() {
   return (
@@ -32,13 +34,13 @@ export default function LandingBPage() {
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 text-center text-primary-foreground overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-background to-primary/80 z-0"></div>
-        <Image
-          src="https://images.unsplash.com/photo-1594819047050-99defca6a267?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        {heroImage && <Image
+          src={heroImage.imageUrl}
           alt="Artist performing on stage"
           fill
           className="object-cover object-center z-[-1] opacity-20"
-          data-ai-hint="artist stage"
-        />
+          data-ai-hint={heroImage.imageHint}
+        />}
         <div className="container relative z-10">
           <Badge variant="accent" className="mb-4 text-sm">Stop Playing Their Game. Change It.</Badge>
           <h1 className="text-4xl md:text-7xl font-headline font-bold tracking-tight mb-4 text-shadow-lg">
