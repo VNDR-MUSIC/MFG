@@ -127,7 +127,7 @@ export const courses: Course[] = [
     ],
     toolsUsed: ["Contract Templates", "Admin Deal Calculators", "Indie Artist Network Dashboard"],
     deliverables: ["Publish or Perish Decision Matrix", "Custom Contract Analyzer"],
-    icon: SquarePen,
+    icon: BookUser,
     ...getImageData("course-publishers-gambit"),
     modules: publishersGambitModules,
   },
