@@ -91,6 +91,12 @@
       "imageHint": "artist stage"
     },
     {
+      "id": "roadmap-background",
+      "description": "An abstract image representing a journey or path.",
+      "imageUrl": "https://picsum.photos/seed/journey/1920/1080",
+      "imageHint": "journey path"
+    },
+    {
       "id": "syllabus-discipline",
       "description": "Image for discipline month.",
       "imageUrl": "https://picsum.photos/seed/discipline/1920/1080",
