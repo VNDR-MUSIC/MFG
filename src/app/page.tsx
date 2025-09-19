@@ -70,8 +70,10 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="mb-20 scroll-mt-20 text-center">
-        <Badge variant="accent" className="text-sm mb-4">Year-Long Operation: Deconstructing the Machine</Badge>
+      <section className="mb-20 scroll-mt-20">
+        <div className="mb-10 text-center">
+            <Badge variant="accent" className="text-sm mb-4">Year-Long Operation: Deconstructing the Machine</Badge>
+        </div>
         {Object.entries(coursesByQuarter).map(([quarter, quarterCourses]) => {
           const quarterInfo = quarterHeadlines[parseInt(quarter) as keyof typeof quarterHeadlines];
           return (
@@ -83,7 +85,7 @@ export default function Home() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {quarterCourses.map((course) => (
                   <Link href={`/curriculum/${course.id}`} key={course.id} className="animated-gradient-border group">
-                    <Card className="bg-card/80 backdrop-blur-sm h-full flex flex-col overflow-hidden text-left">
+                    <Card className="bg-card/80 dark:bg-card/80 backdrop-blur-sm h-full flex flex-col overflow-hidden text-left">
                       <CardHeader className="relative p-0">
                         <Image
                           src={course.image}
@@ -131,7 +133,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {testimonials.map((testimonial, i) => (
                 <div key={i} className="animated-gradient-border">
-                  <Card className="bg-card/80 backdrop-blur-sm h-full flex flex-col justify-center text-left p-6">
+                  <Card className="bg-card/80 dark:bg-card/80 backdrop-blur-sm h-full flex flex-col justify-center text-left p-6">
                       <blockquote className="text-lg italic text-foreground/80 mb-4">
                         &ldquo;{testimonial.quote}&rdquo;
                       </blockquote>
