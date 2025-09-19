@@ -62,7 +62,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {quarterCourses.map((course) => (
-                <div key={course.id} className="animated-gradient-border group">
+                <Link href={`/curriculum/${course.id}`} key={course.id} className="animated-gradient-border group">
                   <Card className="bg-card/80 backdrop-blur-sm h-full flex flex-col overflow-hidden">
                     <CardHeader className="relative p-0">
                       <Image
@@ -98,7 +98,7 @@ export default function Home() {
                       </div>
                     </CardContent>
                   </Card>
-                </div>
+                </Link>
               ))}
             </div>
           </section>

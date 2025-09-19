@@ -34,7 +34,6 @@ const navLinks = [
   { href: '/roadmap', label: 'Roadmap' },
   { href: '/curriculum', label: 'Curriculum' },
   { href: '/membership', label: 'Membership' },
-  { href: '/dashboard', label: 'Dashboard' },
 ];
 
 const allNavLinks = [
@@ -104,6 +103,17 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+             {user && (
+                <Link
+                    href="/dashboard"
+                    className={cn(
+                    'transition-colors hover:text-foreground/80',
+                    pathname.startsWith('/dashboard') || pathname.startsWith('/tools') ? 'text-foreground' : 'text-foreground/60'
+                    )}
+                >
+                    Dashboard
+                </Link>
+            )}
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
