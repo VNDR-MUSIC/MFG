@@ -167,6 +167,18 @@
       "description": "Image for legacy month.",
       "imageUrl": "https://picsum.photos/seed/legacy/1920/1080",
       "imageHint": "old book"
+    },
+    {
+      "id": "university-seal",
+      "description": "Official-looking seal for the university.",
+      "imageUrl": "https://picsum.photos/seed/universityseal/200/200",
+      "imageHint": "university seal"
+    },
+    {
+      "id": "signature-placeholder",
+      "description": "A placeholder for a person's signature.",
+      "imageUrl": "https://picsum.photos/seed/signature/400/100",
+      "imageHint": "signature script"
     }
   ]
 }

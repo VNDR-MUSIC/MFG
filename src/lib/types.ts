@@ -52,3 +52,11 @@ export type Note = {
   courseId: string | null;
   lastUpdated: string;
 };
+
+export type Certificate = {
+    id: string;
+    studentName: string;
+    courseId: string;
+    courseName: string;
+    completionDate: string;
+};
