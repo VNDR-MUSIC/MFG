@@ -22,6 +22,7 @@ export function Footer() {
   const [currentYear, setCurrentYear] = React.useState<number | null>(null);
 
   React.useEffect(() => {
+    // Set year on the client to avoid hydration mismatch
     setCurrentYear(new Date().getFullYear());
   }, []);
 
@@ -31,7 +32,7 @@ export function Footer() {
         <div className="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
           <Logo />
           <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            © {currentYear || new Date().getFullYear()} IMG • Independent Media Group
+            © {currentYear || '...'} IMG • Independent Media Group
           </p>
         </div>
         <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -40,7 +41,7 @@ export function Footer() {
           </Link>
           <Link href="https://indieartist.network" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
             indieartist.network
-          </Link>
+          </a >
         </div>
       </div>
     </footer>

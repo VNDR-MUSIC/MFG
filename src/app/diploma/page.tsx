@@ -1,9 +1,19 @@
+"use client";
+
 import CertificateDisplay from "@/components/certificate/CertificateDisplay";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
 export default function DiplomaExamplePage() {
+    const [completionDate, setCompletionDate] = useState<Date | null>(null);
+
+    useEffect(() => {
+        // Set the date on the client side to avoid hydration mismatch
+        setCompletionDate(new Date());
+    }, []);
+
     return (
         <div className="container mx-auto px-4 py-12">
             <section className="text-center mb-12">
@@ -16,11 +26,17 @@ export default function DiplomaExamplePage() {
             </section>
             
             <div className="max-w-4xl mx-auto p-4 md:p-8 bg-card rounded-lg shadow-2xl">
-                <CertificateDisplay 
-                    studentName="Alex 'Glitch' Rivera"
-                    courseName="Operation: The Publisher's Gambit"
-                    completionDate={new Date()}
-                />
+                {completionDate ? (
+                     <CertificateDisplay 
+                        studentName="Alex 'Glitch' Rivera"
+                        courseName="Operation: The Publisher's Gambit"
+                        completionDate={completionDate}
+                    />
+                ) : (
+                    <div className="aspect-[1.414/1] flex flex-col items-center justify-center">
+                         <Loader2 className="w-10 h-10 animate-spin text-primary" />
+                    </div>
+                )}
             </div>
 
             <section className="text-center mt-16">

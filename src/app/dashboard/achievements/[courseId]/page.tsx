@@ -1,16 +1,23 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { notFound, useParams } from "next/navigation";
 import { useAuth } from "@/contexts/auth-context";
 import { courses } from "@/lib/courses";
 import CertificateDisplay from "@/components/certificate/CertificateDisplay";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 
 export default function CertificatePage() {
     const params = useParams();
     const { courseId } = params;
     const { user } = useAuth();
+    const [completionDate, setCompletionDate] = useState<Date | null>(null);
+
+    useEffect(() => {
+        // Set the date on the client side to avoid hydration mismatch
+        setCompletionDate(new Date());
+    }, []);
 
     const course = courses.find(c => c.id === courseId);
 
@@ -22,7 +29,14 @@ export default function CertificatePage() {
     // For now, we just check if they are logged in.
 
     const studentName = user?.displayName || user?.email || "Student";
-    const completionDate = new Date();
+
+    if (!completionDate) {
+        return (
+             <div className="flex items-center justify-center h-screen">
+                <Loader2 className="w-10 h-10 animate-spin text-primary" />
+            </div>
+        )
+    }
 
     return (
         <div className="container mx-auto px-4 py-12">

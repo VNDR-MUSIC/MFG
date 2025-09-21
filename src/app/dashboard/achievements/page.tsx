@@ -1,15 +1,32 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { courses } from "@/lib/courses";
-import { Award, ArrowRight } from "lucide-react";
+import { Award, ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
 // In a real app, this would come from a user's progress data.
-const completedCourses = [
+const completedCoursesData = [
     courses.find(c => c.id === "the-publishers-gambit"),
 ];
 
 export default function AchievementsPage() {
+  const [completedCourses, setCompletedCourses] = useState<({
+    completionDate: Date | null;
+  } & typeof completedCoursesData[0])[]>([]);
+
+  useEffect(() => {
+    // Set completion date on the client to avoid hydration mismatch
+    setCompletedCourses(
+      completedCoursesData.map(course => ({
+        ...course,
+        completionDate: new Date(),
+      }))
+    );
+  }, []);
+
   return (
     <div className="container mx-auto px-4 py-12">
         <section className="mb-12">
@@ -27,7 +44,7 @@ export default function AchievementsPage() {
                 <CardDescription>You have completed {completedCourses.length} course{completedCourses.length === 1 ? "" : "s"}.</CardDescription>
             </CardHeader>
             <CardContent>
-                {completedCourses[0] ? (
+                {completedCourses.length > 0 ? (
                     <div className="space-y-4">
                         {completedCourses.map(course => course && (
                             <div key={course.id} className="flex items-center justify-between p-4 border rounded-lg bg-card-foreground/5">
@@ -35,7 +52,11 @@ export default function AchievementsPage() {
                                     <Award className="w-8 h-8 text-accent"/>
                                     <div>
                                         <h3 className="font-semibold text-lg">{course.title}</h3>
-                                        <p className="text-sm text-muted-foreground">Completed on: {new Date().toLocaleDateString()}</p>
+                                        {course.completionDate ? (
+                                             <p className="text-sm text-muted-foreground">Completed on: {course.completionDate.toLocaleDateString()}</p>
+                                        ) : (
+                                            <p className="text-sm text-muted-foreground flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Calculating date...</p>
+                                        )}
                                     </div>
                                 </div>
                                 <Button asChild>
