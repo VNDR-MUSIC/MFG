@@ -39,7 +39,7 @@ export function Footer() {
           <Link href="https://musicindustry.university" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
             musicindustry.university
           </Link>
-          <Link href="https://indieartist.network" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
+          <a href="https://indieartist.network" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
             indieartist.network
           </a >
         </div>
