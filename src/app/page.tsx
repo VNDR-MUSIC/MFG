@@ -145,64 +145,48 @@ export default function Home() {
 
   return (
     <div>
-        <section className="relative w-full h-[80vh] min-h-[600px] text-white">
-            <Carousel
-                plugins={[plugin.current]}
-                className="w-full h-full"
-                opts={{ loop: true }}
-            >
-                <CarouselContent className="h-full">
-                    {heroSlides.map(slide => {
-                        const { image, imageHint } = getImageData(slide.imageId);
-                        return (
-                            <CarouselItem key={slide.id} className="h-full">
-                                <div className="relative w-full h-full">
-                                    <Image
-                                        src={image}
-                                        alt={slide.headline}
-                                        fill
-                                        className="object-cover"
-                                        priority
-                                        data-ai-hint={imageHint}
-                                    />
-                                    <div className="absolute inset-0 bg-black/60" />
-                                    <div className="relative z-10 h-full flex flex-col justify-center items-center px-4">
-                                        <div className="container mx-auto">
-                                            <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-                                                <div className={cn("text-left", slide.animation.subheadline)}>
-                                                    <p className="text-lg md:text-xl text-muted-foreground max-w-md">
-                                                        {slide.subheadline}
-                                                    </p>
-                                                </div>
-                                                <div className="relative flex justify-end">
-                                                    <div className="hidden md:block absolute top-0 bottom-0 -left-4 w-px bg-accent/50"></div>
-                                                    <h1 className={cn("text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md", slide.animation.headline)}>
-                                                        {slide.headline}
-                                                    </h1>
-                                                </div>
-                                            </div>
-                                            <div className="mt-12 flex justify-center gap-4 animate-in fade-in-50 duration-1000">
-                                                <Button size="lg" asChild>
-                                                    <Link href={slide.cta1_link}>{slide.cta1_text} <ArrowRight className="ml-2" /></Link>
-
-                                                </Button>
-                                                <Button size="lg" variant="outline" asChild>
-                                                    <Link href={slide.cta2_link}>{slide.cta2_text}</Link>
-                                                </Button>
-                                            </div>
-                                        </div>
-                                    </div>
+        {heroSlides.map(slide => {
+            const { image, imageHint } = getImageData(slide.imageId);
+            return (
+                <section key={slide.id} className="relative w-full h-[80vh] min-h-[600px] text-white">
+                    <Image
+                        src={image}
+                        alt={slide.headline}
+                        fill
+                        className="object-cover"
+                        priority
+                        data-ai-hint={imageHint}
+                    />
+                    <div className="absolute inset-0 bg-black/60" />
+                    <div className="relative z-10 h-full flex flex-col justify-center items-center px-4">
+                        <div className="container mx-auto">
+                            <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+                                <div className={cn("text-left", slide.animation.subheadline)}>
+                                    <p className="text-lg md:text-xl text-muted-foreground max-w-md">
+                                        {slide.subheadline}
+                                    </p>
                                 </div>
-                            </CarouselItem>
-                        )
-                    })}
-                </CarouselContent>
-                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
-                    <CarouselPrevious className="relative translate-x-[-20px]"/>
-                    <CarouselNext className="relative translate-x-[20px]"/>
-                </div>
-            </Carousel>
-        </section>
+                                <div className="relative flex justify-end">
+                                    <div className="hidden md:block absolute top-0 bottom-0 -left-4 w-px bg-accent/50"></div>
+                                    <h1 className={cn("text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md", slide.animation.headline)}>
+                                        {slide.headline}
+                                    </h1>
+                                </div>
+                            </div>
+                            <div className="mt-12 flex justify-center gap-4 animate-in fade-in-50 duration-1000">
+                                <Button size="lg" asChild>
+                                    <Link href={slide.cta1_link}>{slide.cta1_text} <ArrowRight className="ml-2" /></Link>
+
+                                </Button>
+                                <Button size="lg" variant="outline" asChild>
+                                    <Link href={slide.cta2_link}>{slide.cta2_text}</Link>
+                                </Button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            )
+        })}
 
         <section className="py-20 bg-background">
             <div className="container mx-auto px-4">
