@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const quarterHeadlines = {
   1: {
@@ -47,6 +48,27 @@ export default function CurriculumPage() {
       <div className="space-y-20">
         {Object.entries(coursesByQuarter).map(([quarter, quarterCourses]) => {
           const quarterInfo = quarterHeadlines[parseInt(quarter) as keyof typeof quarterHeadlines];
+          
+          const getGridClasses = (index: number, total: number) => {
+             // Default is single column span
+            let colSpan = 'lg:col-span-1';
+            let rowSpan = 'lg:row-span-1';
+
+            if (total === 5) { // Layout for Quarter 1
+                if (index === 0) colSpan = 'lg:col-span-2';
+                if (index === 1) colSpan = 'lg:col-span-1';
+                if (index === 2) colSpan = 'lg:col-span-1';
+                if (index === 3) colSpan = 'lg-col-span-1';
+                if (index === 4) colSpan = 'lg-col-span-2';
+            } else if (total === 4) { // Layout for Quarter 3 & 4
+                if (index === 0) colSpan = 'lg:col-span-2';
+            } else if (total === 3) { // Layout for Quarter 2
+                if (index === 0) colSpan = 'lg:col-span-2';
+            }
+            
+            return `${colSpan} ${rowSpan}`;
+          }
+
           return (
             <section key={quarter} id={`quarter-${quarter}`}>
                 <div className="mb-10 text-center">
@@ -54,18 +76,10 @@ export default function CurriculumPage() {
                     <p className="text-md md:text-lg text-muted-foreground max-w-2xl mx-auto">{quarterInfo.objective}</p>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-[22rem] gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-4">
                     {quarterCourses.map((course, courseIndex) => {
-                        let colSpan = "lg:col-span-1";
-                        // Create more interesting layouts
-                        if (quarterCourses.length > 2) {
-                            if (courseIndex === 0 || courseIndex === 3) {
-                                colSpan = "lg:col-span-2";
-                            }
-                        }
-                        
                         return (
-                            <div key={course.id} className={`${colSpan} row-span-1`}>
+                            <div key={course.id} className={cn("row-span-1", getGridClasses(courseIndex, quarterCourses.length))}>
                                 <Card className="h-full w-full overflow-hidden group relative">
                                      <Image
                                         src={course.image}
