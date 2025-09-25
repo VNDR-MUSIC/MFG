@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -14,8 +15,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { useAuth } from '@/contexts/auth-context';
-import { auth } from '@/lib/firebase/client';
+import { useAuth } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import {
   DropdownMenu,
@@ -38,18 +38,19 @@ const navLinks = [
   { href: '/membership', label: 'Membership' },
 ];
 
-const allNavLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/roadmap', label: 'Roadmap' },
-  { href: '/syllabus', label: 'Syllabus' },
-  { href: '/curriculum', label: 'Curriculum' },
-  { href: '/dashboard', label: 'Dashboard' },
-  { href: '/dashboard/notes', label: 'My Notes' },
-  { href: '/mentorship', label: 'Mentorship' },
-  { href: '/membership', label: 'Membership' },
-  { href: '/tools/social-media-analyzer', label: 'Social Analyzer' },
-  { href: '/tools/contract-analyzer', label: 'Contract Analyzer' },
-  { href: '/tools/api-bridge', label: 'API Bridge' },
+const mobileNavLinks = [
+  { href: '/', label: 'Home', auth: 'any' },
+  { href: '/roadmap', label: 'Roadmap', auth: 'any' },
+  { href: '/syllabus', label: 'Syllabus', auth: 'any' },
+  { href: '/curriculum', label: 'Curriculum', auth: 'any' },
+  { href: '/membership', label: 'Membership', auth: 'any' },
+  { href: '/dashboard', label: 'Dashboard', auth: 'user' },
+  { href: '/dashboard/notes', label: 'My Notes', auth: 'user' },
+  { href: '/dashboard/achievements', label: 'Achievements', auth: 'user' },
+  { href: '/mentorship', label: 'Mentorship', auth: 'any' },
+  { href: '/admin', label: 'Admin Panel', auth: 'admin' },
+  { href: '/tools/social-media-analyzer', label: 'Social Analyzer', auth: 'user' },
+  { href: '/tools/contract-analyzer', label: 'Contract Analyzer', auth: 'user' },
 ];
 
 const Logo = () => (
@@ -69,7 +70,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [isSheetOpen, setSheetOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, auth } = useAuth();
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -83,6 +84,15 @@ export function Header() {
 
   const isUserAdmin = user && ADMIN_EMAILS.includes(user.email || '');
   const userName = user?.displayName || user?.email?.split('@')[0];
+  
+  const getVisibleMobileLinks = () => {
+    return mobileNavLinks.filter(link => {
+      if (link.auth === 'any') return true;
+      if (link.auth === 'user' && user) return true;
+      if (link.auth === 'admin' && isUserAdmin) return true;
+      return false;
+    });
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -194,7 +204,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[350px] sm:w-[450px] p-0 overflow-hidden">
                 <SheetTitle className="hidden">Navigation Menu</SheetTitle>
-                <div className="absolute inset-0 z-0">
+                 <div className="absolute inset-0 z-0">
                     <iframe 
                         src='https://player.viloud.tv/embed/channel/2968a991e17f1c819af7785fa4ee6654?autoplay=1&volume=0&controls=0&title=0&share=0&open_playlist=0&random=0' 
                         className="absolute top-1/2 left-1/2 w-[177.78vh] min-w-full h-full min-h-[56.25vw] -translate-x-1/2 -translate-y-1/2"
@@ -214,7 +224,7 @@ export function Header() {
                 </div>
                 
                 <div className="flex flex-col space-y-4">
-                  {allNavLinks.map((link) => (
+                  {getVisibleMobileLinks().map((link) => (
                     <SheetClose asChild key={link.href}>
                       <Link
                         href={link.href}
@@ -228,25 +238,11 @@ export function Header() {
                       </Link>
                     </SheetClose>
                   ))}
-                  {isUserAdmin && (
-                     <SheetClose asChild>
-                      <Link
-                        href='/admin'
-                        className={cn(
-                          'text-lg transition-colors hover:text-primary',
-                           pathname.startsWith('/admin') ? 'text-primary font-semibold' : 'text-white/80'
-                        )}
-                        onClick={() => setSheetOpen(false)}
-                      >
-                        Admin Panel
-                      </Link>
-                    </SheetClose>
-                  )}
                 </div>
 
                 <div className="mt-auto pt-6 space-y-6">
                     <div>
-                        <img src="https://i.ibb.co/FqwXfkL9/Screenshot-20250914-224236-Facebook.jpg" alt="IVTV Logo" className="w-24 h-auto" />
+                        <Image width={96} height={96} src="https://i.ibb.co/FqwXfkL9/Screenshot-20250914-224236-Facebook.jpg" alt="IVTV Logo" className="w-24 h-auto" />
                         <p className="text-xs text-white/70 mt-2">
                             Live feed from IVTV, part of the IMG Network. <Link href="#" className="underline hover:text-primary">Learn more</Link>.
                         </p>
