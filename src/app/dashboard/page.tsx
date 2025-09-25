@@ -10,7 +10,7 @@ import type { Enrollment, Note } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2 } from "lucide-react";
+import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2, Gem, Target } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Image from "next/image";
 import { Progress } from "@/components/ui/progress";
@@ -39,6 +39,13 @@ export default function DashboardPage() {
       progress: enrollment.progress,
     };
   }).filter(c => c.id); // Filter out any that didn't match
+  
+  const totalCourses = courses.length;
+  const completedCoursesCount = achievements.length;
+  const overallProgress = totalCourses > 0 ? (completedCoursesCount / totalCourses) * 100 : 0;
+  
+  // Placeholder for VSD tokens, in a real app this would come from the user's document
+  const vsdTokens = 500; 
 
 
   return (
@@ -55,6 +62,40 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">VSD Tokens</CardTitle>
+                  <Gem className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{vsdTokens}</div>
+                  <p className="text-xs text-muted-foreground">Earned from enrollment</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">Courses Completed</CardTitle>
+                  <Award className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{completedCoursesCount} / {totalCourses}</div>
+                   <p className="text-xs text-muted-foreground">Keep up the momentum</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">Overall Progress</CardTitle>
+                  <Target className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                   <div className="text-2xl font-bold">{overallProgress.toFixed(0)}%</div>
+                   <Progress value={overallProgress} className="h-2 mt-2"/>
+                </CardContent>
+              </Card>
+            </div>
+            
             <Card className="border-border/60">
               <CardHeader>
                 <CardTitle className="font-headline text-2xl">My Courses</CardTitle>
