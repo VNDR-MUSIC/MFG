@@ -164,13 +164,13 @@ export default function Home() {
                                     className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                                     data-ai-hint={imageHint}
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary)/0.8)] via-[hsl(var(--accent)/0.4)] to-transparent" />
                                 <div className="relative h-full flex flex-col justify-end p-8 text-white">
-                                    <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
-                                        <feature.icon className="w-8 h-8 text-primary"/>
+                                    <div className="p-4 rounded-md bg-white/20 border border-white/30 mb-4 w-fit">
+                                        <feature.icon className="w-10 h-10 text-white"/>
                                     </div>
-                                    <h3 className="text-2xl font-headline font-semibold mb-2">{feature.title}</h3>
-                                    <p className="text-base text-primary-foreground/80 flex-grow">{feature.description}</p>
+                                    <h3 className="text-3xl font-headline font-semibold mb-2">{feature.title}</h3>
+                                    <p className="text-lg text-primary-foreground/80 flex-grow">{feature.description}</p>
                                 </div>
                             </div>
                         </div>
@@ -189,13 +189,13 @@ export default function Home() {
                                     className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                                     data-ai-hint={imageHint}
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
+                                 <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary)/0.8)] via-[hsl(var(--accent)/0.4)] to-transparent" />
                                 <div className="relative h-full flex flex-col justify-end p-8 text-white">
-                                    <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
-                                        <feature.icon className="w-8 h-8 text-primary"/>
+                                    <div className="p-4 rounded-md bg-white/20 border border-white/30 mb-4 w-fit">
+                                        <feature.icon className="w-10 h-10 text-white"/>
                                     </div>
-                                    <h3 className="text-2xl font-headline font-semibold mb-2">{feature.title}</h3>
-                                    <p className="text-base text-primary-foreground/80 flex-grow">{feature.description}</p>
+                                    <h3 className="text-3xl font-headline font-semibold mb-2">{feature.title}</h3>
+                                    <p className="text-lg text-primary-foreground/80 flex-grow">{feature.description}</p>
                                 </div>
                             </div>
                         </div>
