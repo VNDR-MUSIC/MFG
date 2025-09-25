@@ -1,5 +1,4 @@
 
-
 "use client"
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
@@ -114,7 +113,7 @@ export default function Home() {
   }, {} as Record<number, Course[]>);
   
   const plugin = React.useRef(
-    Autoplay({ delay: 4000, stopOnInteraction: false })
+    Autoplay({ delay: 0, stopOnInteraction: false, playOnInit: true })
   )
     
   const { image, imageHint } = getImageData(heroSlide.imageId);
@@ -134,7 +133,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-black/60" />
                 <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
                     <div className="container mx-auto px-4 max-w-5xl">
-                        <div className="flex items-center justify-center space-x-6">
+                         <div className="flex items-center justify-center space-x-6">
                             <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-left max-w-md">
                                 {heroSlide.headline}
                             </h1>
@@ -152,58 +151,42 @@ export default function Home() {
         </section>
         
         <section className="py-20 bg-background overflow-hidden">
-             <div className="marquee">
-                <div className="marquee__group">
+            <Carousel 
+                className="w-full"
+                plugins={[plugin.current]}
+                opts={{
+                    align: "start",
+                    loop: true,
+                }}
+            >
+                <CarouselContent className="-ml-0">
                     {[...featureCards, ...featureCards].map((feature, index) => {
                         const { image, imageHint } = getImageData(feature.imageId);
                         return (
-                        <div key={index} className="marquee__item">
-                            <div className="group relative h-full w-full overflow-hidden rounded-lg">
-                                <Image
-                                    src={image}
-                                    alt={feature.title}
-                                    fill
-                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                                    data-ai-hint={imageHint}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
-                                <div className="relative h-full flex flex-col justify-end p-6 text-white">
-                                    <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
-                                        <feature.icon className="w-8 h-8 text-primary"/>
+                        <CarouselItem key={index} className="basis-full md:basis-1/2 lg:basis-2/5 pl-0">
+                            <div className="p-1">
+                                <div className="group relative h-[450px] w-full overflow-hidden rounded-lg">
+                                    <Image
+                                        src={image}
+                                        alt={feature.title}
+                                        fill
+                                        className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                                        data-ai-hint={imageHint}
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
+                                    <div className="relative h-full flex flex-col justify-end p-6 text-white">
+                                        <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
+                                            <feature.icon className="w-8 h-8 text-primary"/>
+                                        </div>
+                                        <h3 className="text-xl font-headline font-semibold mb-2">{feature.title}</h3>
+                                        <p className="text-sm text-primary-foreground/80 flex-grow">{feature.description}</p>
                                     </div>
-                                    <h3 className="text-xl font-headline font-semibold mb-2">{feature.title}</h3>
-                                    <p className="text-sm text-primary-foreground/80 flex-grow">{feature.description}</p>
                                 </div>
                             </div>
-                        </div>
+                        </CarouselItem>
                     )})}
-                </div>
-                <div aria-hidden="true" className="marquee__group">
-                     {[...featureCards, ...featureCards].map((feature, index) => {
-                        const { image, imageHint } = getImageData(feature.imageId);
-                        return (
-                        <div key={index} className="marquee__item">
-                            <div className="group relative h-full w-full overflow-hidden rounded-lg">
-                                <Image
-                                    src={image}
-                                    alt={feature.title}
-                                    fill
-                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                                    data-ai-hint={imageHint}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
-                                <div className="relative h-full flex flex-col justify-end p-6 text-white">
-                                    <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
-                                        <feature.icon className="w-8 h-8 text-primary"/>
-                                    </div>
-                                    <h3 className="text-xl font-headline font-semibold mb-2">{feature.title}</h3>
-                                    <p className="text-sm text-primary-foreground/80 flex-grow">{feature.description}</p>
-                                </div>
-                            </div>
-                        </div>
-                    )})}
-                </div>
-            </div>
+                </CarouselContent>
+            </Carousel>
         </section>
 
         <div className="container mx-auto px-4 py-12">
@@ -295,5 +278,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

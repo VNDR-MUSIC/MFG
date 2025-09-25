@@ -154,7 +154,6 @@
     position: relative;
     z-index: 1;
   }
-
 }
 
 @property --gradient-angle {
@@ -189,5 +188,3 @@
     transform: translate(100%, 100%);
   }
 }
-
-    
