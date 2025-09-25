@@ -74,7 +74,7 @@ export default function MembershipPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg" asChild>
+              <Button className="w-full" size="lg" asChild variant="accent">
                 <Link href="/login">Apply Annually</Link>
               </Button>
             </CardFooter>
