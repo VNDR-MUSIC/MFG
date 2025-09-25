@@ -32,6 +32,7 @@ import { ADMIN_EMAILS } from '@/lib/admins';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/roadmap', label: 'Roadmap' },
+  { href: '/syllabus', label: 'Syllabus' },
   { href: '/curriculum', label: 'Curriculum' },
   { href: '/membership', label: 'Membership' },
 ];
