@@ -314,7 +314,7 @@ export default function SyllabusPage() {
                     You've seen the blueprint. Now it's time to take action. Enroll now and start your journey from artist to industry powerhouse.
                 </p>
                 <Button asChild size="lg">
-                    <Link href="/membership">
+                    <Link href="/apply">
                         Join the Uprising <ArrowRight className="ml-2" />
                     </Link>
                 </Button>
@@ -322,5 +322,7 @@ export default function SyllabusPage() {
         </div>
     );
 }
+
+    
 
     

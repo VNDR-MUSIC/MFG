@@ -140,7 +140,7 @@ export default function RoadmapPage() {
                         The path is clear. The tools are ready. The only variable is you. Stop being a pawn in someone else's game.
                     </p>
                     <Button asChild size="lg">
-                        <Link href="/membership">
+                        <Link href="/apply">
                             Start the Transformation <ArrowRight className="ml-2" />
                         </Link>
                     </Button>
@@ -149,3 +149,5 @@ export default function RoadmapPage() {
         </div>
     );
 }
+
+    

@@ -7,10 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ArrowRight, BookOpen, Music } from "lucide-react";
 import Link from "next/link";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { useAuth } from "@/contexts/auth-context";
+import { useUser } from "@/firebase";
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user } = useUser();
   const enrolledCourses: any[] = [];
   const achievements: any[] = [];
   
@@ -78,7 +78,7 @@ export default function DashboardPage() {
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Button asChild size="lg">
-                            <Link href="/membership">
+                            <Link href="/apply">
                                 Apply Now <ArrowRight className="ml-2" />
                             </Link>
                         </Button>
@@ -95,3 +95,5 @@ export default function DashboardPage() {
     </TooltipProvider>
   );
 }
+
+    

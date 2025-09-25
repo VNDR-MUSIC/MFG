@@ -5,18 +5,19 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import {
-  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth";
-import { auth } from "@/lib/firebase/client";
+import { useAuth } from "@/firebase";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -31,7 +32,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { AlertTriangle, Loader2, ArrowRight } from "lucide-react";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -40,26 +41,15 @@ const loginSchema = z.object({
     .min(6, { message: "Password must be at least 6 characters." }),
 });
 
-const signupSchema = z.object({
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z
-    .string()
-    .min(6, { message: "Password must be at least 6 characters." }),
-});
 
 export default function LoginPage() {
-  const [activeTab, setActiveTab] = useState("login");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const auth = useAuth();
 
-  const loginForm = useForm<z.infer<typeof loginSchema>>({
+  const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "" },
-  });
-
-  const signupForm = useForm<z.infer<typeof signupSchema>>({
-    resolver: zodResolver(signupSchema),
     defaultValues: { email: "", password: "" },
   });
 
@@ -76,20 +66,6 @@ export default function LoginPage() {
     }
   };
 
-  const onSignupSubmit = async (values: z.infer<typeof signupSchema>) => {
-    setLoading(true);
-    setError(null);
-    try {
-      await createUserWithEmailAndPassword(auth, values.email, values.password);
-      // In a real application, this would trigger an application review process.
-      // For this prototype, we'll just log them in.
-      router.push("/dashboard");
-    } catch (error: any) {
-      setError(error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="relative flex items-center justify-center min-h-[calc(100vh-theme(height.14))] w-full">
@@ -102,7 +78,7 @@ export default function LoginPage() {
       />
       <div className="absolute inset-0 bg-black/60" />
       <div className="relative z-10 w-full max-w-md px-4">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <Tabs defaultValue="login" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="login">Login</TabsTrigger>
             <TabsTrigger value="signup">Apply Now</TabsTrigger>
@@ -116,13 +92,13 @@ export default function LoginPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <Form {...loginForm}>
+                <Form {...form}>
                   <form
-                    onSubmit={loginForm.handleSubmit(onLoginSubmit)}
+                    onSubmit={form.handleSubmit(onLoginSubmit)}
                     className="space-y-6"
                   >
                     <FormField
-                      control={loginForm.control}
+                      control={form.control}
                       name="email"
                       render={({ field }) => (
                         <FormItem>
@@ -139,7 +115,7 @@ export default function LoginPage() {
                       )}
                     />
                     <FormField
-                      control={loginForm.control}
+                      control={form.control}
                       name="password"
                       render={({ field }) => (
                         <FormItem>
@@ -165,52 +141,21 @@ export default function LoginPage() {
               <CardHeader>
                 <CardTitle>Submit Your Application</CardTitle>
                 <CardDescription>
-                  Create an account to begin your application. This is the first step.
+                  Our university has a selective application process to ensure a dedicated student body. Take the first step by visiting our official application page.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <Form {...signupForm}>
-                  <form
-                    onSubmit={signupForm.handleSubmit(onSignupSubmit)}
-                    className="space-y-6"
-                  >
-                    <FormField
-                      control={signupForm.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="email"
-                              placeholder="you@example.com"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={signupForm.control}
-                      name="password"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Password</FormLabel>
-                          <FormControl>
-                            <Input type="password" placeholder="••••••••" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <Button type="submit" className="w-full" disabled={loading}>
-                      {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                      Submit Application
-                    </Button>
-                  </form>
-                </Form>
+                <p className="text-sm text-muted-foreground">
+                  Click the button below to be taken to our secure application portal. We look forward to reviewing your submission.
+                </p>
               </CardContent>
+              <CardFooter>
+                 <Button asChild className="w-full">
+                    <Link href="/apply">
+                        Proceed to Application <ArrowRight className="ml-2" />
+                    </Link>
+                </Button>
+              </CardFooter>
             </Card>
           </TabsContent>
           {error && (
@@ -225,3 +170,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    

@@ -81,13 +81,16 @@
           "type": "boolean",
           "description": "Whether or not the user has SoundKlix membership.",
           "format": "boolean"
+        },
+        "applicationId": {
+          "type": "string",
+          "description": "Reference to the user's application."
         }
       },
       "required": [
         "id",
         "username",
-        "email",
-        "membershipId"
+        "email"
       ]
     },
     "Membership": {
@@ -261,6 +264,50 @@
         "content",
         "lastUpdated"
       ]
+    },
+    "Application": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Application",
+      "type": "object",
+      "description": "Represents a user's application to the university.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the application." },
+        "userId": { "type": "string", "description": "The ID of the user applying." },
+        "fullName": { "type": "string", "description": "The applicant's full name." },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "The status of the application." },
+        "applicationDate": { "type": "string", "format": "date-time", "description": "The date the application was submitted." },
+        "referralCode": { "type": "string", "description": "An optional referral code used." }
+      },
+      "required": ["id", "userId", "fullName", "status", "applicationDate"]
+    },
+    "Referral": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Referral",
+      "type": "object",
+      "description": "Represents a referral sent by a user.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the referral." },
+        "referrerId": { "type": "string", "description": "The ID of the user who sent the referral." },
+        "refereeEmail": { "type": "string", "format": "email", "description": "The email of the person being referred." },
+        "status": { "type": "string", "enum": ["sent", "accepted"], "description": "The status of the referral." },
+        "sentDate": { "type": "string", "format": "date-time", "description": "The date the referral was sent." }
+      },
+      "required": ["id", "referrerId", "refereeEmail", "status", "sentDate"]
+    },
+    "Voucher": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Voucher",
+      "type": "object",
+      "description": "Represents an invite code or discount voucher.",
+      "properties": {
+        "id": { "type": "string", "description": "The unique voucher code." },
+        "type": { "type": "string", "enum": ["invite", "discount"], "description": "The type of voucher." },
+        "discountPercent": { "type": "number", "description": "The percentage discount offered (if applicable)." },
+        "usesLeft": { "type": "number", "description": "How many times this voucher can be used." },
+        "expiryDate": { "type": "string", "format": "date-time", "description": "The voucher's expiration date." },
+        "claimedBy": { "type": "array", "items": { "type": "string" }, "description": "List of user IDs who have claimed this voucher." }
+      },
+      "required": ["id", "type", "usesLeft"]
     }
   },
   "auth": {
@@ -275,111 +322,75 @@
         "path": "/users/{userId}",
         "definition": {
           "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profiles. Path-based ownership enforces that only the user can read/write their own profile.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/User" },
+          "description": "Stores user profiles."
         }
       },
       {
         "path": "/users/{userId}/notes/{noteId}",
         "definition": {
           "entityName": "Note",
-          "schema": {
-            "$ref": "#/backend/entities/Note"
-          },
-          "description": "Stores user notes. Path-based ownership ensures only the user can access their own notes.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "noteId",
-              "description": "The unique identifier for the note."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/Note" },
+          "description": "Stores user notes."
         }
       },
       {
         "path": "/memberships/{membershipId}",
         "definition": {
           "entityName": "Membership",
-          "schema": {
-            "$ref": "#/backend/entities/Membership"
-          },
-          "description": "Stores membership plans.  No special access rules are required as these plans are considered public and readable by all.",
-          "params": [
-            {
-              "name": "membershipId",
-              "description": "The unique identifier for the membership plan."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/Membership" },
+          "description": "Stores public membership plans."
         }
       },
       {
         "path": "/courses/{courseId}",
         "definition": {
           "entityName": "Course",
-          "schema": {
-            "$ref": "#/backend/entities/Course"
-          },
-          "description": "Stores courses offered by the music university.  No special access rules are required as courses are considered public and readable by all.",
-          "params": [
-            {
-              "name": "courseId",
-              "description": "The unique identifier for the course."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/Course" },
+          "description": "Stores public course information."
         }
       },
       {
         "path": "/users/{userId}/enrollments/{enrollmentId}",
         "definition": {
           "entityName": "Enrollment",
-          "schema": {
-            "$ref": "#/backend/entities/Enrollment"
-          },
-          "description": "Stores user enrollments. Path-based ownership enforces that only the user can read/write their own enrollments.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "enrollmentId",
-              "description": "The unique identifier for the enrollment."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/Enrollment" },
+          "description": "Stores a user's enrollment in a course."
         }
       },
       {
         "path": "/users/{userId}/socialMediaImpacts/{socialMediaImpactId}",
         "definition": {
           "entityName": "SocialMediaImpact",
-          "schema": {
-            "$ref": "#/backend/entities/SocialMediaImpact"
-          },
-          "description": "Stores social media impact analysis for a user. Path-based ownership ensures only the user can access these analyses.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "socialMediaImpactId",
-              "description": "The unique identifier for the social media impact analysis."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/SocialMediaImpact" },
+          "description": "Stores social media impact analyses for a user."
+        }
+      },
+      {
+        "path": "/applications/{applicationId}",
+        "definition": {
+            "entityName": "Application",
+            "schema": { "$ref": "#/backend/entities/Application" },
+            "description": "Stores all user applications for the university."
+        }
+      },
+      {
+        "path": "/referrals/{referralId}",
+        "definition": {
+            "entityName": "Referral",
+            "schema": { "$ref": "#/backend/entities/Referral" },
+            "description": "Tracks referrals sent between users."
+        }
+      },
+      {
+        "path": "/vouchers/{voucherId}",
+        "definition": {
+            "entityName": "Voucher",
+            "schema": { "$ref": "#/backend/entities/Voucher" },
+            "description": "Stores all available vouchers and invite codes."
         }
       }
-    ],
-    "reasoning": "The Firestore structure is designed to support the music university's course catalog, user management, and membership features while adhering to the principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters). It leverages denormalization and structural segregation to ensure secure and scalable operations.\n\n**Authorization Independence:**\nAuthorization independence is achieved primarily through the following:\n\n*   **User-owned Data:** User profiles, notes, and enrollments are structured under `/users/{userId}`, naturally enforcing ownership. User-specific data does not require any additional `get()` calls.\n*   **Courses Collection:** Courses are stored in a flat `/courses` collection with no hierarchical dependencies.\n*   **Memberships Collection:** Memberships plans are stored in a flat `/memberships` collection with no hierarchical dependencies.\n\n**QAPs (Rules Are Not Filters):**\nTo ensure secure `list` operations:\n\n*   **Structural Segregation:**  Each collection stores only one type of data with uniform access control requirements. For example, user profiles reside in `/users/{userId}`, ensuring that listing operations on the `users` collection are always filtered by the `userId`.\n*   **No Fine-Grained Access within a Collection:**  Access control is applied at the collection level (e.g., only the user can read/write their profile in `/users/{userId}`).\n\nThis structure enables simple, robust, and debuggable security rules by minimizing the need for complex logic and `get()` calls."
+    ]
   }
 }
+    
