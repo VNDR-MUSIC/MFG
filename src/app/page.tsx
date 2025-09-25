@@ -168,7 +168,7 @@ export default function Home() {
                                                     </h1>
                                                 </div>
                                             </div>
-                                            <div className="mt-12 flex justify-center gap-4 animate-fade-in-up">
+                                            <div className="mt-12 flex justify-center gap-4 animate-in fade-in-50 duration-1000">
                                                 <Button size="lg" asChild>
                                                     <Link href={slide.cta1_link}>{slide.cta1_text} <ArrowRight className="ml-2" /></Link>
                                                 </Button>
@@ -309,5 +309,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
