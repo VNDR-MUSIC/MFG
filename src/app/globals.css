@@ -85,6 +85,15 @@
   body.page-transition::after {
     animation: page-wipe 1.2s cubic-bezier(0.86, 0, 0.07, 1) forwards;
   }
+
+  .embla-fade .embla__slide {
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  .embla-fade .embla__slide.is-in-view {
+    opacity: 1;
+  }
 }
 
 @layer components {
@@ -201,4 +210,8 @@
     }
 }
 
+@keyframes fade-and-scale {
+            '0%': { opacity: '0', transform: 'scale(0.95)' },
+            '100%': { opacity: '1', transform: 'scale(1)' },
+        }
     
