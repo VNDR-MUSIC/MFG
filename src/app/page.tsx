@@ -113,6 +113,10 @@ export default function Home() {
     return acc;
   }, {} as Record<number, Course[]>);
   
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: false })
+  )
+    
   const { image, imageHint } = getImageData(heroSlide.imageId);
 
   return (
@@ -227,8 +231,8 @@ export default function Home() {
                         <p className="text-md md:text-lg text-muted-foreground max-w-2xl mx-auto">{quarterInfo.objective}</p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {quarterCourses.map((course) => (
-                        <Link href={`/curriculum/${course.id}`} key={course.id} className="animated-gradient-border group">
+                        {quarterCourses.map((course, courseIndex) => (
+                        <Link href={`/curriculum/${course.id}`} key={course.id} className={cn("animated-gradient-border group", courseIndex === 0 ? "lg:col-span-2" : "lg:col-span-1")}>
                             <Card className="bg-card/80 backdrop-blur-sm h-full flex flex-col overflow-hidden text-left">
                             <CardHeader className="relative p-0">
                                 <Image
