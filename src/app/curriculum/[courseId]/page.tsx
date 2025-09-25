@@ -17,6 +17,7 @@ import {
   Target,
   Wrench,
   FileText,
+  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -140,6 +141,14 @@ export default function CourseDetailPage({
 
           {/* Sidebar */}
           <aside className="space-y-8">
+            <div className="p-6 bg-card/80 backdrop-blur-sm rounded-lg border">
+                <h3 className="font-headline text-xl font-bold mb-2">Ready to Enroll?</h3>
+                <p className="text-muted-foreground mb-4">Start your journey to conquer the music industry.</p>
+                <Button asChild className="w-full">
+                    <Link href="/membership">Join the Uprising</Link>
+                </Button>
+            </div>
+
             <div className="animated-gradient-border">
               <div className="p-6 bg-card/80 backdrop-blur-sm rounded-lg">
                 <h3 className="font-headline text-xl font-bold mb-4 flex items-center">
@@ -192,10 +201,10 @@ export default function CourseDetailPage({
             </div>
             
              <div className="p-6 bg-card/80 backdrop-blur-sm rounded-lg border">
-                <h3 className="font-headline text-xl font-bold mb-2">Ready to Enroll?</h3>
-                <p className="text-muted-foreground mb-4">Start your journey to conquer the music industry.</p>
-                <Button asChild className="w-full">
-                    <Link href="/membership">Join the Uprising</Link>
+                <h3 className="font-headline text-xl font-bold mb-4 flex items-center"><Users className="mr-2 text-primary" />Need 1-on-1 Help?</h3>
+                <p className="text-muted-foreground mb-4">Book a private session with an industry veteran to get personalized feedback on your work for this course.</p>
+                <Button asChild className="w-full" variant="accent">
+                    <Link href="/mentorship">Book a Session</Link>
                 </Button>
             </div>
           </aside>
