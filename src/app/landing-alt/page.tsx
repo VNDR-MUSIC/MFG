@@ -174,8 +174,8 @@ export default function Home() {
                         <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md">
                             {firstSlide.headline}
                         </h1>
-                        <Separator orientation="vertical" className="h-20 bg-primary/50 w-px" />
-                        <p className="text-lg md:text-xl text-muted-foreground text-left max-w-md">
+                        <span className="text-4xl font-headline text-primary">•</span>
+                        <p className="text-xl md:text-2xl text-muted-foreground text-left max-w-md">
                             {firstSlide.subheadline}
                         </p>
                     </div>
@@ -295,3 +295,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
