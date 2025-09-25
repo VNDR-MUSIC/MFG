@@ -1,3 +1,4 @@
+
 import { courses } from "@/lib/courses";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -44,7 +45,7 @@ export default function CurriculumPage() {
       </section>
 
       <div className="space-y-20">
-        {Object.entries(coursesByQuarter).map(([quarter, quarterCourses], index) => {
+        {Object.entries(coursesByQuarter).map(([quarter, quarterCourses]) => {
           const quarterInfo = quarterHeadlines[parseInt(quarter) as keyof typeof quarterHeadlines];
           return (
             <section key={quarter} id={`quarter-${quarter}`}>
@@ -56,16 +57,15 @@ export default function CurriculumPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-[22rem] gap-4">
                     {quarterCourses.map((course, courseIndex) => {
                         let colSpan = "lg:col-span-1";
-                        let rowSpan = "row-span-1";
-
-                        if(index % 2 === 0) { // First quarter pattern
-                            if(courseIndex === 0) colSpan = "lg:col-span-2";
-                        } else { // Second quarter pattern
-                             if(courseIndex === 1) colSpan = "lg:col-span-2";
+                        // Create more interesting layouts
+                        if (quarterCourses.length > 2) {
+                            if (courseIndex === 0 || courseIndex === 3) {
+                                colSpan = "lg:col-span-2";
+                            }
                         }
                         
                         return (
-                            <div key={course.id} className={`${colSpan} ${rowSpan}`}>
+                            <div key={course.id} className={`${colSpan} row-span-1`}>
                                 <Card className="h-full w-full overflow-hidden group relative">
                                      <Image
                                         src={course.image}
