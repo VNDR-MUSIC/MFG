@@ -103,7 +103,7 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
              {footerLinks.legal.map(link => (
-                <Link key={link.href} href={link.href} className="transition-colors hover:text-primary">
+                <Link key={link.label} href={link.href} className="transition-colors hover:text-primary">
                     {link.label}
                 </Link>
             ))}
