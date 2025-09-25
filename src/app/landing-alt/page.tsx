@@ -171,17 +171,17 @@ export default function Home() {
                 <div className="container mx-auto px-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
                         <div className="text-left">
-                            <p className="text-lg md:text-xl text-muted-foreground max-w-md">
+                             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
+                                {firstSlide.headline}
+                            </h1>
+                        </div>
+                        <div className="text-right relative before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-full before:w-px before:bg-primary/50 md:pl-8">
+                            <p className="text-lg md:text-xl text-muted-foreground max-w-md ml-auto">
                                 {firstSlide.subheadline}
                             </p>
                             <Button size="lg" asChild className="mt-8">
                                 <Link href={firstSlide.cta_link}>{firstSlide.cta_text} <ArrowRight className="ml-2" /></Link>
                             </Button>
-                        </div>
-                        <div className="text-right relative before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-full before:w-px before:bg-primary/50 md:pl-8">
-                             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
-                                {firstSlide.headline}
-                            </h1>
                         </div>
                     </div>
                 </div>
@@ -297,5 +297,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
