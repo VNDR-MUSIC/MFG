@@ -33,64 +33,15 @@ const getImageData = (id: string) => {
     }
 }
 
-const heroSlides = [
-    {
-        id: "hero-slide-1",
-        imageId: "hero-artist-stage",
-        headline: "Don't Just Survive the Music Industry. Conquer It.",
-        subheadline: "Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to build an empire.",
-        cta_text: "Explore the Syllabus",
-        cta_link: "/syllabus",
-    },
-    {
-        id: "hero-slide-2",
-        imageId: "roadmap-background",
-        headline: "From Artist to Empire Builder.",
-        subheadline: "This isn't just another music course. It's a system designed to rewire your entire approach to the industry.",
-        cta_text: "View the Roadmap",
-        cta_link: "/roadmap",
-    },
-    {
-        id: "hero-slide-3",
-        imageId: "course-legacy-code",
-        headline: "Your Music is an Asset. Your Career is a Business.",
-        subheadline: "Learn to master copyright, negotiate like a pro, and build a lasting legacy with a diversified revenue stream.",
-        cta_text: "See the Tools",
-        cta_link: "/tools/contract-analyzer",
-    },
-    {
-        id: "hero-slide-4",
-        imageId: "hero-production",
-        headline: "Unlock Hidden Revenue Streams.",
-        subheadline: "Discover unconventional ways to monetize your music beyond streaming, from sync licensing to D2C sales.",
-        cta_text: "Monetize the Shadows",
-        cta_link: "/curriculum/monetize-the-shadows",
-    },
-    {
-        id: "hero-slide-5",
-        imageId: "hero-networking",
-        headline: "Infiltrate the Inner Circle.",
-        subheadline: "Gain access to the rooms where decisions are made. Learn the art of networking that gets you deals, not just handshakes.",
-        cta_text: "Get Your Ghost Key",
-        cta_link: "/curriculum/the-ghost-key",
-    },
-    {
-        id: "hero-slide-6",
-        imageId: "hero-crowd",
-        headline: "Build a Cult Following.",
-        subheadline: "Stop chasing passive listeners. Learn the psychological triggers that turn casual fans into a loyal, paying community.",
-        cta_text: "Override the Algorithm",
-        cta_link: "/curriculum/algorithm-override",
-    },
-    {
-        id: "hero-slide-7",
-        imageId: "hero-studio-vibe",
-        headline: "The Underground Awaits.",
-        subheadline: "Your induction into the world of artistic independence starts now. Stop playing their game. Start building your own.",
-        cta_text: "Join the Uprising",
-        cta_link: "/membership",
-    }
-];
+const heroSlide = {
+    id: "hero-slide-1",
+    imageId: "hero-artist-stage",
+    headline: "Don't Just Survive the Music Industry. Conquer It.",
+    subheadline: "Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to build an empire.",
+    cta_text: "Explore the Syllabus",
+    cta_link: "/syllabus",
+};
+
 
 const featureCards = [
     {
@@ -156,147 +107,102 @@ const testimonials = [
     }
 ]
 
-const DotButton = (props: { selected: boolean; onClick: () => void }) => {
-    const { selected, onClick } = props;
-    return (
-        <button
-            className={cn(
-                "h-2 w-2 rounded-full transition-all duration-300",
-                selected ? "w-4 bg-primary" : "bg-muted-foreground/50"
-            )}
-            type="button"
-            onClick={onClick}
-        />
-    );
-};
-
 export default function Home() {
   const coursesByQuarter = courses.reduce((acc, course) => {
     (acc[course.quarter] = acc[course.quarter] || []).push(course);
     return acc;
   }, {} as Record<number, Course[]>);
   
-  const plugins = useRef([
-      Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true }),
-      Fade()
-    ]);
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: false })
+  )
     
-    const [api, setApi] = useState<CarouselApi>();
-    const [current, setCurrent] = useState(0);
-
-    useEffect(() => {
-        if (!api) {
-            return;
-        }
-        setCurrent(api.selectedScrollSnap());
-        api.on("select", () => {
-            setCurrent(api.selectedScrollSnap());
-        });
-    }, [api]);
-
-    const scrollTo = useCallback((index: number) => {
-        api?.scrollTo(index);
-    }, [api]);
+  const { image, imageHint } = getImageData(heroSlide.imageId);
 
   return (
     <div>
         <section className="relative w-full h-screen text-white">
-            <Carousel
-                setApi={setApi}
-                plugins={plugins.current}
-                className="w-full h-full embla-fade"
-                opts={{ loop: true }}
-            >
-                <CarouselContent className="h-full">
-                    {heroSlides.map(slide => {
-                        const { image, imageHint } = getImageData(slide.imageId);
-                        return (
-                             <CarouselItem key={slide.id} className="h-full">
-                                <div className="w-full h-full">
-                                    <Image
-                                        src={image}
-                                        alt={slide.headline}
-                                        fill
-                                        className="object-cover"
-                                        priority
-                                        data-ai-hint={imageHint}
-                                    />
-                                    <div className="absolute inset-0 bg-black/60" />
-                                    <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-                                        <div className="container mx-auto px-4 max-w-5xl">
-                                            <div className="flex items-center justify-center space-x-6">
-                                                <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-left max-w-md">
-                                                    {slide.headline}
-                                                </h1>
-                                                <span className="text-4xl font-headline text-primary">•</span>
-                                                <p className="text-xl md:text-2xl text-muted-foreground text-right max-w-md">
-                                                    {slide.subheadline}
-                                                </p>
-                                            </div>
-                                            <Button size="lg" asChild className="mt-8">
-                                                <Link href={slide.cta_link}>{slide.cta_text} <ArrowRight className="ml-2" /></Link>
-                                            </Button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </CarouselItem>
-                        )
-                    })}
-                </CarouselContent>
-            </Carousel>
-             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-                {heroSlides.map((_, index) => (
-                    <DotButton
-                        key={index}
-                        selected={index === current}
-                        onClick={() => scrollTo(index)}
-                    />
-                ))}
+            <div className="w-full h-full">
+                <Image
+                    src={image}
+                    alt={heroSlide.headline}
+                    fill
+                    className="object-cover"
+                    priority
+                    data-ai-hint={imageHint}
+                />
+                <div className="absolute inset-0 bg-black/60" />
+                <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+                    <div className="container mx-auto px-4 max-w-5xl">
+                        <div className="flex items-center justify-center space-x-6">
+                            <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-left max-w-md">
+                                {heroSlide.headline}
+                            </h1>
+                            <span className="text-4xl font-headline text-primary">•</span>
+                            <p className="text-xl md:text-2xl text-muted-foreground text-right max-w-md">
+                                {heroSlide.subheadline}
+                            </p>
+                        </div>
+                        <Button size="lg" asChild className="mt-8">
+                            <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
+                        </Button>
+                    </div>
+                </div>
             </div>
         </section>
         
-        <section className="py-20 bg-background">
-            <div className="container mx-auto px-4">
-                 <Carousel
-                    opts={{
-                        align: "start",
-                        loop: true,
-                    }}
-                    plugins={[
-                        Autoplay({
-                          delay: 2000,
-                        }),
-                      ]}
-                    className="w-full"
-                >
-                    <CarouselContent className="-ml-0">
-                        {[...featureCards, ...featureCards].map((feature, index) => {
-                            const { image, imageHint } = getImageData(feature.imageId);
-                            return (
-                            <CarouselItem key={index} className="basis-full md:basis-1/2 lg:basis-1/3 p-0">
-                                <div className="h-full p-1">
-                                    <div className="group relative h-full overflow-hidden rounded-lg">
-                                        <Image
-                                            src={image}
-                                            alt={feature.title}
-                                            fill
-                                            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                                            data-ai-hint={imageHint}
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
-                                        <div className="relative h-full flex flex-col justify-end p-6 text-white">
-                                            <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
-                                                <feature.icon className="w-8 h-8 text-primary"/>
-                                            </div>
-                                            <h3 className="text-xl font-headline font-semibold mb-2">{feature.title}</h3>
-                                            <p className="text-sm text-primary-foreground/80 flex-grow">{feature.description}</p>
-                                        </div>
+        <section className="py-20 bg-background overflow-hidden">
+             <div className="marquee">
+                <div className="marquee__group">
+                    {[...featureCards, ...featureCards].map((feature, index) => {
+                        const { image, imageHint } = getImageData(feature.imageId);
+                        return (
+                        <div key={index} className="marquee__item">
+                            <div className="group relative h-full w-full overflow-hidden rounded-lg">
+                                <Image
+                                    src={image}
+                                    alt={feature.title}
+                                    fill
+                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                                    data-ai-hint={imageHint}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
+                                <div className="relative h-full flex flex-col justify-end p-6 text-white">
+                                    <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
+                                        <feature.icon className="w-8 h-8 text-primary"/>
                                     </div>
+                                    <h3 className="text-xl font-headline font-semibold mb-2">{feature.title}</h3>
+                                    <p className="text-sm text-primary-foreground/80 flex-grow">{feature.description}</p>
                                 </div>
-                            </CarouselItem>
-                        )})}
-                    </CarouselContent>
-                </Carousel>
+                            </div>
+                        </div>
+                    )})}
+                </div>
+                <div aria-hidden="true" className="marquee__group">
+                     {[...featureCards, ...featureCards].map((feature, index) => {
+                        const { image, imageHint } = getImageData(feature.imageId);
+                        return (
+                        <div key={index} className="marquee__item">
+                            <div className="group relative h-full w-full overflow-hidden rounded-lg">
+                                <Image
+                                    src={image}
+                                    alt={feature.title}
+                                    fill
+                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                                    data-ai-hint={imageHint}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent" />
+                                <div className="relative h-full flex flex-col justify-end p-6 text-white">
+                                    <div className="p-3 rounded-md bg-primary/20 border border-primary/30 mb-4 w-fit">
+                                        <feature.icon className="w-8 h-8 text-primary"/>
+                                    </div>
+                                    <h3 className="text-xl font-headline font-semibold mb-2">{feature.title}</h3>
+                                    <p className="text-sm text-primary-foreground/80 flex-grow">{feature.description}</p>
+                                </div>
+                            </div>
+                        </div>
+                    )})}
+                </div>
             </div>
         </section>
 
