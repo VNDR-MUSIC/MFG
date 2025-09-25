@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,6 +8,7 @@ import { courses } from "@/lib/courses";
 import CertificateDisplay from "@/components/certificate/CertificateDisplay";
 import { Button } from "@/components/ui/button";
 import { Download, Loader2 } from "lucide-react";
+import Confetti from "@/components/ui/confetti";
 
 export default function CertificatePage() {
     const params = useParams();
@@ -40,6 +42,7 @@ export default function CertificatePage() {
 
     return (
         <div className="container mx-auto px-4 py-12">
+            <Confetti run={!!completionDate} />
              <section className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight mb-2">
                     Certificate of Completion

@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle, XCircle, Award } from 'lucide-react';
 import Link from 'next/link';
+import Confetti from '@/components/ui/confetti';
 
 export default function QuizPage() {
   const params = useParams();
@@ -56,6 +57,7 @@ export default function QuizPage() {
   if (isSubmitted) {
     return (
       <div className="container mx-auto px-4 py-12">
+        <Confetti run={isSubmitted && percentage >= 80} numberOfPieces={percentage >= 100 ? 1000 : 500} />
         <Card className="max-w-2xl mx-auto animated-gradient-border">
             <div className="bg-card/80 backdrop-blur-sm rounded-lg">
                 <CardHeader className="text-center">

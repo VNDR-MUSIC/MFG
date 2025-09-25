@@ -29,6 +29,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Send } from "lucide-react";
 import { submitApplication } from "./actions";
+import Confetti from "@/components/ui/confetti";
 
 const applicationSchema = z.object({
   fullName: z.string().min(3, { message: "Full name must be at least 3 characters." }),
@@ -82,6 +83,7 @@ export default function ApplyPage() {
   if (submitted) {
     return (
         <div className="relative flex items-center justify-center min-h-[calc(100vh-3.5rem)] w-full">
+            <Confetti run={submitted} />
             <Image
                 src="https://picsum.photos/seed/thank-you/1920/1080"
                 alt="Abstract background"
