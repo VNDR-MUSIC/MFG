@@ -135,11 +135,11 @@ export default function Home() {
                                 {heroSlide.headline}
                             </h1>
                             <span className="text-4xl font-headline text-primary my-4 md:my-0">•</span>
-                            <div className="flex flex-col items-center md:items-end">
-                                <p className="text-xl md:text-2xl text-muted-foreground text-center md:text-right max-w-md">
+                            <div className="flex flex-col items-center md:items-start">
+                                <p className="text-xl md:text-2xl text-muted-foreground text-center md:text-left max-w-md">
                                     {heroSlide.subheadline}
                                 </p>
-                                <Button size="lg" asChild className="mt-8 w-full md:w-auto md:ml-auto">
+                                <Button size="lg" asChild className="mt-8 w-full md:w-auto">
                                     <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
                                 </Button>
                             </div>
