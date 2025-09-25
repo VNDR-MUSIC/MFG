@@ -110,7 +110,7 @@ export default function Home() {
   const [api, setApi] = useState<CarouselApi>()
   const [inView, setInView] = useState<number[]>([])
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!api) {
       return
     }
@@ -211,7 +211,7 @@ export default function Home() {
                           )}
                         >
                           <div className="p-4 rounded-md bg-white/20 border border-white/30 mr-6">
-                            <feature.icon className="w-12 h-12 text-white" />
+                            <feature.icon className="w-10 h-10 text-white" />
                           </div>
                           <div>
                             <h3 className="text-3xl font-headline font-semibold mb-2">{feature.title}</h3>
@@ -314,5 +314,4 @@ export default function Home() {
         </div>
     </div>
   );
-
-    
+}
