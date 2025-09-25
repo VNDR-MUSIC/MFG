@@ -3,247 +3,247 @@
     {
       "id": "course-artists-code",
       "description": "An image representing an artist's blueprint or plan.",
-      "imageUrl": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNvbXBvc2l0aW9ufGVufDB8fHx8MTc2MTAwOTU1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1561447920-aa5c68129cff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bXVzaWMlMjBjb21wb3NpdGlvbnxlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music composition"
     },
     {
       "id": "course-paper-trail",
       "description": "An image representing intellectual property and security.",
-      "imageUrl": "https://images.unsplash.com/photo-1589998059171-988d887df646?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNvbnRyYWN0fGVufDB8fHx8MTc2MDU5ODMyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1645536107287-59088714a788?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNvbnRyYWN0fGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music contract"
     },
     {
       "id": "course-monetize-shadows",
       "description": "An image representing alternative income streams and royalties.",
-      "imageUrl": "https://images.unsplash.com/photo-1581441369787-84b242d633c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtdXNpYyUyMHByb2R1Y2VyfGVufDB8fHx8MTc1OTQ4NDg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1582024959432-aee9b60ff4e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHByb2R1Y2VyfGVufDB8fHx8MTc1ODczOTcyOHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music producer"
     },
     {
       "id": "course-publishers-gambit",
       "description": "An image of contracts and legal documents.",
-      "imageUrl": "https://images.unsplash.com/photo-1562564055-71e051d33c19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb250cmFjdCUyMHNpZ25pbmd8ZW58MHx8fHwxNzU4NzQ4ODE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1521791055366-0d553872125f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb250cmFjdCUyMHNpZ25pbmd8ZW58MHx8fHwxNzU4NzQ4ODE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "contract signing"
     },
     {
       "id": "course-algorithm-override",
       "description": "An abstract image representing social media algorithms.",
-      "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NpYWwlMjBtZWRpYSUyMGljb25zfGVufDB8fHx8MTc2MTAwOTYyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1517292987719-0369a794ec0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTg3MzQyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "social media"
     },
     {
       "id": "course-streaming-secrets",
       "description": "An image related to music streaming services.",
-      "imageUrl": "https://images.unsplash.com/photo-1611162616805-6a4a5a5c37ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1495434942214-9b525bba74e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtdXNpYyUyMHN0cmVhbWluZ3xlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music streaming"
     },
     {
       "id": "course-direct-access",
       "description": "An image showing direct-to-consumer sales, like merchandise.",
-      "imageUrl": "https://images.unsplash.com/photo-1580991912443-41a94a21a6e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1585930346653-83e98c0ff69c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtdXNpYyUyMG1lcmNoYW5kaXNlfGVufDB8fHx8MTc1ODg0MjM4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music merchandise"
     },
     {
       "id": "course-ghost-key",
       "description": "An image of a backstage pass or exclusive event.",
-      "imageUrl": "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGV2ZW50fGVufDB8fHx8MTc2MTAwOTY5OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1704919262638-c801f6531c0a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdXNpYyUyMGV2ZW50fGVufDB8fHx8MTc1ODgwNDg4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music event"
     },
     {
       "id": "course-scam-bible",
       "description": "An image with a warning or alert sign, representing scams.",
-      "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHNjYW18ZW58MHx8fHwxNzY1ODgxMjUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "music scam"
+      "imageUrl": "https://images.unsplash.com/photo-1567539565392-01fc443434f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3YXJuaW5nJTIwc2lnbnxlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "warning sign"
     },
     {
       "id": "course-negotiators-art",
       "description": "An image of a negotiation or meeting.",
-      "imageUrl": "https://images.unsplash.com/photo-1549923746-c502d488b3ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZWFsJTIwaGFuZHNoYWtlfGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1712571674564-0621d28bcd9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZWFsJTIwaGFuZHNoYWtlfGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "deal handshake"
     },
     {
       "id": "course-tour-of-duty",
       "description": "An image of a tour bus or live concert.",
-      "imageUrl": "https://images.unsplash.com/photo-1527259693341-cbc6f91e4d6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsaXZlJTIwY29uY2VydHxlbnwwfHx8fDE3NTg4Mjg1NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1619973226698-b77a5b5dd14b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXZlJTIwY29uY2VydHxlbnwwfHx8fDE3NTg4Mjg1NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "live concert"
     },
     {
       "id": "course-revenue-hydra",
       "description": "An image showing multiple branching paths, representing diverse income.",
-      "imageUrl": "https://images.unsplash.com/photo-1639755242279-80c05950891d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
+      "imageUrl": "https://images.unsplash.com/photo-1559121060-686a11356a87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdXNpYyUyMHJveWFsdGllc3xlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music royalties"
     },
     {
       "id": "course-legacy-code",
       "description": "An image of an archive or vault, representing legacy.",
-      "imageUrl": "https://images.unsplash.com/photo-1588532218970-c2cab983746a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx2aW55bCUyMHJlY29yZHN8ZW58MHx8fHwxNzU4NzMzODMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1582730147924-d92f4da00252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aW55bCUyMHJlY29yZHN8ZW58MHx8fHwxNzU4ODMzNTY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "vinyl records"
     },
     {
       "id": "course-blockchain-bandit",
       "description": "An image representing blockchain or cryptocurrency.",
-      "imageUrl": "https://images.unsplash.com/photo-1643686881664-1fea30b34787?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGJsb2NrY2hhaW58ZW58MHx8fHwxNzY0NzAxNzUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1656231267321-282e40e05d24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtdXNpYyUyMGJsb2NrY2hhaW58ZW58MHx8fHwxNzU4ODQyMzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music blockchain"
     },
     {
       "id": "hero-artist-stage",
       "description": "Artist performing on stage for the hero section.",
-      "imageUrl": "https://images.unsplash.com/photo-1547926233-a3d546944a6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHBlcmZvcm1hbmNlfGVufDB8fHx8MTc2MTAwOTgyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1671079654265-72bb8e210856?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdXNpYyUyMHBlcmZvcm1hbmNlfGVufDB8fHx8MTc1ODc4NjI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music performance"
     },
     {
       "id": "roadmap-background",
       "description": "An abstract image representing a journey or path.",
-      "imageUrl": "https://images.unsplash.com/photo-1549499839-a9a7061f28b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcnRpc3QlMjBqb3VybmV5fGVufDB8fHx8MTc2NDcwMTgwMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758521233100-27522d4ff674?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhcnRpc3QlMjBqb3VybmV5fGVufDB8fHx8MTc1ODg0MjM4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "artist journey"
     },
     {
       "id": "hero-production",
       "description": "A focused shot of a music producer at a mixing console.",
-      "imageUrl": "https://images.unsplash.com/photo-1581441369787-84b242d633c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtdXNpYyUyMHByb2R1Y2VyfGVufDB8fHx8MTc1OTQ4NDg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1602785157071-103d66e87cfc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtdXNpYyUyMHByb2R1Y2VyfGVufDB8fHx8MTc1ODczOTcyOHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music producer"
     },
     {
       "id": "hero-networking",
       "description": "A group of creative people collaborating in a modern space.",
-      "imageUrl": "https://images.unsplash.com/photo-1556761175-b413da4baf72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMG5ldHdvcmtpbmd8ZW58MHx8fHwxNzU5NDg0OTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1695606392750-fd4671b44564?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3JlYXRpdmUlMjBuZXR3b3JraW5nfGVufDB8fHx8MTc1ODg0MjM4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "creative networking"
     },
     {
       "id": "hero-crowd",
       "description": "A large, energetic crowd at a music festival or concert.",
-      "imageUrl": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGZlc3RpdmFsJTIwY3Jvd2R8ZW58MHx8fHwxNzU5NDg1MDI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1603190287605-e6ade32fa852?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmZXN0aXZhbCUyMGNyb3dkfGVufDB8fHx8MTc1ODgxMTM1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "festival crowd"
     },
     {
       "id": "hero-studio-vibe",
       "description": "A stylish, modern recording studio with ambient lighting.",
-      "imageUrl": "https://images.unsplash.com/photo-1590602848959-1c4314e3592e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWNvcmRpbmclMjBzdHVkaW8lMjBsaWdodGluZ3xlbnwwfHx8fDE3NTk0ODUxMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1610719885572-e032f944dcf9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHVkaW8lMjBsaWdodGluZ3xlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "studio lighting"
     },
     {
       "id": "university-seal",
       "description": "Official-looking seal for the university.",
-      "imageUrl": "https://images.unsplash.com/photo-1599664234229-e85443df991a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHNlYWx8ZW58MHx8fHwxNzYxMDA5OTI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "music seal"
+      "imageUrl": "https://images.unsplash.com/photo-1618349132258-cf0c9c3bd097?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dW5pdmVyc2l0eSUyMHNlYWx8ZW58MHx8fHwxNzU4ODIzMjY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "university seal"
     },
     {
       "id": "signature-placeholder",
       "description": "A placeholder for a person's signature.",
-      "imageUrl": "https://images.unsplash.com/photo-1588649818817-f34e67d2639a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaWduYXR1cmV8ZW58MHx8fHwxNzYxMDA5OTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1643224781823-5a6ed8e0835c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzaWduYXR1cmV8ZW58MHx8fHwxNzU4NzQ1MTgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "signature"
     },
     {
       "id": "feature-contract",
       "description": "An image representing contract analysis.",
-      "imageUrl": "https://images.unsplash.com/photo-1589998059171-988d887df646?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNvbnRyYWN0fGVufDB8fHx8MTc2MDU5ODMyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1675446730884-fcf0321a7672?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bXVzaWMlMjBjb250cmFjdHxlbnwwfHx8fDE3NTg4MjMyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music contract"
     },
     {
       "id": "feature-social",
       "description": "An image representing social media analysis.",
-      "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NpYWwlMjBtZWRpYSUyMGljb25zfGVufDB8fHx8MTc2MDU5ODQwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1573152143286-0c422b4d2175?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTg3MzQyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "social media"
     },
     {
       "id": "feature-revenue",
       "description": "An image representing revenue diversification.",
-      "imageUrl": "https://images.unsplash.com/photo-1639755242279-80c05950891d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHJveWFsdGllc3xlbnwwfHx8fDE3NjQ3MDE3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1626539896924-b328af4ef01d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtdXNpYyUyMHJveWFsdGllc3xlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music royalties"
     },
     {
       "id": "feature-curriculum",
       "description": "An image representing curriculum access.",
-      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZWFybmluZyUyMGNvdXJzZXxlbnwwfHx8fDE3NjA1OTg1MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1542744094-24638eff58bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsZWFybmluZyUyMGNvdXJzZXxlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "learning course"
     },
     {
       "id": "feature-network",
       "description": "An image representing an exclusive network.",
-      "imageUrl": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMG5ldHdvcmt8ZW58MHx8fHwxNzYwNTk4NTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1565194745451-b5b5d894e045?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtdXNpYyUyMG5ldHdvcmt8ZW58MHx8fHwxNzU4ODQyMzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music network"
     },
     {
       "id": "feature-roadmap",
       "description": "An image representing a personalized roadmap.",
-      "imageUrl": "https://images.unsplash.com/photo-1604328698692-f76ea9498e7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHJvYWRtYXB8ZW58MHx8fHwxNzY0NzAxODQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1650902565793-c2eb262aefbc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdXNpYyUyMHJvYWRtYXB8ZW58MHx8fHwxNzU4ODQyMzgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music roadmap"
     },
     {
       "id": "feature-distribution",
       "description": "An image representing direct distribution.",
-      "imageUrl": "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaXN0cmlidXRpb24lMjBsb2dvc3xlbnwwfHx8fDE3NjA1OTg2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1604060206583-e95777e4a4c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkaXN0cmlidXRpb24lMjBsb2dvc3xlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "distribution logos"
     },
     {
       "id": "syllabus-discipline",
       "description": "Image for discipline month.",
-      "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHN0dWRpb3xlbnwwfHx8fDE3NjQ3MDIxNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHN0dWRpb3xlbnwwfHx8fDE3NTg3ODkwMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music studio"
     },
     {
       "id": "syllabus-mindset",
       "description": "Image for mindset month.",
-      "imageUrl": "https://images.unsplash.com/photo-1559523182-a284c3fb7cff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpY2lhbiUyMHBsYW5uaW5nfGVufDB8fHx8fDE3NjQ3MDIxNzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1545132059-a90e55c5286c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtdXNpY2lhbiUyMHBsYW5uaW5nfGVufDB8fHx8MTc1ODg0MjM4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "musician planning"
     },
     {
       "id": "syllabus-communication",
       "description": "Image for communication month.",
-      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMG1lZXRpbmd8ZW58MHx8fHwxNzY0NzAyMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1676130935509-00cd240df8fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bXVzaWMlMjBtZWV0aW5nfGVufDB8fHx8MTc1ODg0MjM4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music meeting"
     },
     {
       "id": "syllabus-financial",
       "description": "Image for financial month.",
-      "imageUrl": "https://images.unsplash.com/photo-1579621970795-87facc2f976d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGZpbmFuY2V8ZW58MHx8fHwxNzY0NzAyMjMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1697488715911-0a33519b1b01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtdXNpYyUyMGZpbmFuY2V8ZW58MHx8fHwxNzU4ODQyMzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music finance"
     },
     {
       "id": "syllabus-branding",
       "description": "Image for branding month.",
-      "imageUrl": "https://images.unsplash.com/photo-1560972550-93317b658a12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGJyYW5kaW5nfGVufDB8fHx8fDE3NjQ3MDIyNTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1572949129223-3c6a6f1ee244?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bXVzaWMlMjBicmFuZGluZ3xlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music branding"
     },
     {
       "id": "syllabus-digital",
       "description": "Image for digital mastery month.",
-      "imageUrl": "https://images.unsplash.com/photo-1554378399-3a8a5e847978?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpY2lhbiUyMG9uJTIwcGhvbmV8ZW58MHx8fHwxNzY0NzAyMjY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1617209616906-77fff734aa10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bXVzaWNpYW4lMjBwaG9uZXxlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "musician phone"
     },
     {
       "id": "syllabus-creativity",
       "description": "Image for creativity month.",
-      "imageUrl": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNyZWF0aXZpdHl8ZW58MHx8fHwxNzY0NzAyMjg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1661922031222-7f316ee30ff6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtdXNpYyUyMGNyZWF0aXZpdHl8ZW58MHx8fHwxNzU4ODQyMzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music creativity"
     },
     {
       "id": "syllabus-health",
       "description": "Image for health month.",
-      "imageUrl": "https://images.unsplash.com/photo-1548690312-e3b511d5b111?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpY2lhbiUyMGhlYWx0aHxlbnwwfHx8fDE3NjQ3MDIzMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1649835580580-a2f5bed8ec1f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtdXNpY2lhbiUyMGhlYWx0aHxlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "musician health"
     },
     {
       "id": "syllabus-culture",
       "description": "Image for culture month.",
-      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGN1bHR1cmV8ZW58MHx8fHwxNzY0NzAyMzIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1581296293947-a62e95414689?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtdXNpYyUyMGN1bHR1cmV8ZW58MHx8fHwxNzU4ODQyMzgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music culture"
     },
     {
       "id": "syllabus-learning",
       "description": "Image for learning month.",
-      "imageUrl": "https://images.unsplash.com/photo-1518676590629-3d96b504b3c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3NjQ3MDIzNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758524944186-cf2016869381?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtdXNpYyUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3NTg4NDIzODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music education"
     },
     {
       "id": "syllabus-expansion",
       "description": "Image for expansion month.",
-      "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGJ1c2luZXNzfGVufDB8fHx8fDE3NjQ3MDIzNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1490810194309-344b3661ba39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtdXNpYyUyMGJ1c2luZXNzfGVufDB8fHx8MTc1ODg0MjM4MXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music business"
     },
     {
       "id": "syllabus-legacy",
       "description": "Image for legacy month.",
-      "imageUrl": "https://images.unsplash.com/photo-1585728748416-a3b51b320a14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGxlZ2FjeXxlbnwwfHx8fDE3NjQ3MDIzODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1499415479124-43c32433a620?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdXNpYyUyMGxlZ2FjeXxlbnwwfHx8fDE3NTg4NDIzODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music legacy"
     }
   ]
