@@ -3,181 +3,181 @@
     {
       "id": "course-artists-code",
       "description": "An image representing an artist's blueprint or plan.",
-      "imageUrl": "https://picsum.photos/seed/artistdesk/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1613746203812-717e6e5db3da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhcnRpc3QlMjBkZXNrfGVufDB8fHx8MTc1ODgyMzI2OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "artist desk"
     },
     {
       "id": "course-paper-trail",
       "description": "An image representing intellectual property and security.",
-      "imageUrl": "https://picsum.photos/seed/musiccontract/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1730842821749-d0f55aef0389?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtdXNpYyUyMGNvbnRyYWN0fGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music contract"
     },
     {
       "id": "course-monetize-shadows",
       "description": "An image representing alternative income streams and royalties.",
-      "imageUrl": "https://picsum.photos/seed/mixingboard/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1525022340574-113732565927?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtaXhpbmclMjBib2FyZHxlbnwwfHx8fDE3NTg3MTY1ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mixing board"
     },
     {
       "id": "course-publishers-gambit",
       "description": "An image of contracts and legal documents.",
-      "imageUrl": "https://picsum.photos/seed/contractsigning/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1562564055-71e051d33c19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb250cmFjdCUyMHNpZ25pbmd8ZW58MHx8fHwxNzU4NzQ4ODE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "contract signing"
     },
     {
       "id": "course-algorithm-override",
       "description": "An abstract image representing social media algorithms.",
-      "imageUrl": "https://picsum.photos/seed/phonemusic/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1684508344793-17edd14d26fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGhvbmUlMjBtdXNpY3xlbnwwfHx8fDE3NTg4MjMyNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "phone music"
     },
     {
       "id": "course-streaming-secrets",
       "description": "An image related to music streaming services.",
-      "imageUrl": "https://picsum.photos/seed/headphones/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1752055838093-caadc907d874?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoZWFkcGhvbmVzJTIwYXVkaW98ZW58MHx8fHwxNzU4ODI3MDU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "headphones audio"
     },
     {
       "id": "course-direct-access",
       "description": "An image showing direct-to-consumer sales, like merchandise.",
-      "imageUrl": "https://picsum.photos/seed/artistmerch/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1726731315629-55d269559858?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcnRpc3QlMjBtZXJjaGFuZGlzZXxlbnwwfHx8fDE3NTg4MjMyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "artist merchandise"
     },
     {
       "id": "course-ghost-key",
       "description": "An image of a backstage pass or exclusive event.",
-      "imageUrl": "https://picsum.photos/seed/vippass/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1526904701202-d6ccd5c4b9ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx2aXAlMjBwYXNzfGVufDB8fHx8MTc1ODgxNDcyNnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "vip pass"
     },
     {
       "id": "course-scam-bible",
       "description": "An image with a warning or alert sign, representing scams.",
-      "imageUrl": "https://picsum.photos/seed/warning/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1501967111356-35219aeb2ea1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXJuaW5nJTIwc2lnbnxlbnwwfHx8fDE3NTg3NDIzODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "warning sign"
     },
     {
       "id": "course-negotiators-art",
       "description": "An image of a negotiation or meeting.",
-      "imageUrl": "https://picsum.photos/seed/dealhandshake/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1549923746-c502d488b3ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZWFsJTIwaGFuZHNoYWtlfGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "deal handshake"
     },
     {
       "id": "course-tour-of-duty",
       "description": "An image of a tour bus or live concert.",
-      "imageUrl": "https://picsum.photos/seed/liveconcert/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1527259693341-cbc6f91e4d6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsaXZlJTIwY29uY2VydHxlbnwwfHx8fDE3NTg4Mjg1NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "live concert"
     },
     {
       "id": "course-revenue-hydra",
       "description": "An image showing multiple branching paths, representing diverse income.",
-      "imageUrl": "https://picsum.photos/seed/musicproduction/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1563330232-57114bb0823c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtdXNpYyUyMHByb2R1Y3Rpb258ZW58MHx8fHwxNzU4ODE3NDY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music production"
     },
     {
       "id": "course-legacy-code",
       "description": "An image of an archive or vault, representing legacy.",
-      "imageUrl": "https://picsum.photos/seed/vinylrecords/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1588532218970-c2cab983746a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx2aW55bCUyMHJlY29yZHN8ZW58MHx8fHwxNzU4NzMzODMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "vinyl records"
     },
     {
       "id": "course-blockchain-bandit",
       "description": "An image representing blockchain or cryptocurrency.",
-      "imageUrl": "https://picsum.photos/seed/digital/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1643686881664-1fea30b34787?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzU4ODExMzI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital abstract"
     },
     {
       "id": "hero-artist-stage",
       "description": "Artist performing on stage for the hero section.",
-      "imageUrl": "https://picsum.photos/seed/concertstage/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1754015330622-2ec0f2dc6992?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhcnRpc3QlMjBzdGFnZXxlbnwwfHx8fDE3NTg4MjMyNjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "artist stage"
     },
     {
       "id": "roadmap-background",
       "description": "An abstract image representing a journey or path.",
-      "imageUrl": "https://picsum.photos/seed/journey/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1657639845831-5095b88c841b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxqb3VybmV5JTIwcGF0aHxlbnwwfHx8fDE3NTg4MjMyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "journey path"
     },
     {
       "id": "syllabus-discipline",
       "description": "Image for discipline month.",
-      "imageUrl": "https://picsum.photos/seed/discipline/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1700836908421-93a58475ba63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcnRpc3QlMjB3b3JraW5nfGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "artist working"
     },
     {
       "id": "syllabus-mindset",
       "description": "Image for mindset month.",
-      "imageUrl": "https://picsum.photos/seed/mindset/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1721009714211-a4d1da7d05f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9jdXNlZCUyMGFydGlzdHxlbnwwfHx8fDE3NTg4MjMyNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "focused artist"
     },
     {
       "id": "syllabus-communication",
       "description": "Image for communication month.",
-      "imageUrl": "https://picsum.photos/seed/microphone/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1581464628523-fa4f91e15dc7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaWNyb3Bob25lJTIwcmVjb3JkaW5nfGVufDB8fHx8MTc1ODczMjg1MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "microphone recording"
     },
     {
       "id": "syllabus-financial",
       "description": "Image for financial month.",
-      "imageUrl": "https://picsum.photos/seed/money/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1603777953715-34882e3b002f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9uZXklMjBjYXNofGVufDB8fHx8MTc1ODgxMTk0OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "money cash"
     },
     {
       "id": "syllabus-branding",
       "description": "Image for branding month.",
-      "imageUrl": "https://picsum.photos/seed/branding/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1720329461017-d6ed9f66beb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmFuZCUyMGRlc2lnbnxlbnwwfHx8fDE3NTg4MjMyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "brand design"
     },
     {
       "id": "syllabus-digital",
       "description": "Image for digital mastery month.",
-      "imageUrl": "https://picsum.photos/seed/digitalmastery/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1755541516450-644adb257ad0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MXwxfHNlYXJjaHw4fHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTg3MzQyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "social media"
     },
     {
       "id": "syllabus-creativity",
       "description": "Image for creativity month.",
-      "imageUrl": "https://picsum.photos/seed/creativity/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1613292136906-32a449d4ec7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcnRpc3QlMjBwYWludGluZ3xlbnwwfHx8fDE3NTg4MDUzNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "artist painting"
     },
     {
       "id": "syllabus-health",
       "description": "Image for health month.",
-      "imageUrl": "https://picsum.photos/seed/health/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1607962837359-5e7e89f86776?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFsdGh5JTIwbGlmZXN0eWxlfGVufDB8fHx8MTc1ODczNzM5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "healthy lifestyle"
     },
     {
       "id": "syllabus-culture",
       "description": "Image for culture month.",
-      "imageUrl": "https://picsum.photos/seed/culture/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1556484687-30636164638b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkaXZlcnNlJTIwcGVvcGxlfGVufDB8fHx8MTc1ODc4MzA0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "diverse people"
     },
     {
       "id": "syllabus-learning",
       "description": "Image for learning month.",
-      "imageUrl": "https://picsum.photos/seed/learning/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1595111633191-7a8c1b0f7f98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjByZWFkaW5nfGVufDB8fHx8MTc1ODc5ODY5MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person reading"
     },
     {
       "id": "syllabus-expansion",
       "description": "Image for expansion month.",
-      "imageUrl": "https://picsum.photos/seed/business/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1709715357520-5e1047a2b691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzU4Nzk0NjYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "business meeting"
     },
     {
       "id": "syllabus-legacy",
       "description": "Image for legacy month.",
-      "imageUrl": "https://picsum.photos/seed/legacy/1920/1080",
+      "imageUrl": "https://images.unsplash.com/photo-1689743594640-1d36f6f3a17a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvbGQlMjBib29rfGVufDB8fHx8MTc1ODc4Mzc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "old book"
     },
     {
       "id": "university-seal",
       "description": "Official-looking seal for the university.",
-      "imageUrl": "https://picsum.photos/seed/universityseal/200/200",
+      "imageUrl": "https://images.unsplash.com/photo-1572916289328-eca59d6903ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx1bml2ZXJzaXR5JTIwc2VhbHxlbnwwfHx8fDE3NTg4MjMyNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "university seal"
     },
     {
       "id": "signature-placeholder",
       "description": "A placeholder for a person's signature.",
-      "imageUrl": "https://picsum.photos/seed/signature/400/100",
+      "imageUrl": "https://images.unsplash.com/photo-1721492134958-b192339c7821?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzaWduYXR1cmUlMjBzY3JpcHR8ZW58MHx8fHwxNzU4ODIzMjY2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "signature script"
     }
   ]
