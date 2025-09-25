@@ -97,6 +97,30 @@
       "imageHint": "journey path"
     },
     {
+      "id": "hero-production",
+      "description": "A focused shot of a music producer at a mixing console.",
+      "imageUrl": "https://images.unsplash.com/photo-1581441369787-84b242d633c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtdXNpYyUyMHByb2R1Y2VyfGVufDB8fHx8MTc1OTQ4NDg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music producer"
+    },
+    {
+      "id": "hero-networking",
+      "description": "A group of creative people collaborating in a modern space.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-b413da4baf72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMG5ldHdvcmtpbmd8ZW58MHx8fHwxNzU5NDg0OTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "creative networking"
+    },
+    {
+      "id": "hero-crowd",
+      "description": "A large, energetic crowd at a music festival or concert.",
+      "imageUrl": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGZlc3RpdmFsJTIwY3Jvd2R8ZW58MHx8fHwxNzU5NDg1MDI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "festival crowd"
+    },
+    {
+      "id": "hero-studio-vibe",
+      "description": "A stylish, modern recording studio with ambient lighting.",
+      "imageUrl": "https://images.unsplash.com/photo-1590602848959-1c4314e3592e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWNvcmRpbmclMjBzdHVkaW8lMjBsaWdodGluZ3xlbnwwfHx8fDE3NTk0ODUxMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "studio lighting"
+    },
+    {
       "id": "syllabus-discipline",
       "description": "Image for discipline month.",
       "imageUrl": "https://images.unsplash.com/photo-1700836908421-93a58475ba63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcnRpc3QlMjB3b3JraW5nfGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
@@ -111,7 +135,7 @@
     {
       "id": "syllabus-communication",
       "description": "Image for communication month.",
-      "imageUrl": "https://images.unsplash.com/photo-1581464628523-fa4f91e15dc7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaWNyb3Bob25lJTIwcmVjb3JkaW5nfGVufDB8fHx8MTc1ODczMjg1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1581464628523-fa4f91e4d6e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaWNyb3Bob25lJTIwcmVjb3JkaW5nfGVufDB8fHx8MTc1ODczMjg1MHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "microphone recording"
     },
     {

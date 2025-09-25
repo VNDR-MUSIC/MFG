@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useRef } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
 import { courses } from "@/lib/courses";
@@ -12,7 +12,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselApi } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
@@ -37,44 +37,58 @@ const heroSlides = [
         imageId: "hero-artist-stage",
         headline: "Don't Just Survive the Music Industry. Conquer It.",
         subheadline: "Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to build an empire.",
-        cta1_text: "Enroll Now",
-        cta1_link: "/membership",
-        cta2_text: "Explore Curriculum",
-        cta2_link: "/curriculum",
-        animation: {
-            subheadline: "animate-slide-in-from-left",
-            headline: "animate-slide-in-from-right",
-        }
+        cta_text: "Explore the Syllabus",
+        cta_link: "/syllabus",
     },
     {
         id: "hero-slide-2",
         imageId: "roadmap-background",
         headline: "From Artist to Empire Builder.",
         subheadline: "This isn't just another music course. It's a system designed to rewire your entire approach to the industry.",
-        cta1_text: "View the Roadmap",
-        cta1_link: "/roadmap",
-        cta2_text: "See the Syllabus",
-        cta2_link: "/syllabus",
-        animation: {
-            subheadline: "animate-in fade-in duration-1000",
-            headline: "animate-in fade-in duration-1000",
-        }
+        cta_text: "View the Roadmap",
+        cta_link: "/roadmap",
     },
     {
         id: "hero-slide-3",
         imageId: "course-legacy-code",
         headline: "Your Music is an Asset. Your Career is a Business.",
         subheadline: "Learn to master copyright, negotiate like a pro, and build a lasting legacy with a diversified revenue stream.",
-        cta1_text: "See the Tools",
-        cta1_link: "/tools/contract-analyzer",
-        cta2_text: "Join the Uprising",
-        cta2_link: "/membership",
-        animation: {
-            subheadline: "animate-fade-and-scale",
-            headline: "animate-fade-and-scale",
-        }
+        cta_text: "See the Tools",
+        cta_link: "/tools/contract-analyzer",
+    },
+    {
+        id: "hero-slide-4",
+        imageId: "hero-production",
+        headline: "Unlock Hidden Revenue Streams.",
+        subheadline: "Discover unconventional ways to monetize your music beyond streaming, from sync licensing to D2C sales.",
+        cta_text: "Monetize the Shadows",
+        cta_link: "/curriculum/monetize-the-shadows",
+    },
+    {
+        id: "hero-slide-5",
+        imageId: "hero-networking",
+        headline: "Infiltrate the Inner Circle.",
+        subheadline: "Gain access to the rooms where decisions are made. Learn the art of networking that gets you deals, not just handshakes.",
+        cta_text: "Get Your Ghost Key",
+        cta_link: "/curriculum/the-ghost-key",
+    },
+    {
+        id: "hero-slide-6",
+        imageId: "hero-crowd",
+        headline: "Build a Cult Following.",
+        subheadline: "Stop chasing passive listeners. Learn the psychological triggers that turn casual fans into a loyal, paying community.",
+        cta_text: "Override the Algorithm",
+        cta_link: "/curriculum/algorithm-override",
+    },
+    {
+        id: "hero-slide-7",
+        imageId: "hero-studio-vibe",
+        headline: "The Underground Awaits.",
+        subheadline: "Your induction into the world of artistic independence starts now. Stop playing their game. Start building your own.",
+        cta_text: "Join the Uprising",
+        cta_link: "/membership",
     }
-]
+];
 
 const featureCards = [
     {
@@ -133,12 +147,44 @@ const testimonials = [
     }
 ]
 
+const DotButton = (props: { selected: boolean; onClick: () => void }) => {
+    const { selected, onClick } = props;
+    return (
+        <button
+            className={cn(
+                "h-2 w-2 rounded-full transition-all duration-300",
+                selected ? "w-4 bg-primary" : "bg-muted-foreground/50"
+            )}
+            type="button"
+            onClick={onClick}
+        />
+    );
+};
+
 
 export default function Home() {
     const plugins = useRef([
       Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true }),
       Fade()
-    ])
+    ]);
+    
+    const [api, setApi] = useState<CarouselApi>();
+    const [current, setCurrent] = useState(0);
+
+    useEffect(() => {
+        if (!api) {
+            return;
+        }
+        setCurrent(api.selectedScrollSnap());
+        api.on("select", () => {
+            setCurrent(api.selectedScrollSnap());
+        });
+    }, [api]);
+
+    const scrollTo = useCallback((index: number) => {
+        api?.scrollTo(index);
+    }, [api]);
+
 
   const coursesByQuarter = courses.reduce((acc, course) => {
     (acc[course.quarter] = acc[course.quarter] || []).push(course);
@@ -149,6 +195,7 @@ export default function Home() {
     <div>
         <section className="relative w-full h-[80vh] min-h-[600px] text-white">
             <Carousel
+                setApi={setApi}
                 plugins={plugins.current}
                 className="w-full h-full embla-fade"
                 opts={{ loop: true }}
@@ -168,30 +215,17 @@ export default function Home() {
                                         data-ai-hint={imageHint}
                                     />
                                     <div className="absolute inset-0 bg-black/60" />
-                                    <div className="relative z-10 h-full flex flex-col justify-center items-center px-4">
-                                        <div className="container mx-auto">
-                                            <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-                                                <div className={cn("text-left", slide.animation.subheadline)}>
-                                                    <p className="text-lg md:text-xl text-muted-foreground max-w-md">
-                                                        {slide.subheadline}
-                                                    </p>
-                                                </div>
-                                                <div className="relative flex justify-end">
-                                                    <div className="hidden md:block absolute top-0 bottom-0 -left-4 w-px bg-accent/50"></div>
-                                                    <h1 className={cn("text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md", slide.animation.headline)}>
-                                                        {slide.headline}
-                                                    </h1>
-                                                </div>
-                                            </div>
-                                            <div className="mt-12 flex justify-center gap-4 animate-in fade-in-50 duration-1000">
-                                                <Button size="lg" asChild>
-                                                    <Link href={slide.cta1_link}>{slide.cta1_text} <ArrowRight className="ml-2" /></Link>
-
-                                                </Button>
-                                                <Button size="lg" variant="outline" asChild>
-                                                    <Link href={slide.cta2_link}>{slide.cta2_text}</Link>
-                                                </Button>
-                                            </div>
+                                    <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
+                                        <div className="max-w-3xl mx-auto">
+                                            <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
+                                                {slide.headline}
+                                            </h1>
+                                            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+                                                {slide.subheadline}
+                                            </p>
+                                            <Button size="lg" asChild className="mt-8">
+                                                <Link href={slide.cta_link}>{slide.cta_text} <ArrowRight className="ml-2" /></Link>
+                                            </Button>
                                         </div>
                                     </div>
                                 </div>
@@ -200,6 +234,15 @@ export default function Home() {
                     })}
                 </CarouselContent>
             </Carousel>
+             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+                {heroSlides.map((_, index) => (
+                    <DotButton
+                        key={index}
+                        selected={index === current}
+                        onClick={() => scrollTo(index)}
+                    />
+                ))}
+            </div>
         </section>
 
         <section className="py-20 bg-background">
@@ -327,3 +370,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
