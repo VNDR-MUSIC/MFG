@@ -35,8 +35,7 @@ export default function MembershipPage() {
       </section>
 
        <section className="mb-16 max-w-3xl mx-auto">
-        <div className="animated-gradient-border">
-          <Card className="bg-card/80 backdrop-blur-sm">
+          <Card className="card-gradient-background">
             <CardHeader className="text-center">
               <div className="mx-auto bg-primary/20 border border-primary/50 rounded-lg p-3 w-fit mb-4">
                   <Users className="w-8 h-8 text-primary"/>
@@ -52,7 +51,6 @@ export default function MembershipPage() {
               </p>
             </CardContent>
           </Card>
-        </div>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
