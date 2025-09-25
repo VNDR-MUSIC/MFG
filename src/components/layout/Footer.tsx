@@ -3,8 +3,9 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Phone, ArrowRight, BookOpen, MicVocal } from 'lucide-react';
+import { Phone, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/button';
+import Image from 'next/image';
 
 const Logo = () => (
     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -98,9 +99,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground text-center sm:text-left">
-            &copy; {currentYear || '...'} Music Industry University. A subsidiary of <a href="https://indiemdia.llc" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Independent Media Group</a>.
-          </p>
+          <div className="text-sm text-muted-foreground text-center sm:text-left flex items-center gap-2">
+            <span>&copy; {currentYear || '...'} Music Industry University. A subsidiary of</span>
+            <a href="https://indiemdia.llc" target="_blank" rel="noopener noreferrer" className="inline-block opacity-80 hover:opacity-100 transition-opacity">
+                <Image src="https://i.ibb.co/3wpP3F4/logo-full-256x.png" alt="Independent Media Group Logo" width={100} height={25} unoptimized/>
+            </a>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
              {footerLinks.legal.map(link => (
                 <Link key={link.label} href={link.href} className="transition-colors hover:text-primary">

@@ -93,18 +93,12 @@ export function Header() {
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo />
-            <span className="font-bold font-headline sm:inline-block">
+            <span className="hidden font-bold font-headline sm:inline-block">
               Music Industry University
             </span>
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
-           <Button variant="ghost" className="hidden lg:flex items-center gap-2" asChild>
-            <a href="tel:727-555-5555">
-                <Phone className="h-4 w-4 text-primary"/>
-                <span className="text-sm font-medium">(727) 555-5555</span>
-            </a>
-           </Button>
           <ThemeToggle />
 
           {user && (
@@ -195,9 +189,9 @@ export function Header() {
 
                 <div className="mt-auto pt-6 space-y-6">
                     <div>
-                        <Image width={96} height={96} src="https://i.ibb.co/FqwXfkL9/Screenshot-20250914-224236-Facebook.jpg" alt="IVTV Logo" className="w-24 h-auto" />
+                        <Image width={96} height={96} src="https://i.ibb.co/FqwXfkL9/Screenshot-20250914-224236-Facebook.jpg" alt="IVTV Logo" className="w-24 h-auto" unoptimized/>
                         <p className="text-xs text-white/70 mt-2">
-                            Live feed from IVTV, part of the IMG Network. <Link href="#" className="underline hover:text-primary">Learn more</Link>.
+                            Live feed from IVTV, part of the IMG Network. <Link href="https://indiemdia.llc" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Learn more</Link>.
                         </p>
                     </div>
 
