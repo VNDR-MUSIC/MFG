@@ -2,12 +2,9 @@
 "use server";
 
 import { z } from 'zod';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
-import { getSdks } from '@/firebase'; // Using admin-initialized firebase
-import { initializeApp, getApp, getApps } from 'firebase-admin/app';
-import { getAuth as getAdminAuth } from 'firebase-admin/auth';
-import { getFirestore as getAdminFirestore } from 'firebase-admin/firestore';
+import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { initializeFirebase } from '@/firebase';
 
 // Define the schema for the application form
 const applicationSchema = z.object({
@@ -28,8 +25,9 @@ export async function submitApplication(values: z.infer<typeof applicationSchema
   const { fullName, email, password, referralCode } = validated.data;
   
   try {
-    // This is a server action, so we can use the client SDKs with service credentials
-    const { auth, firestore } = getSdks();
+    // This is a server action, so we initialize a temporary instance
+    // of the client SDKs to perform the actions.
+    const { auth, firestore } = initializeFirebase();
 
     // 1. Create the user in Firebase Authentication
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -72,5 +70,3 @@ export async function submitApplication(values: z.infer<typeof applicationSchema
     return { success: false, message: error.message || 'An unexpected error occurred.' };
   }
 }
-
-    

@@ -4,10 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import {
-  signInWithEmailAndPassword,
-} from "firebase/auth";
-import { useAuth } from "@/firebase";
+import { useAuth, initiateEmailSignIn } from "@/firebase";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,6 +30,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertTriangle, Loader2, ArrowRight } from "lucide-react";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -60,7 +58,11 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, values.email, values.password);
       router.push("/dashboard");
     } catch (error: any) {
-      setError(error.message);
+      let friendlyMessage = "An unexpected error occurred. Please try again.";
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        friendlyMessage = "Invalid email or password. Please check your credentials and try again.";
+      }
+      setError(friendlyMessage);
     } finally {
       setLoading(false);
     }
@@ -92,6 +94,13 @@ export default function LoginPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
+                {error && (
+                  <Alert variant="destructive" className="mb-4">
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle>Login Error</AlertTitle>
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                )}
                 <Form {...form}>
                   <form
                     onSubmit={form.handleSubmit(onLoginSubmit)}
@@ -158,17 +167,8 @@ export default function LoginPage() {
               </CardFooter>
             </Card>
           </TabsContent>
-          {error && (
-              <Alert variant="destructive" className="mt-4 bg-destructive/80 backdrop-blur-sm border-destructive">
-                <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>Authentication Error</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
         </Tabs>
       </div>
     </div>
   );
 }
-
-    
