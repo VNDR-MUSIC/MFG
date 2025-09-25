@@ -1,5 +1,4 @@
 
-
 "use client"
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
@@ -176,7 +175,7 @@ export default function Home() {
         </section>
         
         <section className="relative bg-background overflow-hidden">
-             <div className="absolute top-0 left-1/2 -translate-x-1/2 z-10 w-full max-w-sm text-center">
+             <div className="absolute top-8 left-1/2 -translate-x-1/2 z-10 w-full max-w-sm text-center">
                  <div className="bg-gradient-to-t from-background via-background to-transparent pt-8 pb-4">
                     <h2 className="text-2xl font-headline font-bold tracking-tight">University Features</h2>
                     <p className="text-sm text-muted-foreground">A suite of tools to give you the advantage.</p>
@@ -315,4 +314,5 @@ export default function Home() {
         </div>
     </div>
   );
-}
+
+    
