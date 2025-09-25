@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { notFound, useParams } from "next/navigation";
-import { useAuth } from "@/contexts/auth-context";
+import { useUser } from "@/firebase";
 import { courses } from "@/lib/courses";
 import CertificateDisplay from "@/components/certificate/CertificateDisplay";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ import Confetti from "@/components/ui/confetti";
 export default function CertificatePage() {
     const params = useParams();
     const { courseId } = params;
-    const { user } = useAuth();
+    const { user } = useUser();
     const [completionDate, setCompletionDate] = useState<Date | null>(null);
 
     useEffect(() => {
