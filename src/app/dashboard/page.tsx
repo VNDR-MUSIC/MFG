@@ -67,7 +67,7 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">VSD Lite Credits</CardTitle>
-                  <Gem className="h-4 w-4 text-muted-foreground" />
+                  <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Token" width={24} height={24} className="w-6 h-6" unoptimized />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{vsdTokens}</div>
