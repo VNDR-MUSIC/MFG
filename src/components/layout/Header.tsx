@@ -119,6 +119,17 @@ export function Header() {
                     Dashboard
                 </Link>
             )}
+            {user && isUserAdmin && (
+                <Link
+                    href="/admin"
+                    className={cn(
+                    'transition-colors hover:text-foreground/80',
+                    pathname.startsWith('/admin') ? 'text-foreground' : 'text-foreground/60'
+                    )}
+                >
+                    Admin
+                </Link>
+            )}
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
@@ -177,32 +188,24 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[350px] sm:w-[450px] p-0 overflow-hidden">
+                <SheetTitle className="hidden">Navigation Menu</SheetTitle>
                 <div className="absolute inset-0 z-0">
-                    <div style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}>
-                        <iframe 
-                            src='https://player.viloud.tv/embed/channel/2968a991e17f1c819af7785fa4ee6654?autoplay=1&volume=0&controls=0&title=0&share=0&open_playlist=0&random=0' 
-                            style={{position: 'absolute', top: '50%', left: '50%', width: '177.78vh', minWidth: '100%', height: '100%', minHeight: '56.25vw', transform: 'translate(-50%, -50%)'}} 
-                            frameBorder='0' 
-                            allow='autoplay' 
-                            allowFullScreen>
-                        </iframe>
-                    </div>
+                    <iframe 
+                        src='https://player.viloud.tv/embed/channel/2968a991e17f1c819af7785fa4ee6654?autoplay=1&volume=0&controls=0&title=0&share=0&open_playlist=0&random=0' 
+                        className="absolute top-1/2 left-1/2 w-[177.78vh] min-w-full h-full min-h-[56.25vw] -translate-x-1/2 -translate-y-1/2"
+                        frameBorder='0' 
+                        allow='autoplay' 
+                        allowFullScreen>
+                    </iframe>
                 </div>
                 <div className="absolute inset-0 bg-black/60 z-10" />
 
-              <div className="relative z-20 flex flex-col h-full p-6 text-white">
+              <div className="relative z-20 flex flex-col h-full p-6 text-white overflow-y-auto">
                 <div className="flex items-center justify-between pb-6">
                     <Link href="/" className="flex items-center space-x-2" onClick={() => setSheetOpen(false)}>
                         <Logo />
                         <span className="font-bold font-headline">Music Industry University</span>
                     </Link>
-                </div>
-
-                <div className='mb-8'>
-                    <img src="https://i.ibb.co/FqwXfkL9/Screenshot-20250914-224236-Facebook.jpg" alt="IVTV Logo" className="w-24 h-auto" />
-                    <p className="text-xs text-white/70 mt-2">
-                        Live feed from IVTV, part of the IMG Network. <Link href="#" className="underline hover:text-primary">Learn more</Link>.
-                    </p>
                 </div>
                 
                 <div className="flex flex-col space-y-4">
@@ -235,7 +238,15 @@ export function Header() {
                     </SheetClose>
                   )}
                 </div>
-                <div className="mt-auto pt-6">
+
+                <div className="mt-auto pt-6 space-y-6">
+                    <div>
+                        <img src="https://i.ibb.co/FqwXfkL9/Screenshot-20250914-224236-Facebook.jpg" alt="IVTV Logo" className="w-24 h-auto" />
+                        <p className="text-xs text-white/70 mt-2">
+                            Live feed from IVTV, part of the IMG Network. <Link href="#" className="underline hover:text-primary">Learn more</Link>.
+                        </p>
+                    </div>
+
                     {user ? (
                         <div className="space-y-2">
                              <div className="flex items-center gap-4">
@@ -265,4 +276,3 @@ export function Header() {
   );
 }
 
-    
