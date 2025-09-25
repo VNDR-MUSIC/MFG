@@ -169,14 +169,16 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-black/60" />
             <div className="relative z-10 h-full flex flex-col items-center justify-center text-center">
-                <div className="container mx-auto px-4 max-w-3xl">
-                    <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
-                        {firstSlide.headline}
-                    </h1>
-                    <Separator className="my-6 max-w-sm mx-auto bg-primary/50" />
-                    <p className="text-lg md:text-xl text-muted-foreground">
-                        {firstSlide.subheadline}
-                    </p>
+                <div className="container mx-auto px-4 max-w-5xl">
+                    <div className="flex items-center justify-center space-x-6">
+                        <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md">
+                            {firstSlide.headline}
+                        </h1>
+                        <Separator orientation="vertical" className="h-20 bg-primary/50 w-px" />
+                        <p className="text-lg md:text-xl text-muted-foreground text-left max-w-md">
+                            {firstSlide.subheadline}
+                        </p>
+                    </div>
                     <Button size="lg" asChild className="mt-8">
                         <Link href={firstSlide.cta_link}>{firstSlide.cta_text} <ArrowRight className="ml-2" /></Link>
                     </Button>
