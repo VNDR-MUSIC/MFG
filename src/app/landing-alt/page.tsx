@@ -157,21 +157,37 @@ export default function Home() {
 
         <section className="py-20 bg-background">
             <div className="container mx-auto px-4">
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-                    {featureCards.map((feature, index) => (
-                        <div key={index} className="p-1">
-                            <div className="animated-gradient-border h-full">
-                                <div className="p-6 bg-card/80 backdrop-blur-sm rounded-lg h-full flex flex-col items-center text-center">
-                                    <div className="p-3 rounded-md bg-primary/10 border border-primary/20 mb-4">
-                                        <feature.icon className="w-8 h-8 text-primary"/>
+                 <Carousel
+                     opts={{
+                        align: "start",
+                        loop: true,
+                    }}
+                    plugins={[
+                        Autoplay({
+                          delay: 0,
+                          stopOnInteraction: false,
+                        }),
+                      ]}
+                    className="w-full"
+                >
+                    <CarouselContent className="-ml-4 marquee">
+                        {[...featureCards, ...featureCards].map((feature, index) => (
+                            <CarouselItem key={index} className="pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div className="p-1 h-full">
+                                    <div className="animated-gradient-border h-full">
+                                        <div className="p-6 bg-card/80 backdrop-blur-sm rounded-lg h-full flex flex-col items-center text-center">
+                                            <div className="p-3 rounded-md bg-primary/10 border border-primary/20 mb-4">
+                                                <feature.icon className="w-8 h-8 text-primary"/>
+                                            </div>
+                                            <h3 className="text-lg font-headline font-semibold mb-2">{feature.title}</h3>
+                                            <p className="text-sm text-muted-foreground flex-grow">{feature.description}</p>
+                                        </div>
                                     </div>
-                                    <h3 className="text-lg font-headline font-semibold mb-2">{feature.title}</h3>
-                                    <p className="text-sm text-muted-foreground flex-grow">{feature.description}</p>
                                 </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                </Carousel>
             </div>
         </section>
 
