@@ -177,73 +177,73 @@
     {
       "id": "syllabus-discipline",
       "description": "Image for discipline month.",
-      "imageUrl": "https://images.unsplash.com/photo-1516280440316-7c6d318c4b69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHdyaXRpbmd8ZW58MHx8fHwxNzYxMDEwMDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "music writing"
+      "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHN0dWRpb3xlbnwwfHx8fDE3NjQ3MDIxNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music studio"
     },
     {
       "id": "syllabus-mindset",
       "description": "Image for mindset month.",
-      "imageUrl": "https://images.unsplash.com/photo-1598387993441-a364f854c3e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmb2N1c2VkJTIwbXVzaWNpYW58ZW58MHx8fHwxNzYxMDEwMDYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "focused musician"
+      "imageUrl": "https://images.unsplash.com/photo-1559523182-a284c3fb7cff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpY2lhbiUyMHBsYW5uaW5nfGVufDB8fHx8fDE3NjQ3MDIxNzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "musician planning"
     },
     {
       "id": "syllabus-communication",
       "description": "Image for communication month.",
-      "imageUrl": "https://images.unsplash.com/photo-1525362083-387d3cb43e2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaWNyb3Bob25lJTIwaW50ZXJ2aWV3fGVufDB8fHx8MTc2MTAxMDA4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "microphone interview"
+      "imageUrl": "https://images.unsplash.com/photo-1557804506-669a67965ba0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMG1lZXRpbmd8ZW58MHx8fHwxNzY0NzAyMjAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music meeting"
     },
     {
       "id": "syllabus-financial",
       "description": "Image for financial month.",
-      "imageUrl": "https://images.unsplash.com/photo-1609520612886-51b20d8c9ea5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb25leSUyMGNhc2h8ZW58MHx8fHwxNzU4ODExOTQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "money cash"
+      "imageUrl": "https://images.unsplash.com/photo-1579621970795-87facc2f976d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGZpbmFuY2V8ZW58MHx8fHwxNzY0NzAyMjMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music finance"
     },
     {
       "id": "syllabus-branding",
       "description": "Image for branding month.",
-      "imageUrl": "https://images.unsplash.com/photo-1620241609154-a87a248a3b68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGJyYW5kaW5nfGVufDB8fHx8MTc2MTAxMDEwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1560972550-93317b658a12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGJyYW5kaW5nfGVufDB8fHx8fDE3NjQ3MDIyNTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music branding"
     },
     {
       "id": "syllabus-digital",
       "description": "Image for digital mastery month.",
-      "imageUrl": "https://images.unsplash.com/photo-1755541516479-bc12a9edcca9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MXwxfHNlYXJjaHwxfHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTg3MzQyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "social media"
+      "imageUrl": "https://images.unsplash.com/photo-1554378399-3a8a5e847978?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpY2lhbiUyMG9uJTIwcGhvbmV8ZW58MHx8fHwxNzY0NzAyMjY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "musician phone"
     },
     {
       "id": "syllabus-creativity",
       "description": "Image for creativity month.",
-      "imageUrl": "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNyZWF0aXZpdHl8ZW58MHx8fHwxNzYxMDEwMTMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNyZWF0aXZpdHl8ZW58MHx8fHwxNzY0NzAyMjg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music creativity"
     },
     {
       "id": "syllabus-health",
       "description": "Image for health month.",
-      "imageUrl": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwbGlmZXN0eWxlfGVufDB8fHx8MTc2MTAxMDE1NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "healthy lifestyle"
+      "imageUrl": "https://images.unsplash.com/photo-1548690312-e3b511d5b111?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpY2lhbiUyMGhlYWx0aHxlbnwwfHx8fDE3NjQ3MDIzMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "musician health"
     },
     {
       "id": "syllabus-culture",
       "description": "Image for culture month.",
-      "imageUrl": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGN1bHR1cmV8ZW58MHx8fHwxNzYxMDEwMTc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGN1bHR1cmV8ZW58MHx8fHwxNzY0NzAyMzIzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music culture"
     },
     {
       "id": "syllabus-learning",
       "description": "Image for learning month.",
-      "imageUrl": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3NjEwMTAyMDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1518676590629-3d96b504b3c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGVkdWNhdGlvbnxlbnwwfHx8fDE3NjQ3MDIzNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music education"
     },
     {
       "id": "syllabus-expansion",
       "description": "Image for expansion month.",
-      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHN0cmF0ZWd5fGVufDB8fHx8MTc2MTAxMDIyNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "business strategy"
+      "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGJ1c2luZXNzfGVufDB8fHx8fDE3NjQ3MDIzNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music business"
     },
     {
       "id": "syllabus-legacy",
       "description": "Image for legacy month.",
-      "imageUrl": "https://images.unsplash.com/photo-1524230659267-399232c6a4a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGxlZ2FjeXxlbnwwfHx8fDE3NjEwMTAyNDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1585728748416-a3b51b320a14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGxlZ2FjeXxlbnwwfHx8fDE3NjQ3MDIzODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music legacy"
     }
   ]
