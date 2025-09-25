@@ -156,7 +156,7 @@
   }
 
   .embla__container.marquee {
-    animation: marquee 60s linear infinite;
+    animation: marquee 300s linear infinite;
   }
 
   @keyframes marquee {
