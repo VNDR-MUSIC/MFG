@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { LogOut, Menu, User, Shield, Award, Phone } from 'lucide-react';
+import { LogOut, Menu, User, Shield, Award, Phone, Settings } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -126,6 +126,10 @@ export function Header() {
                 <DropdownMenuItem onClick={() => router.push('/dashboard/achievements')}>
                   <Award className="mr-2 h-4 w-4" />
                   <span>My Achievements</span>
+                </DropdownMenuItem>
+                 <DropdownMenuItem onClick={() => router.push('/dashboard/settings')}>
+                  <Settings className="mr-2 h-4 w-4" />
+                  <span>Profile Settings</span>
                 </DropdownMenuItem>
                 {isUserAdmin && (
                   <DropdownMenuItem onClick={() => router.push('/admin')}>

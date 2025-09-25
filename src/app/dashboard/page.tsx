@@ -11,7 +11,7 @@ import type { Enrollment } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2, Gem, Target, PlusCircle } from "lucide-react";
+import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2, Gem, Target, PlusCircle, Settings } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Image from "next/image";
 import { Progress } from "@/components/ui/progress";
@@ -184,6 +184,7 @@ export default function DashboardPage() {
                   <CardContent className="space-y-2">
                      <Button variant="ghost" className="w-full justify-start" asChild><Link href="/dashboard/notes"><StickyNote className="mr-2"/> My Notes</Link></Button>
                      <Button variant="ghost" className="w-full justify-start" asChild><Link href="/tools/contract-analyzer"><BookOpen className="mr-2"/> Contract Analyzer</Link></Button>
+                     <Button variant="ghost" className="w-full justify-start" asChild><Link href="/dashboard/settings"><Settings className="mr-2"/> Profile Settings</Link></Button>
                   </CardContent>
               </Card>
           </div>
