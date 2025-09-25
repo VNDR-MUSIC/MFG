@@ -1,9 +1,8 @@
 
+
 "use client"
 
 import { useRef, useState, useEffect, useCallback } from "react";
-import Autoplay from "embla-carousel-autoplay";
-import Fade from "embla-carousel-fade";
 import { courses } from "@/lib/courses";
 import { Course } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -12,7 +11,6 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem, CarouselApi } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
@@ -147,44 +145,10 @@ const testimonials = [
     }
 ]
 
-const DotButton = (props: { selected: boolean; onClick: () => void }) => {
-    const { selected, onClick } = props;
-    return (
-        <button
-            className={cn(
-                "h-2 w-2 rounded-full transition-all duration-300",
-                selected ? "w-4 bg-primary" : "bg-muted-foreground/50"
-            )}
-            type="button"
-            onClick={onClick}
-        />
-    );
-};
-
 
 export default function Home() {
-    const plugins = useRef([
-      Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true }),
-      Fade()
-    ]);
-    
-    const [api, setApi] = useState<CarouselApi>();
-    const [current, setCurrent] = useState(0);
-
-    useEffect(() => {
-        if (!api) {
-            return;
-        }
-        setCurrent(api.selectedScrollSnap());
-        api.on("select", () => {
-            setCurrent(api.selectedScrollSnap());
-        });
-    }, [api]);
-
-    const scrollTo = useCallback((index: number) => {
-        api?.scrollTo(index);
-    }, [api]);
-
+    const firstSlide = heroSlides[0];
+    const { image, imageHint } = getImageData(firstSlide.imageId);
 
   const coursesByQuarter = courses.reduce((acc, course) => {
     (acc[course.quarter] = acc[course.quarter] || []).push(course);
@@ -194,90 +158,53 @@ export default function Home() {
   return (
     <div>
         <section className="relative w-full h-[800px] text-white">
-            <Carousel
-                setApi={setApi}
-                plugins={plugins.current}
-                className="w-full h-full embla-fade"
-                opts={{ loop: true }}
-            >
-                <CarouselContent className="h-full ml-0">
-                    {heroSlides.map(slide => {
-                        const { image, imageHint } = getImageData(slide.imageId);
-                        return (
-                             <CarouselItem key={slide.id} className="h-full pl-0">
-                                <div className="w-full h-full relative">
-                                    <Image
-                                        src={image}
-                                        alt={slide.headline}
-                                        fill
-                                        className="object-cover"
-                                        priority
-                                        data-ai-hint={imageHint}
-                                    />
-                                    <div className="absolute inset-0 bg-black/60" />
-                                    <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
-                                        <div className="max-w-3xl mx-auto">
-                                            <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
-                                                {slide.headline}
-                                            </h1>
-                                            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                                                {slide.subheadline}
-                                            </p>
-                                            <Button size="lg" asChild className="mt-8">
-                                                <Link href={slide.cta_link}>{slide.cta_text} <ArrowRight className="ml-2" /></Link>
-                                            </Button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </CarouselItem>
-                        )
-                    })}
-                </CarouselContent>
-            </Carousel>
-             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-                {heroSlides.map((_, index) => (
-                    <DotButton
-                        key={index}
-                        selected={index === current}
-                        onClick={() => scrollTo(index)}
-                    />
-                ))}
+            <Image
+                src={image}
+                alt={firstSlide.headline}
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint={imageHint}
+            />
+            <div className="absolute inset-0 bg-black/60" />
+            <div className="relative z-10 h-full flex items-center">
+                <div className="container mx-auto px-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+                        <div className="text-left">
+                            <p className="text-lg md:text-xl text-muted-foreground max-w-md">
+                                {firstSlide.subheadline}
+                            </p>
+                            <Button size="lg" asChild className="mt-8">
+                                <Link href={firstSlide.cta_link}>{firstSlide.cta_text} <ArrowRight className="ml-2" /></Link>
+                            </Button>
+                        </div>
+                        <div className="text-right relative before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-full before:w-px before:bg-primary/50 md:pl-8">
+                             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
+                                {firstSlide.headline}
+                            </h1>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section className="py-20 bg-background">
             <div className="container mx-auto px-4">
-                <Carousel
-                     opts={{
-                        align: "start",
-                        loop: true,
-                    }}
-                    plugins={[
-                        Autoplay({
-                          delay: 2000,
-                          stopOnInteraction: true,
-                        }),
-                      ]}
-                    className="w-full"
-                >
-                    <CarouselContent className="-ml-4">
-                        {featureCards.map((feature, index) => (
-                            <CarouselItem key={index} className="pl-4 md:basis-1/3 lg:basis-1/5">
-                                <div className="p-1">
-                                    <div className="animated-gradient-border h-full">
-                                        <div className="p-6 bg-card/80 backdrop-blur-sm rounded-lg h-full flex flex-col items-center text-center">
-                                            <div className="p-3 rounded-md bg-primary/10 border border-primary/20 mb-4">
-                                                <feature.icon className="w-8 h-8 text-primary"/>
-                                            </div>
-                                            <h3 className="text-lg font-headline font-semibold mb-2">{feature.title}</h3>
-                                            <p className="text-sm text-muted-foreground flex-grow">{feature.description}</p>
-                                        </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                    {featureCards.map((feature, index) => (
+                        <div key={index} className="p-1">
+                            <div className="animated-gradient-border h-full">
+                                <div className="p-6 bg-card/80 backdrop-blur-sm rounded-lg h-full flex flex-col items-center text-center">
+                                    <div className="p-3 rounded-md bg-primary/10 border border-primary/20 mb-4">
+                                        <feature.icon className="w-8 h-8 text-primary"/>
                                     </div>
+                                    <h3 className="text-lg font-headline font-semibold mb-2">{feature.title}</h3>
+                                    <p className="text-sm text-muted-foreground flex-grow">{feature.description}</p>
                                 </div>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                </Carousel>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
         </section>
 
@@ -370,5 +297,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
