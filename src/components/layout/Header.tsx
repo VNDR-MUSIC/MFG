@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -81,6 +82,7 @@ export function Header() {
   };
 
   const isUserAdmin = user && ADMIN_EMAILS.includes(user.email || '');
+  const userName = user?.displayName || user?.email?.split('@')[0];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -135,7 +137,7 @@ export function Header() {
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      {user.displayName || user.email}
+                      {userName}
                     </p>
                     <p className="text-xs leading-none text-muted-foreground">
                       {user.displayName ? user.email : ''}
@@ -221,7 +223,7 @@ export function Header() {
                                     <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
                                 </Avatar>
                                 <div className="flex flex-col">
-                                    <span className="text-sm font-medium">{user.displayName || user.email}</span>
+                                    <span className="text-sm font-medium">{userName}</span>
                                     <span className="text-xs text-muted-foreground">{user.displayName ? user.email : ''}</span>
                                 </div>
                             </div>

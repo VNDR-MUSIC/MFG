@@ -1,20 +1,27 @@
+
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, BookOpen, Music } from "lucide-react";
 import Link from "next/link";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useAuth } from "@/contexts/auth-context";
 
 export default function DashboardPage() {
+  const { user } = useAuth();
   const enrolledCourses: any[] = [];
   const achievements: any[] = [];
+  
+  const userName = user?.displayName || user?.email?.split('@')[0] || "Student";
 
   return (
     <TooltipProvider>
       <div className="container mx-auto px-4 py-12">
         <section className="mb-12">
           <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight mb-2">
-            Welcome, Student
+            Welcome, {userName}
           </h1>
           <p className="text-lg text-muted-foreground">
             Your mission begins now. Enroll in a course to start your journey.
