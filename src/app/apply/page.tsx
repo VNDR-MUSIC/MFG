@@ -30,6 +30,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, Send } from "lucide-react";
 import { submitApplication } from "./actions";
 import Confetti from "@/components/ui/confetti";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 const applicationSchema = z.object({
   fullName: z.string().min(3, { message: "Full name must be at least 3 characters." }),
@@ -180,20 +181,28 @@ export default function ApplyPage() {
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="referralCode"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Referral or Invite Code (Optional)</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Enter code if you have one" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button type="submit" className="w-full" disabled={loading} size="lg">
+                <Collapsible>
+                    <CollapsibleTrigger asChild>
+                       <button type="button" className="text-sm text-muted-foreground hover:text-primary transition-colors underline-offset-4 hover:underline">Have a voucher or referral code?</button>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="animate-in fade-in-0 slide-in-from-top-4">
+                        <FormField
+                        control={form.control}
+                        name="referralCode"
+                        render={({ field }) => (
+                            <FormItem className="mt-4">
+                            <FormLabel>Voucher or Invite Code</FormLabel>
+                            <FormControl>
+                                <Input placeholder="Enter code if you have one" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </CollapsibleContent>
+                </Collapsible>
+                
+                <Button type="submit" className="w-full !mt-8" disabled={loading} size="lg">
                   {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   <Send className="mr-2"/>
                   Submit Application
