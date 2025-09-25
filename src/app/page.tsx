@@ -2,7 +2,7 @@
 
 "use client"
 
-import { useRef, useState, useEffect, useCallback } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
 import { courses } from "@/lib/courses";
@@ -114,7 +114,7 @@ export default function Home() {
   }, {} as Record<number, Course[]>);
   
   const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: false })
+    Autoplay({ delay: 4000, stopOnInteraction: false })
   )
     
   const { image, imageHint } = getImageData(heroSlide.imageId);
