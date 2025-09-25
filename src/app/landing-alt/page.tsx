@@ -3,6 +3,8 @@
 "use client"
 
 import { useRef, useState, useEffect, useCallback } from "react";
+import Autoplay from "embla-carousel-autoplay";
+import Fade from "embla-carousel-fade";
 import { courses } from "@/lib/courses";
 import { Course } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -11,6 +13,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Carousel, CarouselContent, CarouselItem, CarouselApi } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
@@ -146,10 +149,44 @@ const testimonials = [
     }
 ]
 
+const DotButton = (props: { selected: boolean; onClick: () => void }) => {
+    const { selected, onClick } = props;
+    return (
+        <button
+            className={cn(
+                "h-2 w-2 rounded-full transition-all duration-300",
+                selected ? "w-4 bg-primary" : "bg-muted-foreground/50"
+            )}
+            type="button"
+            onClick={onClick}
+        />
+    );
+};
+
 
 export default function Home() {
-    const firstSlide = heroSlides[0];
-    const { image, imageHint } = getImageData(firstSlide.imageId);
+    const plugins = useRef([
+      Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true }),
+      Fade()
+    ]);
+    
+    const [api, setApi] = useState<CarouselApi>();
+    const [current, setCurrent] = useState(0);
+
+    useEffect(() => {
+        if (!api) {
+            return;
+        }
+        setCurrent(api.selectedScrollSnap());
+        api.on("select", () => {
+            setCurrent(api.selectedScrollSnap());
+        });
+    }, [api]);
+
+    const scrollTo = useCallback((index: number) => {
+        api?.scrollTo(index);
+    }, [api]);
+
 
   const coursesByQuarter = courses.reduce((acc, course) => {
     (acc[course.quarter] = acc[course.quarter] || []).push(course);
@@ -159,30 +196,57 @@ export default function Home() {
   return (
     <div>
         <section className="relative w-full h-screen text-white">
-            <Image
-                src={image}
-                alt={firstSlide.headline}
-                fill
-                className="object-cover"
-                priority
-                data-ai-hint={imageHint}
-            />
-            <div className="absolute inset-0 bg-black/60" />
-            <div className="relative z-10 h-full flex flex-col items-center justify-center text-center">
-                <div className="container mx-auto px-4 max-w-5xl">
-                    <div className="flex items-center justify-center space-x-6">
-                        <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md">
-                            {firstSlide.headline}
-                        </h1>
-                        <span className="text-4xl font-headline text-primary">•</span>
-                        <p className="text-xl md:text-2xl text-muted-foreground text-left max-w-md">
-                            {firstSlide.subheadline}
-                        </p>
-                    </div>
-                    <Button size="lg" asChild className="mt-8">
-                        <Link href={firstSlide.cta_link}>{firstSlide.cta_text} <ArrowRight className="ml-2" /></Link>
-                    </Button>
-                </div>
+            <Carousel
+                setApi={setApi}
+                plugins={plugins.current}
+                className="w-full h-full embla-fade"
+                opts={{ loop: true }}
+            >
+                <CarouselContent className="h-full ml-0">
+                    {heroSlides.map(slide => {
+                        const { image, imageHint } = getImageData(slide.imageId);
+                        return (
+                             <CarouselItem key={slide.id} className="h-full pl-0">
+                                <div className="w-full h-full">
+                                    <Image
+                                        src={image}
+                                        alt={slide.headline}
+                                        fill
+                                        className="object-cover"
+                                        priority
+                                        data-ai-hint={imageHint}
+                                    />
+                                    <div className="absolute inset-0 bg-black/60" />
+                                    <div className="relative z-10 h-full flex flex-col items-center justify-center text-center">
+                                        <div className="container mx-auto px-4 max-w-5xl">
+                                            <div className="flex items-center justify-center space-x-6">
+                                                <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md">
+                                                    {slide.headline}
+                                                </h1>
+                                                <span className="text-4xl font-headline text-primary">•</span>
+                                                <p className="text-xl md:text-2xl text-muted-foreground text-left max-w-md">
+                                                    {slide.subheadline}
+                                                </p>
+                                            </div>
+                                            <Button size="lg" asChild className="mt-8">
+                                                <Link href={slide.cta_link}>{slide.cta_text} <ArrowRight className="ml-2" /></Link>
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </CarouselItem>
+                        )
+                    })}
+                </CarouselContent>
+            </Carousel>
+             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+                {heroSlides.map((_, index) => (
+                    <DotButton
+                        key={index}
+                        selected={index === current}
+                        onClick={() => scrollTo(index)}
+                    />
+                ))}
             </div>
         </section>
 
@@ -295,5 +359,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
