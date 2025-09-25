@@ -13,6 +13,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
 
 
 const getImageData = (id: string) => {
@@ -167,23 +168,18 @@ export default function Home() {
                 data-ai-hint={imageHint}
             />
             <div className="absolute inset-0 bg-black/60" />
-            <div className="relative z-10 h-full flex items-center">
-                <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-                        <div className="text-left">
-                             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
-                                {firstSlide.headline}
-                            </h1>
-                        </div>
-                        <div className="text-right relative before:content-[''] before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-full before:w-px before:bg-primary/50 md:pl-8">
-                            <p className="text-lg md:text-xl text-muted-foreground max-w-md ml-auto">
-                                {firstSlide.subheadline}
-                            </p>
-                            <Button size="lg" asChild className="mt-8">
-                                <Link href={firstSlide.cta_link}>{firstSlide.cta_text} <ArrowRight className="ml-2" /></Link>
-                            </Button>
-                        </div>
-                    </div>
+            <div className="relative z-10 h-full flex flex-col items-center justify-center text-center">
+                <div className="container mx-auto px-4 max-w-3xl">
+                    <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
+                        {firstSlide.headline}
+                    </h1>
+                    <Separator className="my-6 max-w-sm mx-auto bg-primary/50" />
+                    <p className="text-lg md:text-xl text-muted-foreground">
+                        {firstSlide.subheadline}
+                    </p>
+                    <Button size="lg" asChild className="mt-8">
+                        <Link href={firstSlide.cta_link}>{firstSlide.cta_text} <ArrowRight className="ml-2" /></Link>
+                    </Button>
                 </div>
             </div>
         </section>
