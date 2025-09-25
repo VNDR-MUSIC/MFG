@@ -152,21 +152,16 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-black/60" />
                 <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-                    <div className="container mx-auto px-4 max-w-5xl">
-                         <div className="flex flex-col md:flex-row items-center justify-center md:space-x-6">
-                            <h1 className="text-5xl md:text-6xl font-headline font-bold tracking-tight text-center md:text-left max-w-md">
-                                {heroSlide.headline}
-                            </h1>
-                            <span className="text-4xl font-headline text-primary my-4 md:my-0">•</span>
-                            <div className="flex flex-col items-center md:items-start w-full md:w-auto">
-                                <p className="text-xl md:text-2xl text-muted-foreground text-center md:text-left max-w-md">
-                                    {heroSlide.subheadline}
-                                </p>
-                                <Button size="lg" asChild className="mt-8 w-full md:w-auto md:ml-auto">
-                                    <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
-                                </Button>
-                            </div>
-                        </div>
+                    <div className="container mx-auto px-4 max-w-5xl flex flex-col items-center">
+                        <h1 className="text-5xl md:text-7xl font-headline font-bold tracking-tight max-w-4xl">
+                            {heroSlide.headline}
+                        </h1>
+                        <p className="text-xl md:text-2xl text-muted-foreground mt-4 max-w-3xl">
+                            {heroSlide.subheadline}
+                        </p>
+                        <Button size="lg" asChild className="mt-8">
+                            <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
+                        </Button>
                     </div>
                 </div>
             </div>
@@ -174,7 +169,7 @@ export default function Home() {
         
         <section className="relative bg-background overflow-hidden">
              <div className="absolute top-8 left-1/2 -translate-x-1/2 z-10 w-full max-w-sm text-center">
-                 <div className="bg-gradient-to-t from-background via-background to-transparent pt-8 pb-4">
+                 <div className="bg-gradient-to-t from-background via-background to-transparent pb-4 pt-8">
                     <h2 className="text-2xl font-headline font-bold tracking-tight">University Features</h2>
                     <p className="text-sm text-muted-foreground">A suite of tools to give you the advantage.</p>
                  </div>
