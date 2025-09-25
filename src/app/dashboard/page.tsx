@@ -2,11 +2,11 @@
 "use client";
 
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, query, where } from 'firebase/firestore';
+import { collection, query, where, DocumentData } from 'firebase/firestore';
 import Link from "next/link";
 import { courses } from "@/lib/courses";
-import type { Enrollment, Note } from "@/lib/types";
 import { useState } from "react";
+import type { Enrollment } from "@/lib/types";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -30,13 +30,13 @@ export default function DashboardPage() {
     return collection(firestore, 'users', user.uid, 'enrollments');
   }, [firestore, user]);
 
-  const { data: enrollments, isLoading: loadingEnrollments } = useCollection<Enrollment>(enrollmentsQuery);
+  const { data: enrollments, isLoading: loadingEnrollments } = useCollection<DocumentData>(enrollmentsQuery);
 
   // You would have a similar hook for achievements/completed courses
   // For now, we'll use a placeholder based on enrollments with 100% progress
-  const achievements = enrollments?.filter(e => e.progress === 100) || [];
+  const achievements = (enrollments as Enrollment[])?.filter(e => e.progress === 100) || [];
 
-  const enrolledCourses = enrollments?.map(enrollment => {
+  const enrolledCourses = (enrollments as Enrollment[])?.map(enrollment => {
     const courseDetails = courses.find(c => c.id === enrollment.courseId);
     return {
       ...courseDetails,
@@ -158,7 +158,7 @@ export default function DashboardPage() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                      {achievements.length > 0 ? (
-                        achievements.slice(0, 3).map(achievement => {
+                        achievements.map(achievement => {
                              const course = courses.find(c => c.id === achievement.courseId);
                              return (
                                 <div key={achievement.id} className="flex items-center gap-3 p-2 rounded-md bg-card-foreground/5">

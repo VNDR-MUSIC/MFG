@@ -45,7 +45,7 @@ type FormData = z.infer<typeof formSchema>;
 
 interface NoteFormProps {
   note: Note | null;
-  onSave: (data: FormData) => void;
+  onSave: (data: Omit<Note, 'id' | 'userId' | 'lastUpdated'>) => void;
   onCancel: () => void;
 }
 

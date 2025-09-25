@@ -11,7 +11,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { courses } from '@/lib/courses';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
+import { collection, doc, DocumentData } from 'firebase/firestore';
 import { addDocumentNonBlocking, updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase';
 
 export default function NotesPage() {
@@ -25,7 +25,7 @@ export default function NotesPage() {
     return collection(firestore, 'users', user.uid, 'notes');
   }, [firestore, user]);
 
-  const { data: notes, isLoading } = useCollection<Note>(notesQuery);
+  const { data: notes, isLoading } = useCollection<DocumentData>(notesQuery);
 
   const handleCreateNew = () => {
     setSelectedNote(null);
@@ -43,24 +43,25 @@ export default function NotesPage() {
     deleteDocumentNonBlocking(noteRef);
   };
   
-  const handleSave = (note: Omit<Note, 'id' | 'userId'>) => {
+  const handleSave = (data: Omit<Note, 'id' | 'userId' | 'lastUpdated'>) => {
     if (!firestore || !user) return;
-    const notesCollection = collection(firestore, 'users', user.uid, 'notes');
-
+    
     if (selectedNote) {
       const noteRef = doc(firestore, 'users', user.uid, 'notes', selectedNote.id);
       updateDocumentNonBlocking(noteRef, {
-        ...note,
+        ...data,
         lastUpdated: new Date().toISOString(),
       });
     } else {
+      const notesCollection = collection(firestore, 'users', user.uid, 'notes');
       addDocumentNonBlocking(notesCollection, {
-        ...note,
+        ...data,
         userId: user.uid,
         lastUpdated: new Date().toISOString(),
       });
     }
     setFormOpen(false);
+    setSelectedNote(null);
   };
 
   const getCourseTitle = (courseId: string | null) => {
@@ -69,7 +70,7 @@ export default function NotesPage() {
   };
 
   if (isFormOpen) {
-    return <NoteForm note={selectedNote} onSave={handleSave} onCancel={() => setFormOpen(false)} />;
+    return <NoteForm note={selectedNote} onSave={(data) => handleSave(data)} onCancel={() => setFormOpen(false)} />;
   }
 
   return (
@@ -99,7 +100,7 @@ export default function NotesPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {isLoading && <p>Loading notes...</p>}
-          {!isLoading && notes && notes.length > 0 ? notes.map(note => (
+          {!isLoading && notes && notes.length > 0 ? (notes as Note[]).map(note => (
             <Card key={note.id} className="border-border/60 flex flex-col">
               <CardHeader>
                 <CardTitle className="font-headline text-xl flex items-center gap-2">
