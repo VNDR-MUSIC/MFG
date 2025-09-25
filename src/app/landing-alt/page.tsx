@@ -157,7 +157,7 @@ export default function Home() {
 
   return (
     <div>
-        <section className="relative w-full h-[800px] text-white">
+        <section className="relative w-full h-screen text-white">
             <Image
                 src={image}
                 alt={firstSlide.headline}
@@ -297,3 +297,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
