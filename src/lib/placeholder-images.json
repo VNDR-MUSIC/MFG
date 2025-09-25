@@ -121,78 +121,6 @@
       "imageHint": "studio lighting"
     },
     {
-      "id": "syllabus-discipline",
-      "description": "Image for discipline month.",
-      "imageUrl": "https://images.unsplash.com/photo-1700836908421-93a58475ba63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcnRpc3QlMjB3b3JraW5nfGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "artist working"
-    },
-    {
-      "id": "syllabus-mindset",
-      "description": "Image for mindset month.",
-      "imageUrl": "https://images.unsplash.com/photo-1721009714211-a4d1da7d05f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9jdXNlZCUyMGFydGlzdHxlbnwwfHx8fDE3NTg4MjMyNjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "focused artist"
-    },
-    {
-      "id": "syllabus-communication",
-      "description": "Image for communication month.",
-      "imageUrl": "https://images.unsplash.com/photo-1581464628523-fa4f91e4d6e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtaWNyb3Bob25lJTIwcmVjb3JkaW5nfGVufDB8fHx8MTc1ODczMjg1MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "microphone recording"
-    },
-    {
-      "id": "syllabus-financial",
-      "description": "Image for financial month.",
-      "imageUrl": "https://images.unsplash.com/photo-1603777953715-34882e3b002f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9uZXklMjBjYXNofGVufDB8fHx8MTc1ODgxMTk0OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "money cash"
-    },
-    {
-      "id": "syllabus-branding",
-      "description": "Image for branding month.",
-      "imageUrl": "https://images.unsplash.com/photo-1720329461017-d6ed9f66beb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmFuZCUyMGRlc2lnbnxlbnwwfHx8fDE3NTg4MjMyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "brand design"
-    },
-    {
-      "id": "syllabus-digital",
-      "description": "Image for digital mastery month.",
-      "imageUrl": "https://images.unsplash.com/photo-1755541516450-644adb257ad0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MXwxfHNlYXJjaHw4fHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTg3MzQyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "social media"
-    },
-    {
-      "id": "syllabus-creativity",
-      "description": "Image for creativity month.",
-      "imageUrl": "https://images.unsplash.com/photo-1613292136906-32a449d4ec7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcnRpc3QlMjBwYWludGluZ3xlbnwwfHx8fDE3NTg4MDUzNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "artist painting"
-    },
-    {
-      "id": "syllabus-health",
-      "description": "Image for health month.",
-      "imageUrl": "https://images.unsplash.com/photo-1607962837359-5e7e89f86776?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZWFsdGh5JTIwbGlmZXN0eWxlfGVufDB8fHx8MTc1ODczNzM5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "healthy lifestyle"
-    },
-    {
-      "id": "syllabus-culture",
-      "description": "Image for culture month.",
-      "imageUrl": "https://images.unsplash.com/photo-1556484687-30636164638b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkaXZlcnNlJTIwcGVvcGxlfGVufDB8fHx8MTc1ODc4MzA0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "diverse people"
-    },
-    {
-      "id": "syllabus-learning",
-      "description": "Image for learning month.",
-      "imageUrl": "https://images.unsplash.com/photo-1595111633191-7a8c1b0f7f98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjByZWFkaW5nfGVufDB8fHx8MTc1ODc5ODY5MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person reading"
-    },
-    {
-      "id": "syllabus-expansion",
-      "description": "Image for expansion month.",
-      "imageUrl": "https://images.unsplash.com/photo-1709715357520-5e1047a2b691?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzU4Nzk0NjYwfDA&ixlibrb-4.1.0&q=80&w=1080",
-      "imageHint": "business meeting"
-    },
-    {
-      "id": "syllabus-legacy",
-      "description": "Image for legacy month.",
-      "imageUrl": "https://images.unsplash.com/photo-1689743594640-1d36f6f3a17a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvbGQlMjBib29rfGVufDB8fHx8MTc1ODc4Mzc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "old book"
-    },
-    {
       "id": "university-seal",
       "description": "Official-looking seal for the university.",
       "imageUrl": "https://images.unsplash.com/photo-1572916289328-eca59d6903ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx1bml2ZXJzaXR5JTIwc2VhbHxlbnwwfHx8fDE3NTg4MjMyNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -245,6 +173,78 @@
       "description": "An image representing direct distribution.",
       "imageUrl": "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaXN0cmlidXRpb24lMjBsb2dvc3xlbnwwfHx8fDE3NjA1OTg2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "distribution logos"
+    },
+    {
+      "id": "syllabus-discipline",
+      "description": "Image for discipline month.",
+      "imageUrl": "https://images.unsplash.com/photo-1700836908421-93a58475ba63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcnRpc3QlMjB3b3JraW5nfGVufDB8fHx8MTc1ODgyMzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artist working"
+    },
+    {
+      "id": "syllabus-mindset",
+      "description": "Image for mindset month.",
+      "imageUrl": "https://images.unsplash.com/photo-1603464178894-ba4f1b5312f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmb2N1c2VkJTIwYXJ0aXN0fGVufDB8fHx8MTc1ODgyMzI2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "focused artist"
+    },
+    {
+      "id": "syllabus-communication",
+      "description": "Image for communication month.",
+      "imageUrl": "https://images.unsplash.com/photo-1674644651631-0a96c4bb9a3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtaWNyb3Bob25lJTIwcmVjb3JkaW5nfGVufDB8fHx8MTc1ODgzOTY1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "microphone recording"
+    },
+    {
+      "id": "syllabus-financial",
+      "description": "Image for financial month.",
+      "imageUrl": "https://images.unsplash.com/photo-1609520612886-51b20d8c9ea5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb25leSUyMGNhc2h8ZW58MHx8fHwxNzU4ODExOTQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "money cash"
+    },
+    {
+      "id": "syllabus-branding",
+      "description": "Image for branding month.",
+      "imageUrl": "https://images.unsplash.com/photo-1720329461017-d6ed9f66beb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxicmFuZCUyMGRlc2lnbnxlbnwwfHx8fDE3NTg4MjMyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "brand design"
+    },
+    {
+      "id": "syllabus-digital",
+      "description": "Image for digital mastery month.",
+      "imageUrl": "https://images.unsplash.com/photo-1755541516479-bc12a9edcca9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MXwxfHNlYXJjaHwxfHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTg3MzQyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social media"
+    },
+    {
+      "id": "syllabus-creativity",
+      "description": "Image for creativity month.",
+      "imageUrl": "https://images.unsplash.com/photo-1700836908426-c1f956ccd6c6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhcnRpc3QlMjBwYWludGluZ3xlbnwwfHx8fDE3NTg4MDUzNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artist painting"
+    },
+    {
+      "id": "syllabus-health",
+      "description": "Image for health month.",
+      "imageUrl": "https://images.unsplash.com/photo-1493770348161-369560ae357d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGVhbHRoeSUyMGxpZmVzdHlsZXxlbnwwfHx8fDE3NTg3MzczOTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy lifestyle"
+    },
+    {
+      "id": "syllabus-culture",
+      "description": "Image for culture month.",
+      "imageUrl": "https://images.unsplash.com/photo-1607749111659-e1c8e05f5f24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkaXZlcnNlJTIwcGVvcGxlfGVufDB8fHx8MTc1ODc4MzA0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "diverse people"
+    },
+    {
+      "id": "syllabus-learning",
+      "description": "Image for learning month.",
+      "imageUrl": "https://images.unsplash.com/photo-1553729784-e91953dec042?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjByZWFkaW5nfGVufDB8fHx8MTc1ODc5ODY5MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person reading"
+    },
+    {
+      "id": "syllabus-expansion",
+      "description": "Image for expansion month.",
+      "imageUrl": "https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzU4Nzk0NjYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business meeting"
+    },
+    {
+      "id": "syllabus-legacy",
+      "description": "Image for legacy month.",
+      "imageUrl": "https://images.unsplash.com/photo-1613324766451-2d03b2ea8190?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxvbGQlMjBib29rfGVufDB8fHx8MTc1ODc4Mzc4N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "old book"
     }
   ]
 }
