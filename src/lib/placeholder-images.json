@@ -33,13 +33,13 @@
     {
       "id": "course-streaming-secrets",
       "description": "An image related to music streaming services.",
-      "imageUrl": "https://images.unsplash.com/photo-1611162616805-6a4a5a5c37ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHN0cmVhbWluZ3xlbnwwfHx8fDE3NjEwMDk2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1611162616805-6a4a5a5c37ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
       "imageHint": "music streaming"
     },
     {
       "id": "course-direct-access",
       "description": "An image showing direct-to-consumer sales, like merchandise.",
-      "imageUrl": "https://images.unsplash.com/photo-1580991912443-41a94a21a6e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMG1lcmNoYW5kaXNlfGVufDB8fHx8MTc2MTAwOTY3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1580991912443-41a94a21a6e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
       "imageHint": "music merchandise"
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "course-revenue-hydra",
       "description": "An image showing multiple branching paths, representing diverse income.",
-      "imageUrl": "https://images.unsplash.com/photo-1639755242279-80c05950891d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMHJveWFsdGllc3xlbnwwfHx8fDE3NjQ3MDE3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1639755242279-80c05950891d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
       "imageHint": "music royalties"
     },
     {

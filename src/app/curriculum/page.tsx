@@ -52,21 +52,17 @@ export default function CurriculumPage() {
           const getGridClasses = (index: number, total: number) => {
              // Default is single column span
             let colSpan = 'lg:col-span-1';
-            let rowSpan = 'lg:row-span-1';
 
             if (total === 5) { // Layout for Quarter 1
                 if (index === 0) colSpan = 'lg:col-span-2';
-                if (index === 1) colSpan = 'lg:col-span-1';
-                if (index === 2) colSpan = 'lg:col-span-1';
-                if (index === 3) colSpan = 'lg-col-span-1';
-                if (index === 4) colSpan = 'lg-col-span-2';
-            } else if (total === 4) { // Layout for Quarter 3 & 4
-                if (index === 0) colSpan = 'lg:col-span-2';
+                if (index === 4) colSpan = 'lg:col-span-2';
             } else if (total === 3) { // Layout for Quarter 2
+                if (index === 0) colSpan = 'lg:col-span-2';
+            } else if (total === 4) { // Layout for Quarter 3 & 4
                 if (index === 0) colSpan = 'lg:col-span-2';
             }
             
-            return `${colSpan} ${rowSpan}`;
+            return colSpan;
           }
 
           return (
@@ -77,39 +73,37 @@ export default function CurriculumPage() {
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-4">
-                    {quarterCourses.map((course, courseIndex) => {
-                        return (
-                            <div key={course.id} className={cn("row-span-1", getGridClasses(courseIndex, quarterCourses.length))}>
-                                <Card className="h-full w-full overflow-hidden group relative">
-                                     <Image
-                                        src={course.image}
-                                        alt={course.title}
-                                        fill
-                                        className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                                        data-ai-hint={course.imageHint}
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                                    
-                                    <div className="relative h-full flex flex-col justify-end p-6 text-white">
-                                        <div className="flex items-center gap-3 mb-4">
-                                            <div className="bg-primary/20 border border-primary/50 rounded-lg p-2">
-                                                <course.icon className="w-6 h-6 text-primary" />
-                                            </div>
-                                            <Badge variant="secondary" className="mb-1">{course.duration}</Badge>
+                    {quarterCourses.map((course, courseIndex) => (
+                        <Link key={course.id} href={`/curriculum/${course.id}`} className={cn("group", getGridClasses(courseIndex, quarterCourses.length))}>
+                            <Card className="h-full w-full overflow-hidden relative">
+                                 <Image
+                                    src={course.image}
+                                    alt={course.title}
+                                    fill
+                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                                    data-ai-hint={course.imageHint}
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                                
+                                <div className="relative h-full flex flex-col justify-end p-6 text-white">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <div className="bg-primary/20 border border-primary/50 rounded-lg p-2">
+                                            <course.icon className="w-6 h-6 text-primary" />
                                         </div>
-                                        <h3 className="text-2xl font-headline font-bold text-primary-foreground">{course.title}</h3>
-                                        <p className="text-sm text-muted-foreground mb-4 mt-1 max-w-prose">{course.purpose}</p>
-
-                                        <Button asChild className="mt-auto self-start group-hover:bg-accent transition-colors">
-                                            <Link href={`/curriculum/${course.id}`}>
-                                                View Course <ArrowRight className="ml-2 transform -rotate-45 group-hover:rotate-0 transition-transform" />
-                                            </Link>
-                                        </Button>
+                                        <Badge variant="secondary" className="mb-1">{course.duration}</Badge>
                                     </div>
-                                </Card>
-                            </div>
-                        )
-                    })}
+                                    <h3 className="text-2xl font-headline font-bold text-primary-foreground">{course.title}</h3>
+                                    <p className="text-sm text-muted-foreground mb-4 mt-1 max-w-prose">{course.purpose}</p>
+
+                                    <div className="mt-auto self-start">
+                                        <div className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 btn-gradient text-primary-foreground h-10 px-4 py-2 group-hover:bg-accent">
+                                            View Course <ArrowRight className="ml-2 transform -rotate-45 group-hover:rotate-0 transition-transform" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </Card>
+                        </Link>
+                    ))}
                 </div>
             </section>
           );
