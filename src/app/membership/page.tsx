@@ -116,7 +116,10 @@ export default function MembershipPage() {
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Annual</CardTitle>
               <CardDescription className="text-lg">The 12-Month Campaign</CardDescription>
-              <p className="text-4xl font-bold font-headline mt-4 text-primary">1499 <span className="text-2xl">VSD Lite</span></p>
+              <div className="flex items-center justify-center gap-2 mt-4">
+                <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Logo" width={40} height={40} unoptimized/>
+                <p className="text-4xl font-bold font-headline text-primary">1499 <span className="text-2xl">VSD Lite</span></p>
+              </div>
             </CardHeader>
             <CardContent className="flex-grow">
               <ul className="space-y-3">
@@ -141,7 +144,10 @@ export default function MembershipPage() {
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Biannual</CardTitle>
               <CardDescription className="text-lg">The 2-Year Siege</CardDescription>
-               <p className="text-4xl font-bold font-headline mt-4 text-accent">2499 <span className="text-2xl">VSD Lite</span></p>
+               <div className="flex items-center justify-center gap-2 mt-4">
+                 <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Logo" width={40} height={40} unoptimized/>
+                 <p className="text-4xl font-bold font-headline text-accent">2499 <span className="text-2xl">VSD Lite</span></p>
+               </div>
             </CardHeader>
             <CardContent className="flex-grow">
               <ul className="space-y-3">
