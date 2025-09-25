@@ -77,8 +77,8 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
-    transform: translateX(-100%);
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    transform: translate(-100%, -100%);
     pointer-events: none; /* Allow clicks to pass through */
   }
 
@@ -169,12 +169,12 @@
 
 @keyframes page-wipe {
   0% {
-    transform: translateX(-100%);
+    transform: translate(-100%, -100%);
   }
   50% {
-    transform: translateX(0%);
+    transform: translate(0%, 0%);
   }
   100% {
-    transform: translateX(100%);
+    transform: translate(100%, 100%);
   }
 }
