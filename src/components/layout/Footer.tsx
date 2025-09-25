@@ -3,10 +3,11 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Phone } from 'lucide-react';
+import { Phone, ArrowRight, BookOpen, MicVocal } from 'lucide-react';
+import { Button } from '../ui/button';
 
 const Logo = () => (
-    <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path fillRule="evenodd" clipRule="evenodd" d="M20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40ZM19.5 29L34 21.5V14.5L19.5 22L5 14.5V21.5L19.5 29Z" fill="url(#paint0_linear_footer)"/>
         <path d="M5 14.5L19.5 7L34 14.5L19.5 22L5 14.5Z" fill="hsl(var(--primary))"/>
         <defs>
@@ -16,36 +17,97 @@ const Logo = () => (
             </linearGradient>
         </defs>
     </svg>
-)
+);
 
+const footerLinks = {
+  university: [
+    { href: '/roadmap', label: 'Roadmap' },
+    { href: '/syllabus', label: 'Syllabus' },
+    { href: '/curriculum', label: 'Curriculum' },
+    { href: '/membership', label: 'Membership' },
+  ],
+  tools: [
+    { href: '/tools/contract-analyzer', label: 'Contract Analyzer' },
+    { href: '/tools/social-media-analyzer', label: 'Social Media Analyzer' },
+    { href: '/tools/api-bridge', label: 'API Bridge' },
+  ],
+  legal: [
+    { href: '#', label: 'Privacy Policy' },
+    { href: '#', label: 'Terms of Service' },
+  ],
+};
 
 export function Footer() {
   const [currentYear, setCurrentYear] = React.useState<number | null>(null);
 
   React.useEffect(() => {
-    // Set year on the client to avoid hydration mismatch
     setCurrentYear(new Date().getFullYear());
   }, []);
 
   return (
-    <footer className="border-t border-border/40 mt-20">
-      <div className="container flex flex-col items-center justify-between gap-4 py-10 md:h-24 md:flex-row md:py-0">
-        <div className="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
-          <Logo />
-          <p className="text-center text-sm leading-loose text-muted-foreground md:text-left">
-            © {currentYear || '...'} IMG • Independent Media Group
-          </p>
+    <footer className="border-t border-border/40 mt-20 bg-background">
+      <div className="container py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="lg:col-span-2">
+            <Link href="/" className="flex items-center space-x-2 mb-4">
+              <Logo />
+              <span className="font-bold font-headline text-lg">
+                Music Industry University
+              </span>
+            </Link>
+            <p className="text-muted-foreground text-sm max-w-xs">
+              Arming independent artists with the knowledge and tools to conquer the music industry.
+            </p>
+             <a href="tel:727-555-5555" className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Phone className="w-4 h-4" /> (727) 555-5555
+            </a>
+          </div>
+
+          <div>
+            <h4 className="font-headline font-semibold mb-3">University</h4>
+            <ul className="space-y-2">
+              {footerLinks.university.map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-headline font-semibold mb-3">Resources</h4>
+            <ul className="space-y-2">
+              {footerLinks.tools.map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-4">
+            <h4 className="font-headline font-semibold">Student Portal</h4>
+            <Button asChild>
+                <Link href="/login">Login / Apply <ArrowRight /></Link>
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-          <a href="tel:727-555-5555" className="transition-colors hover:text-primary flex items-center gap-2">
-            <Phone className="w-4 h-4" /> (727) 555-5555
-          </a>
-          <Link href="https://musicindustry.university" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
-            musicindustry.university
-          </Link>
-          <a href="https://indieartist.network" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
-            indieartist.network
-          </a >
+
+        <div className="mt-12 pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground text-center sm:text-left">
+            &copy; {currentYear || '...'} Independent Media Group. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+             {footerLinks.legal.map(link => (
+                <Link key={link.href} href={link.href} className="transition-colors hover:text-primary">
+                    {link.label}
+                </Link>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

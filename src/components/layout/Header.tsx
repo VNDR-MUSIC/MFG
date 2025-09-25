@@ -15,8 +15,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { useAuth } from '@/firebase';
-import { signOut } from 'firebase/auth';
+import { useUser } from '@/firebase';
+import { signOut, getAuth } from 'firebase/auth';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -70,7 +70,8 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [isSheetOpen, setSheetOpen] = useState(false);
-  const { user, auth } = useAuth();
+  const { user } = useUser();
+  const auth = getAuth();
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -150,7 +151,7 @@ export function Header() {
            </Button>
           <ThemeToggle />
 
-          {user ? (
+          {user && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
@@ -189,10 +190,6 @@ export function Header() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          ) : (
-             <Button asChild>
-                <Link href="/login">Login</Link>
-            </Button>
           )}
 
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
