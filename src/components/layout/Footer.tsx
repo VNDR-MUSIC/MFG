@@ -1,8 +1,9 @@
+
 "use client";
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Music } from 'lucide-react';
+import { Phone } from 'lucide-react';
 
 const Logo = () => (
     <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -35,7 +36,10 @@ export function Footer() {
             © {currentYear || '...'} IMG • Independent Media Group
           </p>
         </div>
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+          <a href="tel:727-555-5555" className="transition-colors hover:text-primary flex items-center gap-2">
+            <Phone className="w-4 h-4" /> (727) 555-5555
+          </a>
           <Link href="https://musicindustry.university" target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
             musicindustry.university
           </Link>

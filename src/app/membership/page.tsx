@@ -1,7 +1,8 @@
 
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Users, AlertTriangle } from "lucide-react";
+import { Check, Users, AlertTriangle, Phone } from "lucide-react";
 import Link from "next/link";
 import {
   Accordion,
@@ -112,7 +113,7 @@ export default function MembershipPage() {
               <ul className="space-y-3">
                 {biannualPerks.map((perk, index) => (
                   <li key={index} className="flex items-start">
-                    <Check className="w-5 h-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+                    <Check className="w-5 h-5 text-accent mr-3 mt-1 flex-shrink-0" />
                     <span>{perk}</span>
                   </li>
                 ))}
@@ -126,6 +127,26 @@ export default function MembershipPage() {
           </Card>
         </div>
       </div>
+      
+       <section className="text-center mt-20 max-w-2xl mx-auto">
+            <Card className="bg-card/80 backdrop-blur-sm">
+                <CardHeader>
+                    <div className="mx-auto bg-primary/10 border border-primary/20 rounded-full w-16 h-16 flex items-center justify-center">
+                        <Phone className="w-8 h-8 text-primary" />
+                    </div>
+                    <CardTitle className="mt-4">Have Questions?</CardTitle>
+                    <CardDescription>
+                        Our admissions advisors are available to help you decide if this program is the right fit for your career.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button asChild size="lg">
+                        <a href="tel:727-555-5555">Call (727) 555-5555</a>
+                    </Button>
+                </CardContent>
+            </Card>
+        </section>
+
     </div>
   );
 }

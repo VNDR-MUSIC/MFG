@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { LogOut, Menu, User, Shield, Award } from 'lucide-react';
+import { LogOut, Menu, User, Shield, Award, Phone } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -133,6 +133,12 @@ export function Header() {
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
+           <Button variant="ghost" className="hidden lg:flex items-center gap-2" asChild>
+            <a href="tel:727-555-5555">
+                <Phone className="h-4 w-4 text-primary"/>
+                <span className="text-sm font-medium">(727) 555-5555</span>
+            </a>
+           </Button>
           <ThemeToggle />
 
           {user ? (
