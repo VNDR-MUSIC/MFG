@@ -154,7 +154,7 @@ export default function Home() {
                 <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
                     <div className="container mx-auto px-4 max-w-5xl">
                          <div className="flex flex-col md:flex-row items-center justify-center md:space-x-6">
-                            <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-center md:text-left max-w-md">
+                            <h1 className="text-5xl md:text-6xl font-headline font-bold tracking-tight text-center md:text-left max-w-md">
                                 {heroSlide.headline}
                             </h1>
                             <span className="text-4xl font-headline text-primary my-4 md:my-0">•</span>
@@ -313,4 +313,3 @@ export default function Home() {
     </div>
   );
 }
-
