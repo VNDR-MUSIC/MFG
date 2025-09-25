@@ -75,7 +75,7 @@ export default function MembershipPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg" asChild variant="accent">
+              <Button className="w-full" size="lg" asChild variant="default">
                 <Link href="/login">Apply Annually</Link>
               </Button>
             </CardFooter>
@@ -100,7 +100,7 @@ export default function MembershipPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg" asChild variant="accent">
+              <Button className="w-full" size="lg" asChild variant="default">
                 <Link href="/login">Apply for the Long Haul</Link>
               </Button>
             </CardFooter>
