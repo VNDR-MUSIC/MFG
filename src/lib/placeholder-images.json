@@ -207,44 +207,44 @@
     {
       "id": "feature-contract",
       "description": "An image representing contract analysis.",
-      "imageUrl": "https://images.unsplash.com/photo-1653378972269-aae6d81e2c18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb250cmFjdCUyMGFuYWx5c2lzfGVufDB8fHx8MTc1ODgzMjIwOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "contract analysis"
+      "imageUrl": "https://images.unsplash.com/photo-1589998059171-988d887df646?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGNvbnRyYWN0fGVufDB8fHx8MTc2MDU5ODMyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music contract"
     },
     {
       "id": "feature-social",
       "description": "An image representing social media analysis.",
-      "imageUrl": "https://images.unsplash.com/photo-1706434928582-aefeb512f592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NpYWwlMjBhbmFseXNpc3xlbnwwfHx8fDE3NTg4MzIyMDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "social analysis"
+      "imageUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NpYWwlMjBtZWRpYSUyMGljb25zfGVufDB8fHx8MTc2MDU5ODQwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social media"
     },
     {
       "id": "feature-revenue",
       "description": "An image representing revenue diversification.",
-      "imageUrl": "https://images.unsplash.com/photo-1732767751346-cb97d4eee70d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXZlbnVlJTIwZGl2ZXJzaWZpY2F0aW9ufGVufDB8fHx8MTc1ODgzMjIwOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "revenue diversification"
+      "imageUrl": "https://images.unsplash.com/photo-1546560037-6404f107f0f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXZlbnVlJTIwbXVzaWN8ZW58MHx8fHwxNzYwNTk4NDYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "revenue music"
     },
     {
       "id": "feature-curriculum",
       "description": "An image representing curriculum access.",
-      "imageUrl": "https://images.unsplash.com/photo-1741795822013-570c944ac5bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjdXJyaWN1bHVtJTIwYWNjZXNzfGVufDB8fHx8MTc1ODgzMjIwOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "curriculum access"
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZWFybmluZyUyMGNvdXJzZXxlbnwwfHx8fDE3NjA1OTg1MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "learning course"
     },
     {
       "id": "feature-network",
       "description": "An image representing an exclusive network.",
-      "imageUrl": "https://images.unsplash.com/photo-1627625478717-98a3ef65e1d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxleGNsdXNpdmUlMjBuZXR3b3JrfGVufDB8fHx8MTc1ODgzMjIwOHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "exclusive network"
+      "imageUrl": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMG5ldHdvcmt8ZW58MHx8fHwxNzYwNTk4NTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music network"
     },
     {
       "id": "feature-roadmap",
       "description": "An image representing a personalized roadmap.",
-      "imageUrl": "https://images.unsplash.com/photo-1680111046487-721dbb58957e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uYWxpemVkJTIwcm9hZG1hcHxlbnwwfHx8fDE3NTg4MzIyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "personalized roadmap"
+      "imageUrl": "https://images.unsplash.com/photo-1503437313881-503a91226c02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwbGFuJTIwcm9hZG1hcHxlbnwwfHx8fDE3NjA1OTg2MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "plan roadmap"
     },
     {
       "id": "feature-distribution",
       "description": "An image representing direct distribution.",
-      "imageUrl": "https://images.unsplash.com/photo-1635716435671-81c277900f1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkaXJlY3QlMjBkaXN0cmlidXRpb258ZW58MHx8fHwxNzU4ODMyMjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "direct distribution"
+      "imageUrl": "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaXN0cmlidXRpb24lMjBsb2dvc3xlbnwwfHx8fDE3NjA1OTg2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "distribution logos"
     }
   ]
 }
