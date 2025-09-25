@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
@@ -112,10 +113,6 @@ export default function Home() {
     return acc;
   }, {} as Record<number, Course[]>);
   
-  const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: false })
-  )
-    
   const { image, imageHint } = getImageData(heroSlide.imageId);
 
   return (
@@ -133,18 +130,20 @@ export default function Home() {
                 <div className="absolute inset-0 bg-black/60" />
                 <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
                     <div className="container mx-auto px-4 max-w-5xl">
-                        <div className="flex items-center justify-center space-x-6">
-                            <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-left max-w-md">
+                         <div className="flex flex-col md:flex-row items-center justify-center md:space-x-6">
+                            <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-center md:text-left max-w-md">
                                 {heroSlide.headline}
                             </h1>
-                            <span className="text-4xl font-headline text-primary">•</span>
-                            <p className="text-xl md:text-2xl text-muted-foreground text-right max-w-md">
-                                {heroSlide.subheadline}
-                            </p>
+                            <span className="text-4xl font-headline text-primary my-4 md:my-0">•</span>
+                            <div className="flex flex-col items-center md:items-end">
+                                <p className="text-xl md:text-2xl text-muted-foreground text-center md:text-right max-w-md">
+                                    {heroSlide.subheadline}
+                                </p>
+                                <Button size="lg" asChild className="mt-8 w-full md:w-auto md:ml-auto">
+                                    <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
+                                </Button>
+                            </div>
                         </div>
-                        <Button size="lg" asChild className="mt-8">
-                            <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
-                        </Button>
                     </div>
                 </div>
             </div>
