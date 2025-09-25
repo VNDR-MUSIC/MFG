@@ -1,9 +1,8 @@
 
 "use client"
 
-import React, { useRef, useState, useEffect, useCallback } from "react";
+import React, { useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
-import Fade from "embla-carousel-fade";
 import { courses } from "@/lib/courses";
 import { Course } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -15,7 +14,6 @@ import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
-import { Separator } from "@/components/ui/separator";
 
 
 const getImageData = (id: string) => {
@@ -135,7 +133,7 @@ export default function Home() {
   }, {} as Record<number, Course[]>);
   
   const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: false, stopOnMouseEnter: true })
+    Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })
   )
     
   const { image, imageHint } = getImageData(heroSlide.imageId);
@@ -160,11 +158,11 @@ export default function Home() {
                                 {heroSlide.headline}
                             </h1>
                             <span className="text-4xl font-headline text-primary my-4 md:my-0">•</span>
-                            <div className="flex flex-col items-center md:items-start">
+                            <div className="flex flex-col items-center md:items-start w-full md:w-auto">
                                 <p className="text-xl md:text-2xl text-muted-foreground text-center md:text-left max-w-md">
                                     {heroSlide.subheadline}
                                 </p>
-                                <Button size="lg" asChild className="mt-8 w-full md:w-auto">
+                                <Button size="lg" asChild className="mt-8 w-full md:w-auto md:ml-auto">
                                     <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
                                 </Button>
                             </div>
@@ -315,3 +313,4 @@ export default function Home() {
     </div>
   );
 }
+
