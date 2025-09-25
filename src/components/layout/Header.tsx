@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ADMIN_EMAILS } from '@/lib/admins';
+import Image from 'next/image';
 
 
 const navLinks = [
@@ -175,15 +176,27 @@ export function Header() {
                 <span className="sr-only">Open Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-              <div className="flex flex-col h-full">
+            <SheetContent side="right" className="w-[350px] sm:w-[450px] p-0 overflow-hidden">
+                <div className="absolute inset-0 z-0">
+                    <div style={{position: 'relative', paddingBottom: '56.25%', height: '0', width: '177.78vh', minWidth: '100%', minHeight: '100%'}}><iframe src='https://player.viloud.tv/embed/channel/2968a991e17f1c819af7785fa4ee6654?autoplay=1&volume=0&controls=0&title=0&share=0&open_playlist=0&random=0' style={{position: 'absolute', top: '0', left: '0', width: '100%', height: '100%'}} frameBorder='0' allow='autoplay' allowFullScreen></iframe></div>
+                </div>
+                <div className="absolute inset-0 bg-black/60 z-10" />
+
+              <div className="relative z-20 flex flex-col h-full p-6 text-white">
                 <div className="flex items-center justify-between pb-6">
                     <Link href="/" className="flex items-center space-x-2" onClick={() => setSheetOpen(false)}>
                         <Logo />
                         <span className="font-bold font-headline">Music Industry University</span>
                     </Link>
                 </div>
+
+                <div className='mb-8'>
+                    <img src="https://i.ibb.co/FqwXfkL9/Screenshot-20250914-224236-Facebook.jpg" alt="IVTV Logo" className="w-24 h-auto" />
+                    <p className="text-xs text-white/70 mt-2">
+                        Live feed from IVTV, part of the IMG Network. <Link href="#" className="underline hover:text-primary">Learn more</Link>.
+                    </p>
+                </div>
+                
                 <div className="flex flex-col space-y-4">
                   {allNavLinks.map((link) => (
                     <SheetClose asChild key={link.href}>
@@ -191,7 +204,7 @@ export function Header() {
                         href={link.href}
                         className={cn(
                           'text-lg transition-colors hover:text-primary',
-                           pathname === link.href ? 'text-primary font-semibold' : 'text-muted-foreground'
+                           pathname === link.href ? 'text-primary font-semibold' : 'text-white/80'
                         )}
                         onClick={() => setSheetOpen(false)}
                       >
@@ -205,7 +218,7 @@ export function Header() {
                         href='/admin'
                         className={cn(
                           'text-lg transition-colors hover:text-primary',
-                           pathname.startsWith('/admin') ? 'text-primary font-semibold' : 'text-muted-foreground'
+                           pathname.startsWith('/admin') ? 'text-primary font-semibold' : 'text-white/80'
                         )}
                         onClick={() => setSheetOpen(false)}
                       >
@@ -224,10 +237,10 @@ export function Header() {
                                 </Avatar>
                                 <div className="flex flex-col">
                                     <span className="text-sm font-medium">{userName}</span>
-                                    <span className="text-xs text-muted-foreground">{user.displayName ? user.email : ''}</span>
+                                    <span className="text-xs text-white/70">{user.displayName ? user.email : ''}</span>
                                 </div>
                             </div>
-                            <Button onClick={() => { handleLogout(); setSheetOpen(false); }} className="w-full">Logout</Button>
+                            <Button variant="outline" onClick={() => { handleLogout(); setSheetOpen(false); }} className="w-full bg-transparent text-white border-white/50 hover:bg-white/10 hover:text-white">Logout</Button>
                         </div>
                     ) : (
                         <Button asChild className="w-full">
@@ -243,3 +256,5 @@ export function Header() {
     </header>
   );
 }
+
+    
