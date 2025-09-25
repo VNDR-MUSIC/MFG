@@ -40,7 +40,7 @@ export default function DashboardPage() {
                       <Music className="mx-auto h-12 w-12 text-muted-foreground" />
                       <h3 className="mt-4 text-lg font-semibold">No Courses Yet</h3>
                       <p className="mt-1 text-sm text-muted-foreground">
-                          You haven&apos;t enrolled in any courses.
+                          You haven't enrolled in any courses.
                       </p>
                       <Button asChild className="mt-6">
                           <Link href="/curriculum">Explore Curriculum</Link>
