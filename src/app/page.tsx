@@ -13,6 +13,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { cn } from "@/lib/utils";
 
 
 const getImageData = (id: string) => {
@@ -39,6 +40,10 @@ const heroSlides = [
         cta1_link: "/membership",
         cta2_text: "Explore Curriculum",
         cta2_link: "/curriculum",
+        animation: {
+            subheadline: "animate-slide-in-from-left",
+            headline: "animate-slide-in-from-right",
+        }
     },
     {
         id: "hero-slide-2",
@@ -49,6 +54,10 @@ const heroSlides = [
         cta1_link: "/roadmap",
         cta2_text: "See the Syllabus",
         cta2_link: "/syllabus",
+        animation: {
+            subheadline: "animate-in fade-in duration-1000",
+            headline: "animate-in fade-in duration-1000",
+        }
     },
     {
         id: "hero-slide-3",
@@ -59,6 +68,10 @@ const heroSlides = [
         cta1_link: "/tools/contract-analyzer",
         cta2_text: "Join the Uprising",
         cta2_link: "/membership",
+        animation: {
+            subheadline: "animate-fade-and-scale",
+            headline: "animate-fade-and-scale",
+        }
     }
 ]
 
@@ -156,14 +169,14 @@ export default function Home() {
                                     <div className="relative z-10 h-full flex flex-col justify-center items-center px-4">
                                         <div className="container mx-auto">
                                             <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
-                                                <div className="text-left animate-slide-in-from-left">
+                                                <div className={cn("text-left", slide.animation.subheadline)}>
                                                     <p className="text-lg md:text-xl text-muted-foreground max-w-md">
                                                         {slide.subheadline}
                                                     </p>
                                                 </div>
                                                 <div className="relative flex justify-end">
                                                     <div className="hidden md:block absolute top-0 bottom-0 -left-4 w-px bg-accent/50"></div>
-                                                    <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right animate-slide-in-from-right max-w-md">
+                                                    <h1 className={cn("text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md", slide.animation.headline)}>
                                                         {slide.headline}
                                                     </h1>
                                                 </div>
@@ -171,6 +184,7 @@ export default function Home() {
                                             <div className="mt-12 flex justify-center gap-4 animate-in fade-in-50 duration-1000">
                                                 <Button size="lg" asChild>
                                                     <Link href={slide.cta1_link}>{slide.cta1_text} <ArrowRight className="ml-2" /></Link>
+
                                                 </Button>
                                                 <Button size="lg" variant="outline" asChild>
                                                     <Link href={slide.cta2_link}>{slide.cta2_text}</Link>
