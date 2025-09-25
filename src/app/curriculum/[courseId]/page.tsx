@@ -1,3 +1,4 @@
+
 import { courses } from "@/lib/courses";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -111,10 +112,12 @@ export default function CourseDetailPage({
                                 </p>
                                 {lesson.quiz && (
                                   <div className="mt-3">
-                                    <Badge variant="accent">
-                                      <ListChecks className="inline w-4 h-4 mr-2" />
-                                      Quiz Available
-                                    </Badge>
+                                    <Button asChild variant="accent" size="sm">
+                                      <Link href={`/curriculum/${course.id}/quiz/${lesson.quiz.id}`}>
+                                        <ListChecks className="inline w-4 h-4 mr-2" />
+                                        Take Quiz
+                                      </Link>
+                                    </Button>
                                   </div>
                                 )}
                               </div>
