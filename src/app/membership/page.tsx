@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, Users } from "lucide-react";
@@ -36,14 +37,14 @@ export default function MembershipPage() {
 
        <section className="mb-16 max-w-3xl mx-auto">
           <div className="animated-gradient-border">
-            <Card className="bg-card/80 backdrop-blur-sm">
+            <Card className="bg-transparent border-none">
               <CardHeader className="text-center">
                 <div className="mx-auto bg-primary/20 border border-primary/50 rounded-lg p-3 w-fit mb-4">
                     <Users className="w-8 h-8 text-primary"/>
                 </div>
-                <CardTitle className="font-headline text-2xl">Why We Don't Accept Everyone</CardTitle>
+                <CardTitle className="font-headline text-2xl text-white">Why We Don't Accept Everyone</CardTitle>
               </CardHeader>
-              <CardContent className="text-center text-muted-foreground space-y-4">
+              <CardContent className="text-center text-primary-foreground/80 space-y-4">
                 <p>
                   The Music Industry University is not a content library; it's a hands-on, mentorship-driven program. We intentionally keep our student body small and selective.
                 </p>
