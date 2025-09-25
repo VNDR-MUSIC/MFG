@@ -178,7 +178,15 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[350px] sm:w-[450px] p-0 overflow-hidden">
                 <div className="absolute inset-0 z-0">
-                    <div style={{position: 'relative', paddingBottom: '56.25%', height: '0', width: '177.78vh', minWidth: '100%', minHeight: '100%'}}><iframe src='https://player.viloud.tv/embed/channel/2968a991e17f1c819af7785fa4ee6654?autoplay=1&volume=0&controls=0&title=0&share=0&open_playlist=0&random=0' style={{position: 'absolute', top: '0', left: '0', width: '100%', height: '100%'}} frameBorder='0' allow='autoplay' allowFullScreen></iframe></div>
+                    <div style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}>
+                        <iframe 
+                            src='https://player.viloud.tv/embed/channel/2968a991e17f1c819af7785fa4ee6654?autoplay=1&volume=0&controls=0&title=0&share=0&open_playlist=0&random=0' 
+                            style={{position: 'absolute', top: '50%', left: '50%', width: '177.78vh', minWidth: '100%', height: '100%', minHeight: '56.25vw', transform: 'translate(-50%, -50%)'}} 
+                            frameBorder='0' 
+                            allow='autoplay' 
+                            allowFullScreen>
+                        </iframe>
+                    </div>
                 </div>
                 <div className="absolute inset-0 bg-black/60 z-10" />
 
