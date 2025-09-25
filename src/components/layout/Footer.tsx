@@ -99,7 +99,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground text-center sm:text-left">
-            &copy; {currentYear || '...'} Independent Media Group. All rights reserved.
+            &copy; {currentYear || '...'} Music Industry University. A subsidiary of <a href="https://indiemdia.llc" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">Independent Media Group</a>.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
              {footerLinks.legal.map(link => (
