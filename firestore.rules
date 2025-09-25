@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Protects user profiles, enforcing path-based ownership. Only the user can manage their own profile.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create /users/user123.
+     * @allow (get, update, delete) User with ID 'user123' can get, update, and delete /users/user123.
+     * @deny (create) User with ID 'user456' cannot create /users/user123.
+     * @deny (get, update, delete) User with ID 'user456' cannot get, update, or delete /users/user123.
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows public read access to membership plans.
+     * @path /memberships/{membershipId}
+     * @allow (get, list) Any user can read membership plans.
+     * @deny (create, update, delete) No user can create, update, or delete membership plans.
+     * @principle Grants public read access while restricting write access.
+     */
+    match /memberships/{membershipId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Allows public read access to courses.
+     * @path /courses/{courseId}
+     * @allow (get, list) Any user can read course information.
+     * @deny (create, update, delete) No user can create, update, or delete courses.
+     * @principle Grants public read access while restricting write access.
+     */
+    match /courses/{courseId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Protects user enrollments, enforcing path-based ownership. Only the user can manage their own enrollments.
+     * @path /users/{userId}/enrollments/{enrollmentId}
+     * @allow (create) User with ID 'user123' can create /users/user123/enrollments/enroll123.
+     * @allow (get, update, delete) User with ID 'user123' can get, update, and delete /users/user123/enrollments/enroll123.
+     * @deny (create) User with ID 'user456' cannot create /users/user123/enrollments/enroll123.
+     * @deny (get, update, delete) User with ID 'user456' cannot get, update, or delete /users/user123/enrollments/enroll123.
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId}/enrollments/{enrollmentId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Protects social media impact analyses, enforcing path-based ownership. Only the user can manage their own analyses.
+     * @path /users/{userId}/socialMediaImpacts/{socialMediaImpactId}
+     * @allow (create) User with ID 'user123' can create /users/user123/socialMediaImpacts/social123.
+     * @allow (get, update, delete) User with ID 'user123' can get, update, and delete /users/user123/socialMediaImpacts/social123.
+     * @deny (create) User with ID 'user456' cannot create /users/user123/socialMediaImpacts/social123.
+     * @deny (get, update, delete) User with ID 'user456' cannot get, update, or delete /users/user123/socialMediaImpacts/social123.
+     * @principle Enforces document ownership for all operations.
+     */
+    match /users/{userId}/socialMediaImpacts/{socialMediaImpactId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}
