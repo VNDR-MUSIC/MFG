@@ -80,7 +80,7 @@ export default function ApplyPage() {
   
   if (submitted) {
     return (
-        <div className="relative flex items-center justify-center min-h-[calc(100vh-theme(height.14))] w-full">
+        <div className="relative flex items-center justify-center min-h-[calc(100vh-3.5rem)] w-full">
             <Image
                 src="https://picsum.photos/seed/thank-you/1920/1080"
                 alt="Abstract background"
@@ -112,7 +112,7 @@ export default function ApplyPage() {
   }
 
   return (
-    <div className="relative flex items-center justify-center min-h-[calc(100vh-theme(height-14))] w-full p-4">
+    <div className="relative flex items-center justify-center min-h-[calc(100vh-3.5rem)] w-full p-4">
       <Image
         src="https://picsum.photos/seed/apply/1920/1080"
         alt="A person working on music"
@@ -203,5 +203,3 @@ export default function ApplyPage() {
     </div>
   );
 }
-
-    

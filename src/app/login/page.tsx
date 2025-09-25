@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -70,7 +71,7 @@ export default function LoginPage() {
 
 
   return (
-    <div className="relative flex items-center justify-center min-h-[calc(100vh-theme(height.14))] w-full">
+    <div className="relative flex items-center justify-center min-h-[calc(100vh-3.5rem)] w-full">
        <Image
         src="https://picsum.photos/seed/studying/1920/1080"
         alt="Person studying"
@@ -82,7 +83,7 @@ export default function LoginPage() {
       <div className="relative z-10 w-full max-w-md px-4">
         <Tabs defaultValue="login" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="login">Login</TabsTrigger>
+            <TabsTrigger value="login">Student Login</TabsTrigger>
             <TabsTrigger value="signup">Apply Now</TabsTrigger>
           </TabsList>
           <TabsContent value="login">
@@ -90,7 +91,7 @@ export default function LoginPage() {
               <CardHeader>
                 <CardTitle>Welcome Back</CardTitle>
                 <CardDescription>
-                  Sign in to access your dashboard and tools.
+                  Sign in to access your student dashboard.
                 </CardDescription>
               </CardHeader>
               <CardContent>

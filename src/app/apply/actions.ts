@@ -40,9 +40,9 @@ export async function submitApplication(values: z.infer<typeof applicationSchema
     // 2. Create an application document in Firestore
     const applicationRef = doc(firestore, 'applications', user.uid);
     await setDoc(applicationRef, {
+      id: user.uid,
       userId: user.uid,
       fullName: fullName,
-      email: email,
       status: 'pending', // All applications start as pending
       applicationDate: new Date().toISOString(),
       referralCode: referralCode || null,
