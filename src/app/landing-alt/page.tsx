@@ -200,12 +200,12 @@ export default function Home() {
                 className="w-full h-full embla-fade"
                 opts={{ loop: true }}
             >
-                <CarouselContent className="h-full">
+                <CarouselContent className="h-full ml-0">
                     {heroSlides.map(slide => {
                         const { image, imageHint } = getImageData(slide.imageId);
                         return (
-                             <CarouselItem key={slide.id} className="h-full">
-                                <div className="w-full h-full">
+                             <CarouselItem key={slide.id} className="h-full pl-0">
+                                <div className="w-full h-full relative">
                                     <Image
                                         src={image}
                                         alt={slide.headline}
@@ -370,5 +370,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
