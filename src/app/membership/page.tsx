@@ -36,7 +36,7 @@ export default function MembershipPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
         <div className="animated-gradient-border">
-          <Card className="flex flex-col h-full">
+          <Card className="flex flex-col h-full card-gradient-background">
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Annual</CardTitle>
               <CardDescription className="text-lg">The 12-Month Campaign</CardDescription>
@@ -61,7 +61,7 @@ export default function MembershipPage() {
         </div>
 
         <div className="animated-gradient-border">
-          <Card className="flex flex-col h-full">
+          <Card className="flex flex-col h-full card-gradient-background">
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Biannual</CardTitle>
               <CardDescription className="text-lg">The 2-Year Siege</CardDescription>
@@ -78,7 +78,7 @@ export default function MembershipPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button className="w-full" size="lg" asChild>
+              <Button className="w-full" size="lg" asChild variant="accent">
                 <Link href="/login">Enroll for the Long Haul</Link>
               </Button>
             </CardFooter>

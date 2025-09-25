@@ -29,6 +29,8 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
+    --gradient-start: hsl(var(--primary));
+    --gradient-end: hsl(var(--accent));
   }
 
   .dark {
@@ -56,6 +58,8 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+    --gradient-start: hsl(var(--primary));
+    --gradient-end: hsl(var(--accent));
   }
 }
 
@@ -93,10 +97,57 @@
   .animated-gradient-border > * {
     @apply relative z-10;
   }
+
+  .btn-gradient {
+    background-size: 200% 100%;
+    transition: background-position 0.5s ease;
+    background-image: linear-gradient(to right, var(--gradient-start) 0%, var(--gradient-end) 50%, var(--gradient-start) 100%);
+  }
+
+  .btn-gradient:hover {
+    background-position: 100% 0;
+  }
+
+  .card-gradient-background {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-gradient-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle at top left, hsl(var(--primary) / 0.15), transparent 40%),
+                      radial-gradient(circle at bottom right, hsl(var(--accent) / 0.15), transparent 40%);
+    animation: background-pan 15s linear infinite;
+    z-index: 0;
+  }
+  .card-gradient-background > * {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 @property --gradient-angle {
   syntax: '<angle>';
   inherits: false;
   initial-value: 0deg;
+}
+
+@keyframes border-spin {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+
+@keyframes background-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
