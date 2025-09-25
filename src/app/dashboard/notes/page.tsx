@@ -5,17 +5,27 @@ import { format } from 'date-fns';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PlusCircle, StickyNote, Edit, Trash2 } from "lucide-react";
-import { notes as initialNotes } from "@/lib/notes";
 import type { Note } from "@/lib/types";
 import NoteForm from './NoteForm';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { courses } from '@/lib/courses';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
+import { addDocumentNonBlocking, updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase';
 
 export default function NotesPage() {
-  const [notes, setNotes] = useState<Note[]>(initialNotes);
+  const { user } = useUser();
+  const firestore = useFirestore();
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
   const [isFormOpen, setFormOpen] = useState(false);
+
+  const notesQuery = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return collection(firestore, 'users', user.uid, 'notes');
+  }, [firestore, user]);
+
+  const { data: notes, isLoading } = useCollection<Note>(notesQuery);
 
   const handleCreateNew = () => {
     setSelectedNote(null);
@@ -28,14 +38,27 @@ export default function NotesPage() {
   };
 
   const handleDelete = (noteId: string) => {
-    setNotes(notes.filter(note => note.id !== noteId));
+    if (!firestore || !user) return;
+    const noteRef = doc(firestore, 'users', user.uid, 'notes', noteId);
+    deleteDocumentNonBlocking(noteRef);
   };
   
-  const handleSave = (note: Note) => {
+  const handleSave = (note: Omit<Note, 'id' | 'userId'>) => {
+    if (!firestore || !user) return;
+    const notesCollection = collection(firestore, 'users', user.uid, 'notes');
+
     if (selectedNote) {
-      setNotes(notes.map(n => n.id === note.id ? note : n));
+      const noteRef = doc(firestore, 'users', user.uid, 'notes', selectedNote.id);
+      updateDocumentNonBlocking(noteRef, {
+        ...note,
+        lastUpdated: new Date().toISOString(),
+      });
     } else {
-      setNotes([...notes, { ...note, id: `note-${Date.now()}` }]);
+      addDocumentNonBlocking(notesCollection, {
+        ...note,
+        userId: user.uid,
+        lastUpdated: new Date().toISOString(),
+      });
     }
     setFormOpen(false);
   };
@@ -44,7 +67,6 @@ export default function NotesPage() {
     if (!courseId) return "General Note";
     return courses.find(c => c.id === courseId)?.title || "Unknown Course";
   };
-
 
   if (isFormOpen) {
     return <NoteForm note={selectedNote} onSave={handleSave} onCancel={() => setFormOpen(false)} />;
@@ -76,7 +98,8 @@ export default function NotesPage() {
         </section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {notes.length > 0 ? notes.map(note => (
+          {isLoading && <p>Loading notes...</p>}
+          {!isLoading && notes && notes.length > 0 ? notes.map(note => (
             <Card key={note.id} className="border-border/60 flex flex-col">
               <CardHeader>
                 <CardTitle className="font-headline text-xl flex items-center gap-2">

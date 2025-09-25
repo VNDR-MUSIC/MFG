@@ -47,6 +47,7 @@ export type Course = {
 
 export type Note = {
   id: string;
+  userId: string;
   title: string;
   content: string;
   courseId: string | null;

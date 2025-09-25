@@ -41,14 +41,16 @@ const formSchema = z.object({
   courseId: z.string().nullable(),
 });
 
+type FormData = z.infer<typeof formSchema>;
+
 interface NoteFormProps {
   note: Note | null;
-  onSave: (note: Note) => void;
+  onSave: (data: FormData) => void;
   onCancel: () => void;
 }
 
 export default function NoteForm({ note, onSave, onCancel }: NoteFormProps) {
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: note?.title || "",
@@ -57,13 +59,8 @@ export default function NoteForm({ note, onSave, onCancel }: NoteFormProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    const updatedNote: Note = {
-      id: note?.id || `new-note-${Date.now()}`,
-      ...values,
-      lastUpdated: new Date().toISOString(),
-    };
-    onSave(updatedNote);
+  function onSubmit(values: FormData) {
+    onSave(values);
   }
 
   return (
