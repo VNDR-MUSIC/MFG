@@ -6,19 +6,23 @@ import { collection, query, where } from 'firebase/firestore';
 import Link from "next/link";
 import { courses } from "@/lib/courses";
 import type { Enrollment, Note } from "@/lib/types";
+import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2, Gem, Target } from "lucide-react";
+import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2, Gem, Target, PlusCircle } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Image from "next/image";
 import { Progress } from "@/components/ui/progress";
+import TopOffModal from "@/components/dashboard/TopOffModal";
+
 
 export default function DashboardPage() {
   const { user } = useUser();
   const firestore = useFirestore();
   const userName = user?.displayName || user?.email?.split('@')[0] || "Student";
+  const [isTopOffModalOpen, setTopOffModalOpen] = useState(false);
 
   // Memoize the query for enrollments
   const enrollmentsQuery = useMemoFirebase(() => {
@@ -71,7 +75,10 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{vsdTokens}</div>
-                  <p className="text-xs text-muted-foreground">Earned from enrollment</p>
+                  <Button variant="outline" size="sm" className="mt-2 w-full" onClick={() => setTopOffModalOpen(true)}>
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Top Off
+                  </Button>
                 </CardContent>
               </Card>
               <Card>
@@ -181,6 +188,7 @@ export default function DashboardPage() {
               </Card>
           </div>
         </div>
+        <TopOffModal isOpen={isTopOffModalOpen} onClose={() => setTopOffModalOpen(false)} />
       </div>
     </TooltipProvider>
   );
