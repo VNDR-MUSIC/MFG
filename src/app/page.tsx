@@ -149,8 +149,14 @@ export default function Home() {
             </div>
         </section>
         
-        <section className="bg-background overflow-hidden">
-             <div className="marquee">
+        <section className="relative bg-background overflow-hidden">
+             <div className="absolute top-0 left-1/2 -translate-x-1/2 z-10 w-full max-w-sm text-center">
+                 <div className="bg-gradient-to-t from-background via-background to-transparent pt-8 pb-4">
+                    <h2 className="text-2xl font-headline font-bold tracking-tight">University Features</h2>
+                    <p className="text-sm text-muted-foreground">A suite of tools to give you the advantage.</p>
+                 </div>
+            </div>
+             <div className="marquee pt-24">
                 <div className="marquee__group">
                     {[...featureCards, ...featureCards].map((feature, index) => {
                         const { image, imageHint } = getImageData(feature.imageId);
@@ -164,7 +170,7 @@ export default function Home() {
                                     className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                                     data-ai-hint={imageHint}
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary)/0.8)] via-[hsl(var(--accent)/0.4)] to-transparent" />
+                                 <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary)/0.8)] via-[hsl(var(--accent)/0.4)] to-transparent" />
                                 <div className="relative h-full flex flex-col justify-end p-8 text-white">
                                     <div className="p-4 rounded-md bg-white/20 border border-white/30 mb-4 w-fit">
                                         <feature.icon className="w-10 h-10 text-white"/>
@@ -293,3 +299,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
