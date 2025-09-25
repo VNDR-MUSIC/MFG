@@ -1,8 +1,14 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Users } from "lucide-react";
+import { Check, Users, AlertTriangle } from "lucide-react";
 import Link from "next/link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const annualPerks = [
   "Access to the 12-Month Success Syllabus",
@@ -36,24 +42,37 @@ export default function MembershipPage() {
       </section>
 
        <section className="mb-16 max-w-3xl mx-auto">
-          <div className="animated-gradient-border">
-            <Card className="bg-transparent border-none">
-              <CardHeader className="text-center">
-                <div className="mx-auto bg-primary/20 border border-primary/50 rounded-lg p-3 w-fit mb-4">
-                    <Users className="w-8 h-8 text-primary"/>
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1" className="border-none">
+                <div className="animated-gradient-border">
+                    <AccordionTrigger className="p-6 text-left hover:no-underline bg-card/80 backdrop-blur-sm rounded-lg text-destructive hover:bg-destructive/10 transition-colors">
+                        <div className="flex items-center gap-4">
+                             <AlertTriangle className="w-8 h-8 text-destructive flex-shrink-0"/>
+                             <div>
+                                <h3 className="text-xl font-headline font-semibold text-destructive">
+                                    Important: Read Before Applying
+                                </h3>
+                                <p className="text-sm text-destructive/80 mt-1">
+                                    Why our application process is selective.
+                                </p>
+                             </div>
+                        </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                        <Card className="bg-transparent border-none rounded-t-none">
+                        <CardContent className="text-primary-foreground/80 space-y-4 pt-6">
+                            <p>
+                            The Music Industry University is not a content library; it's a hands-on, mentorship-driven program. We intentionally keep our student body small and selective.
+                            </p>
+                            <p>
+                            Our commitment is to provide real, personalized guidance from industry veterans. To do that, we must give each student the proper time, respect, and focus they deserve. We don't sell courses, we build careers. Your application helps us find the artists who are most ready to put in the work.
+                            </p>
+                        </CardContent>
+                        </Card>
+                    </AccordionContent>
                 </div>
-                <CardTitle className="font-headline text-2xl text-white">Why We Don't Accept Everyone</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center text-primary-foreground/80 space-y-4">
-                <p>
-                  The Music Industry University is not a content library; it's a hands-on, mentorship-driven program. We intentionally keep our student body small and selective.
-                </p>
-                <p>
-                  Our commitment is to provide real, personalized guidance from industry veterans. To do that, we must give each student the proper time, respect, and focus they deserve. We don't sell courses, we build courses, we build careers. Your application helps us find the artists who are most ready to put in the work.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+            </AccordionItem>
+          </Accordion>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
