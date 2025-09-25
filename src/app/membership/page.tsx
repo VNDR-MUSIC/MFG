@@ -117,7 +117,7 @@ export default function MembershipPage() {
               <CardTitle className="text-3xl font-headline">Annual</CardTitle>
               <CardDescription className="text-lg">The 12-Month Campaign</CardDescription>
               <div className="flex items-center justify-center gap-2 mt-4">
-                <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Logo" width={40} height={40} unoptimized/>
+                <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Logo" width={32} height={32} unoptimized/>
                 <p className="text-4xl font-bold font-headline text-primary">1499 <span className="text-2xl">VSD Lite</span></p>
               </div>
             </CardHeader>
@@ -145,7 +145,7 @@ export default function MembershipPage() {
               <CardTitle className="text-3xl font-headline">Biannual</CardTitle>
               <CardDescription className="text-lg">The 2-Year Siege</CardDescription>
                <div className="flex items-center justify-center gap-2 mt-4">
-                 <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Logo" width={40} height={40} unoptimized/>
+                 <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Logo" width={32} height={32} unoptimized/>
                  <p className="text-4xl font-bold font-headline text-accent">2499 <span className="text-2xl">VSD Lite</span></p>
                </div>
             </CardHeader>
