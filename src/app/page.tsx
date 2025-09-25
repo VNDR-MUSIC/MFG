@@ -152,13 +152,16 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-black/60" />
                 <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-                    <div className="container mx-auto px-4 max-w-5xl flex flex-col items-center">
-                        <h1 className="text-5xl md:text-7xl font-headline font-bold tracking-tight max-w-4xl">
-                            {heroSlide.headline}
-                        </h1>
-                        <p className="text-xl md:text-2xl text-muted-foreground mt-4 max-w-3xl">
-                            {heroSlide.subheadline}
-                        </p>
+                    <div className="container mx-auto px-4 max-w-5xl">
+                        <div className="flex items-center justify-center space-x-6">
+                            <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-left max-w-md">
+                                {heroSlide.headline}
+                            </h1>
+                            <span className="text-4xl font-headline text-primary">•</span>
+                            <p className="text-xl md:text-2xl text-muted-foreground text-left max-w-md">
+                                {heroSlide.subheadline}
+                            </p>
+                        </div>
                         <Button size="lg" asChild className="mt-8">
                             <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
                         </Button>
