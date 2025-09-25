@@ -193,7 +193,7 @@ export default function Home() {
 
   return (
     <div>
-        <section className="relative w-full h-[80vh] min-h-[600px] text-white">
+        <section className="relative w-full h-[800px] text-white">
             <Carousel
                 setApi={setApi}
                 plugins={plugins.current}
