@@ -151,7 +151,7 @@ export default function Home() {
                 className="w-full h-full"
                 opts={{ loop: true }}
             >
-                <CarouselContent>
+                <CarouselContent className="h-full">
                     {heroSlides.map(slide => {
                         const { image, imageHint } = getImageData(slide.imageId);
                         return (
