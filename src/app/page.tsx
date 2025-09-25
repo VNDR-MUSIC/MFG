@@ -153,20 +153,29 @@ export default function Home() {
                                         data-ai-hint={imageHint}
                                     />
                                     <div className="absolute inset-0 bg-black/60" />
-                                    <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
-                                        <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-4 animate-fade-in-down">
-                                            {slide.headline}
-                                        </h1>
-                                        <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up">
-                                            {slide.subheadline}
-                                        </p>
-                                        <div className="mt-8 flex justify-center gap-4 animate-fade-in-up">
-                                            <Button size="lg" asChild>
-                                                <Link href={slide.cta1_link}>{slide.cta1_text} <ArrowRight className="ml-2" /></Link>
-                                            </Button>
-                                            <Button size="lg" variant="outline" asChild>
-                                                <Link href={slide.cta2_link}>{slide.cta2_text}</Link>
-                                            </Button>
+                                    <div className="relative z-10 h-full flex flex-col justify-center items-center px-4">
+                                        <div className="container mx-auto">
+                                            <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8">
+                                                <div className="text-left animate-slide-in-from-left">
+                                                    <p className="text-lg md:text-xl text-muted-foreground max-w-md">
+                                                        {slide.subheadline}
+                                                    </p>
+                                                </div>
+                                                <div className="relative flex justify-end">
+                                                    <div className="hidden md:block absolute top-0 bottom-0 -left-4 w-px bg-accent/50"></div>
+                                                    <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right animate-slide-in-from-right max-w-md">
+                                                        {slide.headline}
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                            <div className="mt-12 flex justify-center gap-4 animate-fade-in-up">
+                                                <Button size="lg" asChild>
+                                                    <Link href={slide.cta1_link}>{slide.cta1_text} <ArrowRight className="ml-2" /></Link>
+                                                </Button>
+                                                <Button size="lg" variant="outline" asChild>
+                                                    <Link href={slide.cta2_link}>{slide.cta2_text}</Link>
+                                                </Button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
