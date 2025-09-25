@@ -155,7 +155,7 @@ export default function Home() {
                     {heroSlides.map(slide => {
                         const { image, imageHint } = getImageData(slide.imageId);
                         return (
-                            <CarouselItem key={slide.id}>
+                            <CarouselItem key={slide.id} className="h-full">
                                 <div className="relative w-full h-full">
                                     <Image
                                         src={image}
@@ -323,5 +323,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
