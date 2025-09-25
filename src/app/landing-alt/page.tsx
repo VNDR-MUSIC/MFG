@@ -58,38 +58,6 @@ const heroSlides = [
         cta_text: "See the Tools",
         cta_link: "/tools/contract-analyzer",
     },
-    {
-        id: "hero-slide-4",
-        imageId: "hero-production",
-        headline: "Unlock Hidden Revenue Streams.",
-        subheadline: "Discover unconventional ways to monetize your music beyond streaming, from sync licensing to D2C sales.",
-        cta_text: "Monetize the Shadows",
-        cta_link: "/curriculum/monetize-the-shadows",
-    },
-    {
-        id: "hero-slide-5",
-        imageId: "hero-networking",
-        headline: "Infiltrate the Inner Circle.",
-        subheadline: "Gain access to the rooms where decisions are made. Learn the art of networking that gets you deals, not just handshakes.",
-        cta_text: "Get Your Ghost Key",
-        cta_link: "/curriculum/the-ghost-key",
-    },
-    {
-        id: "hero-slide-6",
-        imageId: "hero-crowd",
-        headline: "Build a Cult Following.",
-        subheadline: "Stop chasing passive listeners. Learn the psychological triggers that turn casual fans into a loyal, paying community.",
-        cta_text: "Override the Algorithm",
-        cta_link: "/curriculum/algorithm-override",
-    },
-    {
-        id: "hero-slide-7",
-        imageId: "hero-studio-vibe",
-        headline: "The Underground Awaits.",
-        subheadline: "Your induction into the world of artistic independence starts now. Stop playing their game. Start building your own.",
-        cta_text: "Join the Uprising",
-        cta_link: "/membership",
-    }
 ];
 
 const featureCards = [
@@ -149,104 +117,41 @@ const testimonials = [
     }
 ]
 
-const DotButton = (props: { selected: boolean; onClick: () => void }) => {
-    const { selected, onClick } = props;
-    return (
-        <button
-            className={cn(
-                "h-2 w-2 rounded-full transition-all duration-300",
-                selected ? "w-4 bg-primary" : "bg-muted-foreground/50"
-            )}
-            type="button"
-            onClick={onClick}
-        />
-    );
-};
-
-
 export default function Home() {
-    const plugins = useRef([
-      Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true }),
-      Fade()
-    ]);
-    
-    const [api, setApi] = useState<CarouselApi>();
-    const [current, setCurrent] = useState(0);
-
-    useEffect(() => {
-        if (!api) {
-            return;
-        }
-        setCurrent(api.selectedScrollSnap());
-        api.on("select", () => {
-            setCurrent(api.selectedScrollSnap());
-        });
-    }, [api]);
-
-    const scrollTo = useCallback((index: number) => {
-        api?.scrollTo(index);
-    }, [api]);
-
-
   const coursesByQuarter = courses.reduce((acc, course) => {
     (acc[course.quarter] = acc[course.quarter] || []).push(course);
     return acc;
   }, {} as Record<number, Course[]>);
+  
+  const { image, imageHint } = getImageData(heroSlides[0].imageId);
 
   return (
     <div>
         <section className="relative w-full h-screen text-white">
-            <Carousel
-                setApi={setApi}
-                plugins={plugins.current}
-                className="w-full h-full embla-fade"
-                opts={{ loop: true }}
-            >
-                <CarouselContent className="h-full ml-0">
-                    {heroSlides.map(slide => {
-                        const { image, imageHint } = getImageData(slide.imageId);
-                        return (
-                             <CarouselItem key={slide.id} className="h-full pl-0">
-                                <div className="w-full h-full">
-                                    <Image
-                                        src={image}
-                                        alt={slide.headline}
-                                        fill
-                                        className="object-cover"
-                                        priority
-                                        data-ai-hint={imageHint}
-                                    />
-                                    <div className="absolute inset-0 bg-black/60" />
-                                    <div className="relative z-10 h-full flex flex-col items-center justify-center text-center">
-                                        <div className="container mx-auto px-4 max-w-5xl">
-                                            <div className="flex items-center justify-center space-x-6">
-                                                <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md">
-                                                    {slide.headline}
-                                                </h1>
-                                                <span className="text-4xl font-headline text-primary">•</span>
-                                                <p className="text-xl md:text-2xl text-muted-foreground text-left max-w-md">
-                                                    {slide.subheadline}
-                                                </p>
-                                            </div>
-                                            <Button size="lg" asChild className="mt-8">
-                                                <Link href={slide.cta_link}>{slide.cta_text} <ArrowRight className="ml-2" /></Link>
-                                            </Button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </CarouselItem>
-                        )
-                    })}
-                </CarouselContent>
-            </Carousel>
-             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-                {heroSlides.map((_, index) => (
-                    <DotButton
-                        key={index}
-                        selected={index === current}
-                        onClick={() => scrollTo(index)}
-                    />
-                ))}
+            <Image
+                src={image}
+                alt={heroSlides[0].headline}
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint={imageHint}
+            />
+            <div className="absolute inset-0 bg-black/60" />
+            <div className="relative z-10 h-full flex flex-col items-center justify-center text-center">
+                <div className="container mx-auto px-4 max-w-5xl">
+                    <div className="flex items-center justify-center space-x-6">
+                        <h1 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-right max-w-md">
+                            {heroSlides[0].headline}
+                        </h1>
+                        <span className="text-4xl font-headline text-primary">•</span>
+                        <p className="text-xl md:text-2xl text-muted-foreground text-left max-w-md">
+                            {heroSlides[0].subheadline}
+                        </p>
+                    </div>
+                    <Button size="lg" asChild className="mt-8">
+                        <Link href={heroSlides[0].cta_link}>{heroSlides[0].cta_text} <ArrowRight className="ml-2" /></Link>
+                    </Button>
+                </div>
             </div>
         </section>
 
