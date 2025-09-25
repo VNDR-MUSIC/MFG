@@ -2,8 +2,9 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Users, AlertTriangle, Phone } from "lucide-react";
+import { Check, Users, AlertTriangle, Phone, Link as LinkIcon } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Accordion,
   AccordionContent,
@@ -14,11 +15,11 @@ import {
 const annualPerks = [
   "Access to the 12-Month Success Syllabus",
   "All specialized 'Operation' courses",
-  "$500 VSD tokens upon enrollment",
+  "500 VSD Lite credits upon enrollment",
   "Free SoundKlix.com artist membership",
   "Guaranteed artist interview and radio air play",
   "Unlimited distribution for life (all major platforms)",
-  "$500 credit for Music Focus Group",
+  "500 VSD Lite credits for Music Focus Group",
   "Exclusive access to IMG's Partner Network",
   "Feature on The Innerview podcast upon graduation",
 ];
@@ -40,6 +41,39 @@ export default function MembershipPage() {
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
           This isn't a subscription; it's an application for enlistment. We are looking for the most dedicated artists to join our next cohort.
         </p>
+      </section>
+      
+      <section className="mb-16 max-w-4xl mx-auto">
+        <Card className="card-gradient-background">
+          <CardHeader className="items-center text-center">
+             <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Network Logo" width={100} height={100} unoptimized />
+            <CardTitle className="text-3xl font-headline mt-4">The VSD Network Manifesto</CardTitle>
+            <CardDescription>Our economy is built for artists, by artists.</CardDescription>
+          </CardHeader>
+          <CardContent className="text-center text-muted-foreground space-y-4">
+            <p>
+              To keep our ecosystem truly independent, we operate on our own currency: VSD. This allows us to build a decentralized network that puts artists first, free from the constraints of traditional finance. All transactions within the university are handled using VSD Lite credits.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                <div className="p-4 bg-background/50 rounded-lg border">
+                    <h3 className="font-semibold text-lg text-foreground">VSD (ERC20 Token)</h3>
+                    <p className="text-sm mt-1">The official cryptocurrency of the VSD Network. Use it for blockchain-native features, governance, and trading in the wider crypto ecosystem.</p>
+                </div>
+                 <div className="p-4 bg-background/50 rounded-lg border">
+                    <h3 className="font-semibold text-lg text-foreground">VSD Lite (Credits)</h3>
+                    <p className="text-sm mt-1">An easy-to-use, non-crypto credit system for all university payments. 1 VSD Lite = 1 USD. Earn credits through promotions and convert VSD to VSD Lite.</p>
+                </div>
+            </div>
+          </CardContent>
+          <CardFooter className="justify-center">
+            <Button asChild variant="outline">
+                <a href="https://vsd.network" target="_blank" rel="noopener noreferrer">
+                    <LinkIcon className="mr-2"/>
+                    Learn More About the VSD Network
+                </a>
+            </Button>
+          </CardFooter>
+        </Card>
       </section>
 
        <section className="mb-16 max-w-3xl mx-auto">
@@ -82,7 +116,7 @@ export default function MembershipPage() {
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Annual</CardTitle>
               <CardDescription className="text-lg">The 12-Month Campaign</CardDescription>
-              <p className="text-4xl font-bold font-headline mt-4 text-primary">$1499<span className="text-lg font-normal text-muted-foreground">/year</span></p>
+              <p className="text-4xl font-bold font-headline mt-4 text-primary">1499 <span className="text-2xl">VSD Lite</span></p>
             </CardHeader>
             <CardContent className="flex-grow">
               <ul className="space-y-3">
@@ -96,7 +130,7 @@ export default function MembershipPage() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" size="lg" asChild variant="default">
-                <Link href="/apply">Apply Annually</Link>
+                <Link href="/apply">Apply & Fund with VSD Lite</Link>
               </Button>
             </CardFooter>
           </Card>
@@ -107,7 +141,7 @@ export default function MembershipPage() {
             <CardHeader className="text-center">
               <CardTitle className="text-3xl font-headline">Biannual</CardTitle>
               <CardDescription className="text-lg">The 2-Year Siege</CardDescription>
-              <p className="text-4xl font-bold font-headline mt-4 text-accent">$2499<span className="text-lg font-normal text-muted-foreground">/two years</span></p>
+               <p className="text-4xl font-bold font-headline mt-4 text-accent">2499 <span className="text-2xl">VSD Lite</span></p>
             </CardHeader>
             <CardContent className="flex-grow">
               <ul className="space-y-3">
@@ -121,7 +155,7 @@ export default function MembershipPage() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" size="lg" asChild variant="default">
-                <Link href="/apply">Apply for the Long Haul</Link>
+                <Link href="/apply">Apply & Fund for the Long Haul</Link>
               </Button>
             </CardFooter>
           </Card>
@@ -150,5 +184,3 @@ export default function MembershipPage() {
     </div>
   );
 }
-
-    
