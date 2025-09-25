@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { Phone, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import Image from 'next/image';
+import { useUser } from '@/firebase';
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 
 const Logo = () => (
     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -40,10 +42,18 @@ const footerLinks = {
 
 export function Footer() {
   const [currentYear, setCurrentYear] = React.useState<number | null>(null);
+  const { user } = useUser();
 
   React.useEffect(() => {
     setCurrentYear(new Date().getFullYear());
   }, []);
+  
+  const getInitials = (email: string | null | undefined) => {
+    if (!email) return '..';
+    return email.substring(0, 2).toUpperCase();
+  };
+  
+  const userName = user?.displayName || user?.email?.split('@')[0];
 
   return (
     <footer className="border-t border-border/40 mt-20 bg-background">
@@ -92,9 +102,22 @@ export function Footer() {
 
           <div className="space-y-4">
             <h4 className="font-headline font-semibold">Student Portal</h4>
-            <Button asChild>
-                <Link href="/login">Login / Apply <ArrowRight /></Link>
-            </Button>
+             {user ? (
+                <Link href="/dashboard" className="flex items-center gap-3 group">
+                    <Avatar className="h-10 w-10 border-2 border-transparent group-hover:border-primary transition-colors">
+                        <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? ''} />
+                        <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex flex-col">
+                        <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{userName}</span>
+                        <span className="text-xs text-muted-foreground">Go to Dashboard</span>
+                    </div>
+                </Link>
+            ) : (
+                <Button asChild>
+                    <Link href="/login">Login / Apply <ArrowRight /></Link>
+                </Button>
+            )}
           </div>
         </div>
 
