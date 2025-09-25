@@ -13,7 +13,7 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem, CarouselApi } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
@@ -108,13 +108,35 @@ const testimonials = [
 ]
 
 export default function Home() {
+  const [api, setApi] = useState<CarouselApi>()
+  const [inView, setInView] = useState<number[]>([])
+
+  useEffect(() => {
+    if (!api) {
+      return
+    }
+
+    const onSelect = () => {
+      setInView(api.slidesInView())
+    }
+
+    api.on("select", onSelect)
+    // Set initial view
+    onSelect()
+
+    return () => {
+      api.off("select", onSelect)
+    }
+  }, [api])
+
+
   const coursesByQuarter = courses.reduce((acc, course) => {
     (acc[course.quarter] = acc[course.quarter] || []).push(course);
     return acc;
   }, {} as Record<number, Course[]>);
   
   const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: false })
+    Autoplay({ delay: 2000, stopOnInteraction: false, stopOnMouseEnter: true })
   )
     
   const { image, imageHint } = getImageData(heroSlide.imageId);
@@ -160,58 +182,49 @@ export default function Home() {
                     <p className="text-sm text-muted-foreground">A suite of tools to give you the advantage.</p>
                  </div>
             </div>
-             <div className="marquee pt-24">
-                <div className="marquee__group">
-                    {[...featureCards, ...featureCards].map((feature, index) => {
-                        const { image, imageHint } = getImageData(feature.imageId);
-                        return (
-                        <div key={index} className="marquee__item">
-                            <div className="group relative h-full w-full overflow-hidden">
-                                <Image
-                                    src={image}
-                                    alt={feature.title}
-                                    fill
-                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                                    data-ai-hint={imageHint}
-                                />
-                                 <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary)/0.8)] via-[hsl(var(--accent)/0.4)] to-transparent" />
-                                <div className="relative h-full flex flex-col justify-end p-8 text-white">
-                                    <div className="p-4 rounded-md bg-white/20 border border-white/30 mb-4 w-fit">
-                                        <feature.icon className="w-10 h-10 text-white"/>
-                                    </div>
-                                    <h3 className="text-3xl font-headline font-semibold mb-2">{feature.title}</h3>
-                                    <p className="text-lg text-primary-foreground/80 flex-grow">{feature.description}</p>
-                                </div>
-                            </div>
+            <Carousel
+              setApi={setApi}
+              plugins={[plugin.current]}
+              opts={{
+                loop: true,
+                align: 'start',
+              }}
+              className="w-full pt-24"
+            >
+              <CarouselContent className="-ml-0">
+                {featureCards.map((feature, index) => {
+                  const { image, imageHint } = getImageData(feature.imageId);
+                  return (
+                    <CarouselItem key={index} className="basis-full md:basis-1/2 lg:basis-2/5 pl-0">
+                      <div className="group relative h-[225px] w-full overflow-hidden">
+                        <Image
+                          src={image}
+                          alt={feature.title}
+                          fill
+                          className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                          data-ai-hint={imageHint}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary)/0.8)] via-[hsl(var(--accent)/0.4)] to-transparent" />
+                        <div
+                          className={cn(
+                            "relative h-full flex items-center p-8 text-white transition-opacity duration-500",
+                             inView.includes(index) ? "opacity-100" : "opacity-40"
+                          )}
+                        >
+                          <div className="p-4 rounded-md bg-white/20 border border-white/30 mr-6">
+                            <feature.icon className="w-12 h-12 text-white" />
+                          </div>
+                          <div>
+                            <h3 className="text-3xl font-headline font-semibold mb-2">{feature.title}</h3>
+                            <p className="text-lg text-primary-foreground/80">{feature.description}</p>
+                          </div>
                         </div>
-                    )})}
-                </div>
-                <div aria-hidden="true" className="marquee__group">
-                     {[...featureCards, ...featureCards].map((feature, index) => {
-                        const { image, imageHint } = getImageData(feature.imageId);
-                        return (
-                        <div key={index} className="marquee__item">
-                            <div className="group relative h-full w-full overflow-hidden">
-                                <Image
-                                    src={image}
-                                    alt={feature.title}
-                                    fill
-                                    className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                                    data-ai-hint={imageHint}
-                                />
-                                 <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--primary)/0.8)] via-[hsl(var(--accent)/0.4)] to-transparent" />
-                                <div className="relative h-full flex flex-col justify-end p-8 text-white">
-                                    <div className="p-4 rounded-md bg-white/20 border border-white/30 mb-4 w-fit">
-                                        <feature.icon className="w-10 h-10 text-white"/>
-                                    </div>
-                                    <h3 className="text-3xl font-headline font-semibold mb-2">{feature.title}</h3>
-                                    <p className="text-lg text-primary-foreground/80 flex-grow">{feature.description}</p>
-                                </div>
-                            </div>
-                        </div>
-                    )})}
-                </div>
-            </div>
+                      </div>
+                    </CarouselItem>
+                  )
+                })}
+              </CarouselContent>
+            </Carousel>
         </section>
 
         <div className="container mx-auto px-4 py-12">

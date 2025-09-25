@@ -154,17 +154,6 @@
     position: relative;
     z-index: 1;
   }
-
-    .marquee {
-        @apply relative flex overflow-x-hidden;
-    }
-    .marquee__group {
-        @apply flex shrink-0 items-center justify-evenly;
-        animation: marquee-scroll 50s linear infinite;
-    }
-    .marquee__item {
-        @apply shrink-0 w-full md:w-1/2 lg:w-1/5 h-[225px];
-    }
 }
 
 @property --gradient-angle {
@@ -199,14 +188,4 @@
     transform: translate(100%, 100%);
   }
 }
-
-@keyframes marquee-scroll {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-100%);
-    }
-}
-
     
