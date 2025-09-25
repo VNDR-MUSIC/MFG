@@ -72,12 +72,12 @@ export default function DashboardPage() {
                       <TooltipTrigger asChild>
                         <Button asChild size="lg">
                             <Link href="/membership">
-                                Enroll Now <ArrowRight className="ml-2" />
+                                Apply Now <ArrowRight className="ml-2" />
                             </Link>
                         </Button>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>View membership options and join today.</p>
+                        <p>View membership options and apply today.</p>
                       </TooltipContent>
                     </Tooltip>
                   </CardContent>

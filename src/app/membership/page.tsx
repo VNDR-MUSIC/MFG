@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check } from "lucide-react";
+import { Check, Users } from "lucide-react";
 import Link from "next/link";
 
 const annualPerks = [
@@ -27,11 +27,32 @@ export default function MembershipPage() {
     <div className="container mx-auto px-4 py-12">
       <section className="text-center mb-16">
         <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-4">
-          Join the Uprising
+          Apply for Your Seat
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-          Choose your commitment. Seize your power. This isn't a subscription; it's your enlistment in the war for artistic independence.
+          This isn't a subscription; it's an application for enlistment. We are looking for the most dedicated artists to join our next cohort.
         </p>
+      </section>
+
+       <section className="mb-16 max-w-3xl mx-auto">
+        <div className="animated-gradient-border">
+          <Card className="bg-card/80 backdrop-blur-sm">
+            <CardHeader className="text-center">
+              <div className="mx-auto bg-primary/20 border border-primary/50 rounded-lg p-3 w-fit mb-4">
+                  <Users className="w-8 h-8 text-primary"/>
+              </div>
+              <CardTitle className="font-headline text-2xl">Why We Don't Accept Everyone</CardTitle>
+            </CardHeader>
+            <CardContent className="text-center text-muted-foreground space-y-4">
+              <p>
+                The Music Industry University is not a content library; it's a hands-on, mentorship-driven program. We intentionally keep our student body small and selective.
+              </p>
+              <p>
+                Our commitment is to provide real, personalized guidance from industry veterans. To do that, we must give each student the proper time, respect, and focus they deserve. We don't sell courses, we build careers. Your application helps us find the artists who are most ready to put in the work.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -54,7 +75,7 @@ export default function MembershipPage() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" size="lg" asChild>
-                <Link href="/login">Enroll Annually</Link>
+                <Link href="/login">Apply Annually</Link>
               </Button>
             </CardFooter>
           </Card>
@@ -79,7 +100,7 @@ export default function MembershipPage() {
             </CardContent>
             <CardFooter>
               <Button className="w-full" size="lg" asChild variant="accent">
-                <Link href="/login">Enroll for the Long Haul</Link>
+                <Link href="/login">Apply for the Long Haul</Link>
               </Button>
             </CardFooter>
           </Card>

@@ -81,6 +81,8 @@ export default function LoginPage() {
     setError(null);
     try {
       await createUserWithEmailAndPassword(auth, values.email, values.password);
+      // In a real application, this would trigger an application review process.
+      // For this prototype, we'll just log them in.
       router.push("/dashboard");
     } catch (error: any) {
       setError(error.message);
@@ -103,7 +105,7 @@ export default function LoginPage() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="login">Login</TabsTrigger>
-            <TabsTrigger value="signup">Sign Up</TabsTrigger>
+            <TabsTrigger value="signup">Apply Now</TabsTrigger>
           </TabsList>
           <TabsContent value="login">
             <Card className="bg-card/90 backdrop-blur-sm">
@@ -161,9 +163,9 @@ export default function LoginPage() {
           <TabsContent value="signup">
             <Card className="bg-card/90 backdrop-blur-sm">
               <CardHeader>
-                <CardTitle>Create an Account</CardTitle>
+                <CardTitle>Submit Your Application</CardTitle>
                 <CardDescription>
-                  Join the university and start your journey.
+                  Create an account to begin your application. This is the first step.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -204,7 +206,7 @@ export default function LoginPage() {
                     />
                     <Button type="submit" className="w-full" disabled={loading}>
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                      Sign Up
+                      Submit Application
                     </Button>
                   </form>
                 </Form>
