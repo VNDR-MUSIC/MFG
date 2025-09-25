@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
+import { LinkIcon } from "lucide-react";
 
 interface TopOffModalProps {
   isOpen: boolean;
@@ -70,6 +72,12 @@ export default function TopOffModal({ isOpen, onClose }: TopOffModalProps) {
             </Card>
           ))}
         </div>
+         <DialogFooter className="justify-center">
+            <a href="https://vsd.network" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
+                <LinkIcon className="w-3 h-3" />
+                VSD.network
+            </a>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
