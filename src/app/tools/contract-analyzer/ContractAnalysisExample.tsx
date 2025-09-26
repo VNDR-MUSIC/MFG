@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -65,8 +66,12 @@ export default function ContractAnalysisExample() {
   const [step, setStep] = useState(0); // 0: initial, 1: typing, 2: loading, 3: showing result
 
   useEffect(() => {
-    setStep(1); // Start the animation on mount
-  }, []);
+    // This will restart the animation loop if the user clicks "Replay"
+    if (step === 0) {
+        const timer = setTimeout(() => setStep(1), 500);
+        return () => clearTimeout(timer);
+    }
+  }, [step]);
 
   return (
     <div className="relative">
@@ -84,7 +89,7 @@ export default function ContractAnalysisExample() {
               <Textarea
                 readOnly
                 className="min-h-[250px] bg-muted/50 font-code text-xs"
-                value={step >= 1 ? exampleData.contractText.slice(0, step === 1 ? undefined : exampleData.contractText.length) : ''}
+                value={step > 0 ? exampleData.contractText : ''}
               />
             </div>
             <Button disabled className="w-full">
@@ -103,7 +108,7 @@ export default function ContractAnalysisExample() {
       >
         <div className="flex h-full w-full items-center justify-center">
             {step < 3 && (
-                <div className="p-8 bg-card border rounded-lg shadow-2xl text-center space-y-4 max-w-md mx-auto">
+                <div className="p-8 bg-card border rounded-lg shadow-2xl text-center space-y-4 max-w-md mx-auto animate-in fade-in zoom-in-95">
                     <p className="font-semibold text-primary">STEP {step} of 3</p>
                     {step === 1 && <p>Paste the text from your contract into the analyzer.</p>}
                     {step === 2 && <p>Click analyze to let our AI assess the contract's risks.</p>}
@@ -129,7 +134,7 @@ export default function ContractAnalysisExample() {
               Deconstructing the legalese...
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent>
              <div>
                 <h3 className="font-semibold flex items-center gap-2 mb-2"><Milestone /> Summary</h3>
                 <p className="text-muted-foreground text-sm">{exampleResult.summary}</p>
@@ -144,7 +149,7 @@ export default function ContractAnalysisExample() {
                     <AccordionContent className="text-muted-foreground">{exampleResult.keyTerms[1].explanation}</AccordionContent>
                 </AccordionItem>
             </Accordion>
-            <Button className="w-full mt-6" onClick={() => setStep(step === 4 ? 1 : 4)}>
+            <Button className="w-full mt-6" onClick={() => setStep(step === 4 ? 0 : 4)}>
                 {step === 4 ? "Replay Example" : "Try It Yourself"}
             </Button>
           </CardContent>
@@ -152,7 +157,7 @@ export default function ContractAnalysisExample() {
       </div>
 
        {/* This is a trick to run the animation sequence */}
-       {step < 4 && (
+       {step < 3 && (
             <div className="hidden">
                 {step === 1 && <TypingEffect text={exampleData.contractText} onComplete={() => setStep(2)} speed={5} />}
                 {step === 2 && <TypingEffect text="" onComplete={() => setStep(3)} />}

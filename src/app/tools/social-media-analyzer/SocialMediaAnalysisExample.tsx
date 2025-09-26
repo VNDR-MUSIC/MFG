@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -7,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Loader2, ShieldCheck, Target, AlertTriangle, Lightbulb } from 'lucide-react';
+import { ShieldCheck, Lightbulb } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const exampleData = {
@@ -25,6 +26,11 @@ const exampleResult = {
 
 const TypingEffect = ({ text, onComplete }: { text: string, onComplete: () => void }) => {
   const [displayedText, setDisplayedText] = useState('');
+
+  useEffect(() => {
+    // Reset when text changes
+    setDisplayedText('');
+  }, [text]);
 
   useEffect(() => {
     if (displayedText.length < text.length) {
@@ -45,8 +51,12 @@ export default function SocialMediaAnalysisExample() {
   const [step, setStep] = useState(0); // 0: initial, 1: typing post, 2: typing persona, 3: loading, 4: showing result
 
   useEffect(() => {
-    setStep(1); // Start the animation on mount
-  }, []);
+     // This will restart the animation loop if the user clicks "Replay"
+    if (step === 0) {
+        const timer = setTimeout(() => setStep(1), 500);
+        return () => clearTimeout(timer);
+    }
+  }, [step]);
 
   return (
     <div className="relative">
@@ -64,7 +74,7 @@ export default function SocialMediaAnalysisExample() {
               <Textarea
                 readOnly
                 className="min-h-[150px] bg-muted/50"
-                value={step >= 1 ? exampleData.postContent.slice(0, step === 1 ? undefined : exampleData.postContent.length) : ''}
+                value={step >= 1 ? exampleData.postContent : ''}
               />
             </div>
             <div className="space-y-2">
@@ -72,7 +82,7 @@ export default function SocialMediaAnalysisExample() {
               <Textarea
                 readOnly
                 className="min-h-[150px] bg-muted/50"
-                value={step >= 2 ? exampleData.artistPersona.slice(0, step === 2 ? undefined : exampleData.artistPersona.length) : ''}
+                value={step >= 2 ? exampleData.artistPersona : ''}
               />
             </div>
             <Button disabled className="w-full">
@@ -91,7 +101,7 @@ export default function SocialMediaAnalysisExample() {
       >
         <div className="flex h-full w-full items-center justify-center">
             {step < 4 && (
-                <div className="p-8 bg-card border rounded-lg shadow-2xl text-center space-y-4 max-w-md mx-auto">
+                <div className="p-8 bg-card border rounded-lg shadow-2xl text-center space-y-4 max-w-md mx-auto animate-in fade-in zoom-in-95">
                     <p className="font-semibold text-primary">STEP {step} of 4</p>
                     {step === 1 && <p>First, input the social media post you want to analyze.</p>}
                     {step === 2 && <p>Next, describe your artist persona, brand, and audience.</p>}
@@ -134,7 +144,7 @@ export default function SocialMediaAnalysisExample() {
                     <AccordionContent className="text-muted-foreground">{exampleResult.recommendations}</AccordionContent>
                 </AccordionItem>
             </Accordion>
-            <Button className="w-full mt-6" onClick={() => setStep(step === 5 ? 1: 5)}>
+            <Button className="w-full mt-6" onClick={() => setStep(step === 5 ? 0: 5)}>
                 {step === 5 ? "Replay Example" : "Try It Yourself"}
             </Button>
           </CardContent>
@@ -142,7 +152,7 @@ export default function SocialMediaAnalysisExample() {
       </div>
 
        {/* This is a trick to run the animation sequence */}
-       {step < 5 && (
+       {step < 4 && (
             <div className="hidden">
                 {step === 1 && <TypingEffect text={exampleData.postContent} onComplete={() => setStep(2)} />}
                 {step === 2 && <TypingEffect text={exampleData.artistPersona} onComplete={() => setStep(3)} />}

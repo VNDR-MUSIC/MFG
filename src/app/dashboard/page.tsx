@@ -30,13 +30,13 @@ export default function DashboardPage() {
     return collection(firestore, 'users', user.uid, 'enrollments');
   }, [firestore, user]);
 
-  const { data: enrollments, isLoading: loadingEnrollments } = useCollection<DocumentData>(enrollmentsQuery);
+  const { data: enrollments, isLoading: loadingEnrollments } = useCollection<Enrollment>(enrollmentsQuery);
 
   // You would have a similar hook for achievements/completed courses
   // For now, we'll use a placeholder based on enrollments with 100% progress
-  const achievements = (enrollments as Enrollment[])?.filter(e => e.progress === 100) || [];
+  const achievements = enrollments?.filter(e => e.progress === 100) || [];
 
-  const enrolledCourses = (enrollments as Enrollment[])?.map(enrollment => {
+  const enrolledCourses = enrollments?.map(enrollment => {
     const courseDetails = courses.find(c => c.id === enrollment.courseId);
     return {
       ...courseDetails,
@@ -71,20 +71,41 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">VSD Lite Credits</CardTitle>
-                  <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Token" width={24} height={24} className="w-6 h-6" unoptimized />
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                       <Image src="https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png" alt="VSD Token" width={24} height={24} className="w-6 h-6" unoptimized />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>VSD Lite credits are used for all university transactions. 1 VSD Lite = 1 USD.</p>
+                    </TooltipContent>
+                  </Tooltip>
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{vsdTokens}</div>
-                  <Button variant="outline" size="sm" className="mt-2 w-full" onClick={() => setTopOffModalOpen(true)}>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Top Off
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="outline" size="sm" className="mt-2 w-full" onClick={() => setTopOffModalOpen(true)}>
+                          <PlusCircle className="mr-2 h-4 w-4" />
+                          Top Off
+                        </Button>
+                    </TooltipTrigger>
+                     <TooltipContent>
+                        <p>Purchase more VSD Lite credits.</p>
+                    </TooltipContent>
+                  </Tooltip>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Courses Completed</CardTitle>
-                  <Award className="h-4 w-4 text-muted-foreground" />
+                   <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Award className="h-4 w-4 text-muted-foreground" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>Total number of courses you have successfully completed.</p>
+                    </TooltipContent>
+                  </Tooltip>
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">{completedCoursesCount} / {totalCourses}</div>
@@ -94,7 +115,14 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Overall Progress</CardTitle>
-                  <Target className="h-4 w-4 text-muted-foreground" />
+                   <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Target className="h-4 w-4 text-muted-foreground" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>Your progress towards completing the entire curriculum.</p>
+                    </TooltipContent>
+                  </Tooltip>
                 </CardHeader>
                 <CardContent>
                    <div className="text-2xl font-bold">{overallProgress.toFixed(0)}%</div>
@@ -182,9 +210,18 @@ export default function DashboardPage() {
                       <CardDescription>Your most-used utilities.</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-2">
-                     <Button variant="ghost" className="w-full justify-start" asChild><Link href="/dashboard/notes"><StickyNote className="mr-2"/> My Notes</Link></Button>
-                     <Button variant="ghost" className="w-full justify-start" asChild><Link href="/tools/contract-analyzer"><BookOpen className="mr-2"/> Contract Analyzer</Link></Button>
-                     <Button variant="ghost" className="w-full justify-start" asChild><Link href="/dashboard/settings"><Settings className="mr-2"/> Profile Settings</Link></Button>
+                     <Tooltip>
+                        <TooltipTrigger asChild><Button variant="ghost" className="w-full justify-start" asChild><Link href="/dashboard/notes"><StickyNote className="mr-2"/> My Notes</Link></Button></TooltipTrigger>
+                        <TooltipContent side="left"><p>Create and manage your personal notes.</p></TooltipContent>
+                     </Tooltip>
+                     <Tooltip>
+                        <TooltipTrigger asChild><Button variant="ghost" className="w-full justify-start" asChild><Link href="/tools/contract-analyzer"><BookOpen className="mr-2"/> Contract Analyzer</Link></Button></TooltipTrigger>
+                        <TooltipContent side="left"><p>Analyze music contracts with AI.</p></TooltipContent>
+                     </Tooltip>
+                     <Tooltip>
+                        <TooltipTrigger asChild><Button variant="ghost" className="w-full justify-start" asChild><Link href="/dashboard/settings"><Settings className="mr-2"/> Profile Settings</Link></Button></TooltipTrigger>
+                        <TooltipContent side="left"><p>Manage your account and profile settings.</p></TooltipContent>
+                     </Tooltip>
                   </CardContent>
               </Card>
           </div>
