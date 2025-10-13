@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -6,26 +7,31 @@ import { courses } from "@/lib/courses";
 import { Award, ArrowRight, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-
-// In a real app, this would come from a user's progress data.
-const completedCoursesData = [
-    courses.find(c => c.id === "the-publishers-gambit"),
-];
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { collection, DocumentData } from "firebase/firestore";
+import type { Enrollment, Course } from "@/lib/types";
 
 export default function AchievementsPage() {
-  const [completedCourses, setCompletedCourses] = useState<({
-    completionDate: Date | null;
-  } & typeof completedCoursesData[0])[]>([]);
+  const { user } = useUser();
+  const firestore = useFirestore();
 
-  useEffect(() => {
-    // Set completion date on the client to avoid hydration mismatch
-    setCompletedCourses(
-      completedCoursesData.map(course => ({
-        ...course,
-        completionDate: new Date(),
-      }))
-    );
-  }, []);
+  // Memoize the query for enrollments
+  const enrollmentsQuery = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return collection(firestore, 'users', user.uid, 'enrollments');
+  }, [firestore, user]);
+
+  const { data: enrollments, isLoading: loadingEnrollments } = useCollection<Enrollment>(enrollmentsQuery);
+  
+  // Filter for completed courses and map to course details
+  const completedCourses = (enrollments || [])
+    .filter(e => e.progress === 100)
+    .map(enrollment => {
+      const courseDetails = courses.find(c => c.id === enrollment.courseId);
+      return courseDetails ? { ...courseDetails, completionDate: (enrollment.enrollmentDate?.toDate() || new Date()) } : null;
+    })
+    .filter((c): c is Course & { completionDate: Date } => c !== null);
+
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -41,22 +47,28 @@ export default function AchievementsPage() {
         <Card>
             <CardHeader>
                 <CardTitle>Completed Courses</CardTitle>
-                <CardDescription>You have completed {completedCourses.length} course{completedCourses.length === 1 ? "" : "s"}.</CardDescription>
+                <CardDescription>
+                  {loadingEnrollments 
+                    ? "Loading your achievements..." 
+                    : `You have completed ${completedCourses.length} course${completedCourses.length === 1 ? "" : "s"}.`
+                  }
+                </CardDescription>
             </CardHeader>
             <CardContent>
-                {completedCourses.length > 0 ? (
+                {loadingEnrollments ? (
+                    <div className="text-center py-12 flex flex-col items-center justify-center">
+                        <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
+                        <p className="text-muted-foreground">Loading your achievements...</p>
+                    </div>
+                ) : completedCourses.length > 0 ? (
                     <div className="space-y-4">
-                        {completedCourses.map(course => course && (
+                        {completedCourses.map(course => (
                             <div key={course.id} className="flex items-center justify-between p-4 border rounded-lg bg-card-foreground/5">
                                 <div className="flex items-center gap-4">
                                     <Award className="w-8 h-8 text-accent"/>
                                     <div>
                                         <h3 className="font-semibold text-lg">{course.title}</h3>
-                                        {course.completionDate ? (
-                                             <p className="text-sm text-muted-foreground">Completed on: {course.completionDate.toLocaleDateString()}</p>
-                                        ) : (
-                                            <p className="text-sm text-muted-foreground flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Calculating date...</p>
-                                        )}
+                                        <p className="text-sm text-muted-foreground">Completed on: {course.completionDate.toLocaleDateString()}</p>
                                     </div>
                                 </div>
                                 <Button asChild>
@@ -74,6 +86,9 @@ export default function AchievementsPage() {
                         <p className="mt-1 text-sm text-muted-foreground">
                             Complete a course to earn your first certificate.
                         </p>
+                         <Button asChild className="mt-6">
+                          <Link href="/curriculum">Explore Curriculum</Link>
+                      </Button>
                     </div>
                 )}
             </CardContent>
