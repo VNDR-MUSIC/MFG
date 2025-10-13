@@ -1,4 +1,5 @@
 
+
 import { courses } from "@/lib/courses";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -99,22 +100,26 @@ export default function CourseDetailPage({
                       </AccordionTrigger>
                       <AccordionContent className="bg-card/80 backdrop-blur-sm rounded-b-lg p-6 space-y-6">
                         
-                        <div className="p-4 bg-background/50 rounded-lg">
-                           <h4 className="font-semibold flex items-center gap-2 mb-2 text-primary"><GraduationCap /> Terminal Learning Objective</h4>
-                           <p className="text-sm text-muted-foreground">{module.terminalLearningObjective}</p>
-                        </div>
+                        {module.terminalLearningObjective && (
+                            <div className="p-4 bg-background/50 rounded-lg">
+                               <h4 className="font-semibold flex items-center gap-2 mb-2 text-primary"><GraduationCap /> Terminal Learning Objective</h4>
+                               <p className="text-sm text-muted-foreground">{module.terminalLearningObjective}</p>
+                            </div>
+                        )}
                         
-                        <div>
-                          <h4 className="font-semibold flex items-center gap-2 mb-3"><ClipboardList /> Enabling Objectives</h4>
-                           <ul className="space-y-2">
-                              {module.enablingObjectives.map((objective, i) => (
-                                <li key={i} className="flex items-start gap-2">
-                                  <CheckCircle className="w-4 h-4 mt-1 text-accent flex-shrink-0" />
-                                  <span className="text-sm text-muted-foreground">{objective}</span>
-                                </li>
-                              ))}
-                            </ul>
-                        </div>
+                        {module.enablingObjectives && module.enablingObjectives.length > 0 && (
+                            <div>
+                              <h4 className="font-semibold flex items-center gap-2 mb-3"><ClipboardList /> Enabling Objectives</h4>
+                               <ul className="space-y-2">
+                                  {module.enablingObjectives.map((objective, i) => (
+                                    <li key={i} className="flex items-start gap-2">
+                                      <CheckCircle className="w-4 h-4 mt-1 text-accent flex-shrink-0" />
+                                      <span className="text-sm text-muted-foreground">{objective}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                            </div>
+                        )}
                         
                         <Separator />
 
@@ -153,30 +158,36 @@ export default function CourseDetailPage({
 
                         <Separator />
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <h4 className="font-semibold flex items-center gap-2 mb-3"><Book /> Required Reading</h4>
-                            <div className="space-y-3">
-                              {module.requiredReading.map((item, i) => (
-                                <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors block">
-                                  <p className="font-medium text-foreground">{item.title}</p>
-                                  <p>&mdash; {item.author}</p>
-                                </a>
-                              ))}
-                            </div>
-                          </div>
-                          <div>
-                            <h4 className="font-semibold flex items-center gap-2 mb-3"><Lightbulb /> Key Terminology</h4>
-                             <div className="space-y-3">
-                              {module.keyTerminology.map((item, i) => (
-                                <div key={i}>
-                                  <p className="font-medium text-foreground text-sm">{item.term}</p>
-                                  <p className="text-xs text-muted-foreground">{item.definition}</p>
+                        {(module.requiredReading && module.requiredReading.length > 0 || module.keyTerminology && module.keyTerminology.length > 0) && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              {module.requiredReading && module.requiredReading.length > 0 && (
+                                <div>
+                                  <h4 className="font-semibold flex items-center gap-2 mb-3"><Book /> Required Reading</h4>
+                                  <div className="space-y-3">
+                                    {module.requiredReading.map((item, i) => (
+                                      <a key={i} href={item.url} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors block">
+                                        <p className="font-medium text-foreground">{item.title}</p>
+                                        <p>&mdash; {item.author}</p>
+                                      </a>
+                                    ))}
+                                  </div>
                                 </div>
-                              ))}
+                              )}
+                              {module.keyTerminology && module.keyTerminology.length > 0 && (
+                                <div>
+                                  <h4 className="font-semibold flex items-center gap-2 mb-3"><Lightbulb /> Key Terminology</h4>
+                                   <div className="space-y-3">
+                                    {module.keyTerminology.map((item, i) => (
+                                      <div key={i}>
+                                        <p className="font-medium text-foreground text-sm">{item.term}</p>
+                                        <p className="text-xs text-muted-foreground">{item.definition}</p>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
                             </div>
-                          </div>
-                        </div>
+                        )}
 
                       </AccordionContent>
                     </div>
