@@ -14,7 +14,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
-import { LinkIcon } from "lucide-react";
+import { LinkIcon, Loader2 } from "lucide-react";
+import { addCredits } from "@/app/dashboard/actions";
+import { useUser } from "@/firebase";
+import { useState } from "react";
 
 interface TopOffModalProps {
   isOpen: boolean;
@@ -29,15 +32,36 @@ const topOffOptions = [
 
 export default function TopOffModal({ isOpen, onClose }: TopOffModalProps) {
   const { toast } = useToast();
+  const { user } = useUser();
+  const [loadingStates, setLoadingStates] = useState<Record<number, boolean>>({});
 
-  const handlePurchase = (amount: number) => {
-    // In a real application, this would trigger a payment flow.
-    // For this prototype, we'll just show a success message.
-    toast({
-      title: "Purchase Simulated",
-      description: `You have successfully added ${amount} VSD Lite credits to your account.`,
-    });
-    onClose();
+
+  const handlePurchase = async (amount: number) => {
+    if (!user) {
+        toast({ title: "Not logged in", description: "You must be logged in to purchase credits.", variant: "destructive" });
+        return;
+    }
+    setLoadingStates(prev => ({ ...prev, [amount]: true }));
+    try {
+        const result = await addCredits(user.uid, amount);
+        if (result.success) {
+            toast({
+                title: "Purchase Successful",
+                description: `You have successfully added ${amount} VSD Lite credits to your account.`,
+            });
+            onClose();
+        } else {
+            throw new Error(result.message);
+        }
+    } catch (error: any) {
+        toast({
+            title: "Purchase Failed",
+            description: error.message || "An unexpected error occurred.",
+            variant: "destructive",
+        });
+    } finally {
+        setLoadingStates(prev => ({ ...prev, [amount]: false }));
+    }
   };
 
   return (
@@ -64,8 +88,8 @@ export default function TopOffModal({ isOpen, onClose }: TopOffModalProps) {
                   <p className="text-xs text-muted-foreground">One-time payment</p>
                 </CardContent>
                 <div className="p-4 pt-0">
-                  <Button onClick={() => handlePurchase(option.amount)} className="w-full" variant={option.recommended ? 'default' : 'secondary'}>
-                    Purchase
+                  <Button onClick={() => handlePurchase(option.amount)} className="w-full" variant={option.recommended ? 'default' : 'secondary'} disabled={loadingStates[option.amount]}>
+                    {loadingStates[option.amount] ? <Loader2 className="animate-spin" /> : "Purchase"}
                   </Button>
                 </div>
               </div>
