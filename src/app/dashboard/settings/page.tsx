@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { updateProfile } from "firebase/auth";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { doc } from "firebase/firestore";
 import { updateDocumentNonBlocking } from "@/firebase";
 
@@ -84,7 +84,7 @@ export default function SettingsPage() {
     try {
       let photoURL = user.photoURL;
 
-      if (newAvatarFile) {
+      if (newAvatarFile && storage) {
         const storageRef = ref(storage, `avatars/${user.uid}/${newAvatarFile.name}`);
         const snapshot = await uploadBytes(storageRef, newAvatarFile);
         photoURL = await getDownloadURL(snapshot.ref);
@@ -97,11 +97,13 @@ export default function SettingsPage() {
       });
       
       // Update Firestore user document
-      const userDocRef = doc(firestore, "users", user.uid);
-      updateDocumentNonBlocking(userDocRef, {
-        username: values.displayName,
-        // photoURL can be stored here too if needed elsewhere
-      });
+      if (firestore) {
+        const userDocRef = doc(firestore, "users", user.uid);
+        updateDocumentNonBlocking(userDocRef, {
+          username: values.displayName,
+          // photoURL can be stored here too if needed elsewhere
+        });
+      }
 
       toast({
         title: "Profile Updated",
