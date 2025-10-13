@@ -31,7 +31,7 @@ import { Loader2, Send } from "lucide-react";
 import { submitApplication } from "./actions";
 import Confetti from "@/components/ui/confetti";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { initiateEmailSignIn } from "@/firebase";
+import { initiateEmailSignIn } from "@/firebase/non-blocking-login";
 import { useAuth } from "@/firebase";
 
 
@@ -69,7 +69,9 @@ export default function ApplyPage() {
           description: "Thank you! We have received your application and will review it shortly.",
         });
         // Non-blocking sign-in to get the user into their dashboard immediately
-        initiateEmailSignIn(auth, values.email, values.password);
+        if(auth) {
+            initiateEmailSignIn(auth, values.email, values.password);
+        }
         setSubmitted(true);
         // We can sign the user in here or redirect them
         router.push("/dashboard");
