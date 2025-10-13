@@ -1,13 +1,16 @@
 
 "use client";
 
-import { useState, useRef } from "react";
-import { useUser, useAuth } from "@/firebase";
+import { useState, useRef, useEffect } from "react";
+import { useUser, useAuth, useStorage, useFirestore } from "@/firebase";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { updateProfile } from "firebase/auth";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { doc } from "firebase/firestore";
+import { updateDocumentNonBlocking } from "@/firebase";
+
 
 import { Button } from "@/components/ui/button";
 import {
@@ -38,9 +41,11 @@ const profileSchema = z.object({
 });
 
 export default function SettingsPage() {
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const auth = useAuth();
-  const storage = getStorage();
+  const storage = useStorage();
+  const firestore = useFirestore();
+
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,10 +58,15 @@ export default function SettingsPage() {
     defaultValues: {
       displayName: user?.displayName || "",
     },
-    values: { // Use `values` to ensure the form reflects the user's current display name
-      displayName: user?.displayName || "",
-    }
   });
+
+  useEffect(() => {
+    if (user) {
+      form.reset({ displayName: user.displayName || "" });
+      setAvatarPreview(user.photoURL || null);
+    }
+  }, [user, form]);
+
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -67,7 +77,7 @@ export default function SettingsPage() {
   };
 
   const onSubmit = async (values: z.infer<typeof profileSchema>) => {
-    if (!user) return;
+    if (!user || !auth.currentUser) return;
     setLoading(true);
     setError(null);
 
@@ -80,9 +90,17 @@ export default function SettingsPage() {
         photoURL = await getDownloadURL(snapshot.ref);
       }
 
-      await updateProfile(user, {
+      // Update Firebase Auth profile
+      await updateProfile(auth.currentUser, {
         displayName: values.displayName,
         photoURL: photoURL,
+      });
+      
+      // Update Firestore user document
+      const userDocRef = doc(firestore, "users", user.uid);
+      updateDocumentNonBlocking(userDocRef, {
+        username: values.displayName,
+        // photoURL can be stored here too if needed elsewhere
       });
 
       toast({
@@ -110,6 +128,14 @@ export default function SettingsPage() {
     if (!name) return '..';
     return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
   };
+  
+  if (isUserLoading) {
+     return (
+      <div className="flex items-center justify-center h-screen">
+        <Loader2 className="w-10 h-10 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-12">
