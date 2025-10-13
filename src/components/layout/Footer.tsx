@@ -27,6 +27,7 @@ const footerLinks = {
     { href: '/roadmap', label: 'Roadmap' },
     { href: '/syllabus', label: 'Syllabus' },
     { href: '/curriculum', label: 'Curriculum' },
+    { href: '/faculty', label: 'Faculty' },
     { href: '/membership', label: 'Membership' },
   ],
   tools: [

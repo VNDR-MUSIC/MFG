@@ -36,6 +36,7 @@ const mobileNavLinks = [
   { href: '/roadmap', label: 'Roadmap', auth: 'any' },
   { href: '/syllabus', label: 'Syllabus', auth: 'any' },
   { href: '/curriculum', label: 'Curriculum', auth: 'any' },
+  { href: '/faculty', label: 'Faculty', auth: 'any' },
   { href: '/membership', label: 'Membership', auth: 'any' },
   { href: '/dashboard', label: 'Dashboard', auth: 'user' },
   { href: '/dashboard/notes', label: 'My Notes', auth: 'user' },
@@ -198,17 +199,17 @@ export function Header() {
                 
                 <div className="flex flex-col space-y-4">
                   {getVisibleMobileLinks().map((link) => (
-                    <Link
-                        key={link.href}
-                        href={link.href}
-                        className={cn(
-                            'text-lg transition-colors hover:text-primary',
-                            pathname === link.href ? 'text-primary font-semibold' : 'text-white/80'
-                        )}
-                        onClick={() => setSheetOpen(false)}
-                        >
-                        {link.label}
-                    </Link>
+                    <SheetClose key={link.href} asChild>
+                      <Link
+                          href={link.href}
+                          className={cn(
+                              'text-lg transition-colors hover:text-primary',
+                              pathname === link.href ? 'text-primary font-semibold' : 'text-white/80'
+                          )}
+                          >
+                          {link.label}
+                      </Link>
+                    </SheetClose>
                   ))}
                 </div>
 
@@ -235,9 +236,11 @@ export function Header() {
                             <Button variant="outline" onClick={() => { handleLogout(); setSheetOpen(false); }} className="w-full bg-transparent text-white border-white/50 hover:bg-white/10 hover:text-white">Logout</Button>
                         </div>
                     ) : (
-                        <Button asChild className="w-full">
-                            <Link href="/login" onClick={() => setSheetOpen(false)}>Enroll Now</Link>
+                       <SheetClose asChild>
+                         <Button asChild className="w-full">
+                            <Link href="/login">Enroll Now</Link>
                         </Button>
+                       </SheetClose>
                     )}
                 </div>
               </div>
