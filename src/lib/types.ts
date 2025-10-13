@@ -67,3 +67,11 @@ export type Certificate = {
     courseName: string;
     completionDate: string;
 };
+
+export type Enrollment = {
+  id: string;
+  userId: string;
+  courseId: string;
+  enrollmentDate: any; // Can be a Timestamp
+  progress: number;
+};
