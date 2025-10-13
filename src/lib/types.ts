@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from "lucide-react";
 
 export type Question = {
@@ -28,6 +29,11 @@ export type Module = {
   title: string;
   description: string;
   lessons: Lesson[];
+  terminalLearningObjective: string;
+  enablingObjectives: string[];
+  requiredReading: { title: string; author: string; url: string }[];
+  practicalApplication: { title: string; description: string; };
+  keyTerminology: { term: string; definition: string; }[];
 };
 
 export type Course = {
