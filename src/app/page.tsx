@@ -33,8 +33,8 @@ const getImageData = (id: string) => {
 const heroSlide = {
     id: "hero-slide-1",
     imageId: "hero-artist-stage",
-    headline: "Don't Just Survive the Music Industry. Conquer It.",
-    subheadline: "Arming independent artists with the bare-knuckle truth, forbidden industry knowledge, and underground tools to build an empire.",
+    headline: "An Unfair Advantage in the Music Industry.",
+    subheadline: "An accredited, multi-disciplinary university for the modern artist who seeks to build, own, and control their empire.",
     cta_text: "Explore the Syllabus",
     cta_link: "/syllabus",
 };
@@ -241,7 +241,7 @@ export default function Home() {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {quarterCourses.slice(0,3).map((course, courseIndex) => (
                         <Link href={`/curriculum/${course.id}`} key={course.id} className={cn("animated-gradient-border group", courseIndex === 0 ? "lg:col-span-2" : "lg:col-span-1")}>
-                            <Card className="bg-card/80 backdrop-blur-sm h-full flex flex-col overflow-hidden text-left">
+                            <Card as="article" className="bg-card/80 backdrop-blur-sm h-full flex flex-col overflow-hidden text-left">
                             <CardHeader className="relative p-0">
                                 <Image
                                 src={course.image}
@@ -294,7 +294,7 @@ export default function Home() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, i) => (
                         <div key={i} className="animated-gradient-border">
-                        <Card className="bg-card/80 backdrop-blur-sm h-full flex flex-col justify-center text-left p-6">
+                        <Card as="article" className="bg-card/80 backdrop-blur-sm h-full flex flex-col justify-center text-left p-6">
                             <blockquote className="text-lg italic text-foreground/80 mb-4">
                                 &ldquo;{testimonial.quote}&rdquo;
                             </blockquote>

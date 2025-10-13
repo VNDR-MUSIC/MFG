@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { LogOut, Menu, User, Shield, Award, Phone, Settings } from 'lucide-react';
+import { LogOut, Menu, User, Shield, Award, Phone, Settings, BookOpen } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -24,6 +24,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ADMIN_EMAILS } from '@/lib/admins';
@@ -41,8 +42,11 @@ const mobileNavLinks = [
   { href: '/dashboard/achievements', label: 'Achievements', auth: 'user' },
   { href: '/mentorship', label: 'Mentorship', auth: 'any' },
   { href: '/admin', label: 'Admin Panel', auth: 'admin' },
-  { href: '/tools/social-media-analyzer', label: 'Social Analyzer', auth: 'user' },
-  { href: '/tools/contract-analyzer', label: 'Contract Analyzer', auth: 'user' },
+];
+
+const userTools = [
+  { href: '/tools/social-media-analyzer', label: 'Social Analyzer' },
+  { href: '/tools/contract-analyzer', label: 'Contract Analyzer' },
 ];
 
 const Logo = () => (
@@ -79,12 +83,21 @@ export function Header() {
   const userName = user?.displayName || user?.email?.split('@')[0];
   
   const getVisibleMobileLinks = () => {
-    return mobileNavLinks.filter(link => {
+    let links = mobileNavLinks.filter(link => {
       if (link.auth === 'any') return true;
       if (link.auth === 'user' && user) return true;
       if (link.auth === 'admin' && isUserAdmin) return true;
       return false;
     });
+
+    // Add user tools to mobile nav if logged in
+    if(user) {
+        links = [...links, ...userTools];
+    }
+    // Remove duplicates
+    return links.filter((link, index, self) => 
+        index === self.findIndex((t) => (t.href === link.href))
+    );
   };
 
   return (
@@ -123,19 +136,28 @@ export function Header() {
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => router.push('/dashboard/achievements')}>
-                  <Award className="mr-2 h-4 w-4" />
-                  <span>My Achievements</span>
-                </DropdownMenuItem>
-                 <DropdownMenuItem onClick={() => router.push('/dashboard/settings')}>
-                  <Settings className="mr-2 h-4 w-4" />
-                  <span>Profile Settings</span>
-                </DropdownMenuItem>
+                <DropdownMenuGroup>
+                    <DropdownMenuItem onClick={() => router.push('/dashboard')}>
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Dashboard</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => router.push('/dashboard/achievements')}>
+                      <Award className="mr-2 h-4 w-4" />
+                      <span>My Achievements</span>
+                    </DropdownMenuItem>
+                     <DropdownMenuItem onClick={() => router.push('/dashboard/settings')}>
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Profile Settings</span>
+                    </DropdownMenuItem>
+                </DropdownMenuGroup>
                 {isUserAdmin && (
-                  <DropdownMenuItem onClick={() => router.push('/admin')}>
-                    <Shield className="mr-2 h-4 w-4" />
-                    <span>Admin Panel</span>
-                  </DropdownMenuItem>
+                    <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => router.push('/admin')}>
+                        <Shield className="mr-2 h-4 w-4" />
+                        <span>Admin Panel</span>
+                    </DropdownMenuItem>
+                    </>
                 )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleLogout}>
@@ -176,18 +198,17 @@ export function Header() {
                 
                 <div className="flex flex-col space-y-4">
                   {getVisibleMobileLinks().map((link) => (
-                    <SheetClose asChild key={link.href}>
-                      <Link
+                    <Link
+                        key={link.href}
                         href={link.href}
                         className={cn(
-                          'text-lg transition-colors hover:text-primary',
-                           pathname === link.href ? 'text-primary font-semibold' : 'text-white/80'
+                            'text-lg transition-colors hover:text-primary',
+                            pathname === link.href ? 'text-primary font-semibold' : 'text-white/80'
                         )}
                         onClick={() => setSheetOpen(false)}
-                      >
+                        >
                         {link.label}
-                      </Link>
-                    </SheetClose>
+                    </Link>
                   ))}
                 </div>
 
