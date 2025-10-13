@@ -1,179 +1,224 @@
 /**
- * @fileoverview Firestore Security Rules for the music university platform.
+ * @fileoverview Firestore Security Rules for the Music University Platform.
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for private user data
- * and allows public read access to course and membership information.
+ * This ruleset prioritizes user data protection by enforcing strict ownership-based access control
+ * for user-specific data and provides public read access for courses and memberships. All write
+ * operations are secured with identity-based checks. Data shape validation is relaxed to
+ * accelerate prototyping, but authorization-critical fields are validated.
  *
  * Data Structure:
- * - /users/{userId}: Stores user profiles. User-owned.
- * - /users/{userId}/notes/{noteId}: Stores user-specific notes. User-owned.
- * - /memberships/{membershipId}: Stores public membership plans. Publicly readable.
- * - /courses/{courseId}: Stores public course information. Publicly readable.
- * - /users/{userId}/enrollments/{enrollmentId}: Stores user-specific enrollment data. User-owned.
- * - /users/{userId}/socialMediaImpacts/{socialMediaImpactId}: Stores user-specific social media impact analyses. User-owned.
- * - /applications/{applicationId}: Stores user applications. Publicly readable.
- * - /referrals/{referralId}: Stores referrals sent between users. Publicly readable.
- * - /vouchers/{voucherId}: Stores all available vouchers and invite codes. Publicly readable.
+ * - /users/{userId}: Stores public user profile data, accessible only to the owning user.
+ * - /users/{userId}/notes/{noteId}: Stores private notes, accessible only to the owning user.
+ * - /users/{userId}/enrollments/{enrollmentId}: Stores enrollment records, accessible only to the owning user.
+ * - /users/{userId}/socialMediaImpacts/{socialMediaImpactId}: Stores social media analysis, accessible only to the owning user.
+ * - /applications/{applicationId}: Stores user applications. Users can only access their own applications.
+ * - /referrals/{referralId}: Stores referrals.
+ * - /vouchers/{voucherId}: Stores vouchers.
+ * - /courses/{courseId}: Stores public course information, readable by anyone.
+ * - /memberships/{membershipId}: Stores public membership plan information, readable by anyone.
  *
  * Key Security Decisions:
- * - Users can only access their own data under their respective /users/{userId} path.
- * - Listing of users is disallowed.
- * - Public collections (courses, memberships, applications, referrals, vouchers) are readable by all.
+ * - Users can only create, read, update, and delete their own data under their respective /users/{userId} path.
+ * - Listing of user documents is disallowed to protect user privacy.
+ * - Public read access is granted to courses and memberships to facilitate discovery.
  *
  * Denormalization for Authorization:
- * - The `Note` entity has a `userId` field. This allows rules to quickly check ownership without additional reads.
+ *  - User-specific documents include a `userId` field, enabling ownership checks without additional reads.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profiles.
+     * @description Checks if the current user is signed in.
+     * @return {boolean} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the current user is the owner of the resource.
+     * @param {string} userId The user ID to compare against the request's authentication UID.
+     * @return {boolean} True if the user is the owner, false otherwise.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+        /**
+     * @description Checks if the current user is the owner of the existing resource.
+     * @param {string} userId The user ID to compare against the resource's user ID.
+     * @return {boolean} True if the user is the owner and the resource exists, false otherwise.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Defines rules for user documents.
      * @path /users/{userId}
-     * @allow (create) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (get, list) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (update, delete) - If the user ID in the path matches the authenticated user's ID and the resource exists.
-     * @deny (create) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (get, list) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (update, delete) - If the user ID in the path does not match the authenticated user's ID or the resource doesn't exist.
-     * @principle Enforces document ownership for writes.
+     * @allow (create) - User with UID 'user_abc' can create their own document at /users/user_abc if the userId field matches.
+     * @allow (get) - User with UID 'user_abc' can get their own document at /users/user_abc.
+     * @allow (update) - User with UID 'user_abc' can update their own document at /users/user_abc.
+     * @allow (delete) - User with UID 'user_abc' can delete their own document at /users/user_abc.
+     * @deny (create) - User with UID 'user_xyz' cannot create a document at /users/user_abc.
+     * @deny (get) - User with UID 'user_xyz' cannot get the document at /users/user_abc.
+     * @deny (update) - User with UID 'user_xyz' cannot update the document at /users/user_abc.
+     * @deny (delete) - User with UID 'user_xyz' cannot delete the document at /users/user_abc.
+     * @principle Enforces user-ownership for accessing user profiles.
      */
     match /users/{userId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
       allow get: if isOwner(userId);
       allow list: if false;
-      allow create: if isOwner(userId);
-      allow update: if isOwner(userId);
-      allow delete: if isOwner(userId) && resource != null;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Controls access to user notes.
+     * @description Defines rules for notes subcollection under a user document.
      * @path /users/{userId}/notes/{noteId}
-     * @allow (create) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (get, list) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (update, delete) - If the user ID in the path matches the authenticated user's ID and the resource exists.
-     * @deny (create) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (get, list) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (update, delete) - If the user ID in the path does not match the authenticated user's ID or the resource doesn't exist.
-     * @principle Enforces document ownership for writes.
+     * @allow (create) - User with UID 'user_abc' can create a note under /users/user_abc/notes/note1 if the userId field matches.
+     * @allow (get) - User with UID 'user_abc' can get their own note under /users/user_abc/notes/note1.
+     * @allow (update) - User with UID 'user_abc' can update their own note under /users/user_abc/notes/note1.
+     * @allow (delete) - User with UID 'user_abc' can delete their own note under /users/user_abc/notes/note1.
+     * @deny (create) - User with UID 'user_xyz' cannot create a note under /users/user_abc/notes/note1.
+     * @deny (get) - User with UID 'user_xyz' cannot get the note under /users/user_abc/notes/note1.
+     * @deny (update) - User with UID 'user_xyz' cannot update the note under /users/user_abc/notes/note1.
+     * @deny (delete) - User with UID 'user_xyz' cannot delete the note under /users/user_abc/notes/note1.
+     * @principle Enforces user-ownership for accessing notes.
      */
     match /users/{userId}/notes/{noteId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isOwner(userId) && resource != null && request.resource.data.userId == resource.data.userId;
-      allow delete: if isOwner(userId) && resource != null;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Controls access to membership plans.
-     * @path /memberships/{membershipId}
-     * @allow (get, list) - Anyone can read membership plans.
-     * @deny (create, update, delete) - No one can create, update, or delete membership plans through the client.
-     * @principle Allows public read access, restricts write access.
-     */
-    match /memberships/{membershipId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    /**
-     * @description Controls access to courses.
-     * @path /courses/{courseId}
-     * @allow (get, list) - Anyone can read course information.
-     * @deny (create, update, delete) - No one can create, update, or delete courses through the client.
-     * @principle Allows public read access, restricts write access.
-     */
-    match /courses/{courseId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    /**
-     * @description Controls access to user enrollments.
+     * @description Defines rules for enrollments subcollection under a user document.
      * @path /users/{userId}/enrollments/{enrollmentId}
-     * @allow (create) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (get, list) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (update, delete) - If the user ID in the path matches the authenticated user's ID and the resource exists.
-     * @deny (create) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (get, list) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (update, delete) - If the user ID in the path does not match the authenticated user's ID or the resource doesn't exist.
-     * @principle Enforces document ownership for writes.
+     * @allow (create) - User with UID 'user_abc' can create an enrollment under /users/user_abc/enrollments/enrollment1 if the userId field matches.
+     * @allow (get) - User with UID 'user_abc' can get their own enrollment under /users/user_abc/enrollments/enrollment1.
+     * @allow (update) - User with UID 'user_abc' can update their own enrollment under /users/user_abc/enrollments/enrollment1.
+     * @allow (delete) - User with UID 'user_abc' can delete their own enrollment under /users/user_abc/enrollments/enrollment1.
+     * @deny (create) - User with UID 'user_xyz' cannot create an enrollment under /users/user_abc/enrollments/enrollment1.
+     * @deny (get) - User with UID 'user_xyz' cannot get the enrollment under /users/user_abc/enrollments/enrollment1.
+     * @deny (update) - User with UID 'user_xyz' cannot update the enrollment under /users/user_abc/enrollments/enrollment1.
+     * @deny (delete) - User with UID 'user_xyz' cannot delete the enrollment under /users/user_abc/enrollments/enrollment1.
+     * @principle Enforces user-ownership for accessing enrollment data.
      */
     match /users/{userId}/enrollments/{enrollmentId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isOwner(userId) && resource != null && request.resource.data.userId == resource.data.userId;
-      allow delete: if isOwner(userId) && resource != null;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Controls access to user social media impact analyses.
+     * @description Defines rules for socialMediaImpacts subcollection under a user document.
      * @path /users/{userId}/socialMediaImpacts/{socialMediaImpactId}
-     * @allow (create) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (get, list) - If the user ID in the path matches the authenticated user's ID.
-     * @allow (update, delete) - If the user ID in the path matches the authenticated user's ID and the resource exists.
-     * @deny (create) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (get, list) - If the user ID in the path does not match the authenticated user's ID.
-     * @deny (update, delete) - If the user ID in the path does not match the authenticated user's ID or the resource doesn't exist.
-     * @principle Enforces document ownership for writes.
+     * @allow (create) - User with UID 'user_abc' can create a socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1 if the userId field matches.
+     * @allow (get) - User with UID 'user_abc' can get their own socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1.
+     * @allow (update) - User with UID 'user_abc' can update their own socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1.
+     * @allow (delete) - User with UID 'user_abc' can delete their own socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1.
+     * @deny (create) - User with UID 'user_xyz' cannot create a socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1.
+     * @deny (get) - User with UID 'user_xyz' cannot get the socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1.
+     * @deny (update) - User with UID 'user_xyz' cannot update the socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1.
+     * @deny (delete) - User with UID 'user_xyz' cannot delete the socialMediaImpact under /users/user_abc/socialMediaImpacts/smi1.
+     * @principle Enforces user-ownership for accessing social media impact data.
      */
     match /users/{userId}/socialMediaImpacts/{socialMediaImpactId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isOwner(userId) && resource != null && request.resource.data.userId == resource.data.userId;
-      allow delete: if isOwner(userId) && resource != null;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
     }
 
-     /**
-      * @description Controls access to applications.
-      * @path /applications/{applicationId}
-      * @allow (get, list) - Anyone can read applications.
-      * @deny (create, update, delete) - No one can create, update, or delete applications through the client.
-      * @principle Allows public read access, restricts write access.
-      */
+    /**
+     * @description Defines rules for applications collection.
+     * @path /applications/{applicationId}
+     * @allow (create) - User can create their own application if the userId matches.
+     * @allow (get) - User can read their own application if the userId matches.
+     * @allow (update) - User can update their own application if the userId matches.
+     * @allow (delete) - User can delete their own application if the userId matches.
+     * @deny (create) - User cannot create an application for another user.
+     * @deny (get) - User cannot read another user's application.
+     * @deny (update) - User cannot update another user's application.
+     * @deny (delete) - User cannot delete another user's application.
+     * @principle Enforces user-ownership for accessing applications.
+     */
     match /applications/{applicationId} {
-        allow get, list: if true;
-        allow create, update, delete: if false;
+      allow get: if isSignedIn() && request.auth.uid == resource.data.userId;
+      allow list: if false;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid && request.resource.data.id == applicationId;
+      allow update: if isExistingOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(resource.data.userId);
     }
 
-    /**
-      * @description Controls access to referrals.
-      * @path /referrals/{referralId}
-      * @allow (get, list) - Anyone can read referrals.
-      * @deny (create, update, delete) - No one can create, update, or delete referrals through the client.
-      * @principle Allows public read access, restricts write access.
-      */
+       /**
+     * @description Defines rules for referrals collection.
+     * @path /referrals/{referralId}
+     */
     match /referrals/{referralId} {
-        allow get, list: if true;
-        allow create, update, delete: if false;
+      allow get: if false;
+      allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+        /**
+     * @description Defines rules for vouchers collection.
+     * @path /vouchers/{voucherId}
+     */
+    match /vouchers/{voucherId} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-      * @description Controls access to vouchers.
-      * @path /vouchers/{voucherId}
-      * @allow (get, list) - Anyone can read vouchers.
-      * @deny (create, update, delete) - No one can create, update, or delete vouchers through the client.
-      * @principle Allows public read access, restricts write access.
-      */
-    match /vouchers/{voucherId} {
-        allow get, list: if true;
-        allow create, update, delete: if false;
+     * @description Defines rules for courses collection.
+     * @path /courses/{courseId}
+     * @allow (get) - Anyone can read course information.
+     * @allow (list) - Anyone can list courses.
+     * @deny (create) - No one can create courses through the client.
+     * @deny (update) - No one can update courses through the client.
+     * @deny (delete) - No one can delete courses through the client.
+     * @principle Allows public read access to course information.
+     */
+    match /courses/{courseId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Defines rules for memberships collection.
+     * @path /memberships/{membershipId}
+     * @allow (get) - Anyone can read membership information.
+     * @allow (list) - Anyone can list memberships.
+     * @deny (create) - No one can create memberships through the client.
+     * @deny (update) - No one can update memberships through the client.
+     * @deny (delete) - No one can delete memberships through the client.
+     * @principle Allows public read access to membership information.
+     */
+    match /memberships/{membershipId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }
