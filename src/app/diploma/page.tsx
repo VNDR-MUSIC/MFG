@@ -1,3 +1,4 @@
+
 "use client";
 
 import CertificateDisplay from "@/components/certificate/CertificateDisplay";

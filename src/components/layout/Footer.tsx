@@ -29,6 +29,7 @@ const footerLinks = {
     { href: '/curriculum', label: 'Curriculum' },
     { href: '/faculty', label: 'Faculty' },
     { href: '/membership', label: 'Membership' },
+    { href: '/diploma', label: 'Credentials' },
   ],
   tools: [
     { href: '/tools/contract-analyzer', label: 'Contract Analyzer' },
