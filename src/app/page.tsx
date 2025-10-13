@@ -163,7 +163,7 @@ export default function Home() {
                             </p>
                         </div>
                         <Button size="lg" asChild className="mt-8">
-                            <Link href="/syllabus">{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
+                            <Link href={heroSlide.cta_link}>{heroSlide.cta_text} <ArrowRight className="ml-2" /></Link>
                         </Button>
                     </div>
                 </div>

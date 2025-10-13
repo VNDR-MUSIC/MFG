@@ -111,6 +111,20 @@ export function Header() {
               Music Industry University
             </span>
           </Link>
+          <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
+            <Link href="/roadmap" className={cn("transition-colors hover:text-foreground/80", pathname === "/roadmap" ? "text-foreground" : "text-foreground/60")}>
+              Roadmap
+            </Link>
+            <Link href="/syllabus" className={cn("transition-colors hover:text-foreground/80", pathname === "/syllabus" ? "text-foreground" : "text-foreground/60")}>
+              Syllabus
+            </Link>
+            <Link href="/curriculum" className={cn("transition-colors hover:text-foreground/80", pathname === "/curriculum" ? "text-foreground" : "text-foreground/60")}>
+              Curriculum
+            </Link>
+            <Link href="/faculty" className={cn("transition-colors hover:text-foreground/80", pathname === "/faculty" ? "text-foreground" : "text-foreground/60")}>
+              Faculty
+            </Link>
+          </nav>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />
