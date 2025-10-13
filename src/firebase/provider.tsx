@@ -167,16 +167,35 @@ export const useStorage = (): FirebaseStorage => {
     return storage;
 }
 
-type MemoFirebase <T> = T & {__memo?: boolean};
+type MemoFirebase<T> = T & {__memo?: boolean};
 
-export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T | (MemoFirebase<T>) {
+/**
+ * A wrapper around React's useMemo that enforces memoization for Firebase objects.
+ * This hook attaches a non-enumerable property to the memoized object, which is then
+ * checked by `useCollection` and `useDoc` to ensure that references and queries are
+ * not recreated on every render, preventing infinite loops.
+ *
+ * @param factory The function that creates the Firebase query or document reference.
+ * @param deps The dependency array for `useMemo`.
+ * @returns The memoized Firebase object.
+ */
+export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T {
   const memoized = useMemo(factory, deps);
-  
-  if(typeof memoized !== 'object' || memoized === null) return memoized;
-  (memoized as MemoFirebase<T>).__memo = true;
-  
+
+  // We only care about objects, as primitive values won't be query/ref objects.
+  if (typeof memoized === 'object' && memoized !== null) {
+    // Define a non-enumerable property to "tag" the object as memoized.
+    Object.defineProperty(memoized, '__memo', {
+      value: true,
+      writable: false,
+      enumerable: false,
+      configurable: false,
+    });
+  }
+
   return memoized;
 }
+
 
 /**
  * Hook specifically for accessing the authenticated user's state.
