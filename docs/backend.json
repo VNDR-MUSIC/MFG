@@ -118,7 +118,7 @@
           "description": "The duration of the membership (e.g., '1 year', '2 years')."
         },
         "vsdtokens": {
-          "type": "number",
+          "type": "number",.
           "description": "The amount of VSD tokens for the member."
         },
         "freeSoundklixMembership": {
@@ -318,79 +318,43 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": { "$ref": "#/backend/entities/User" },
-          "description": "Stores user profiles."
-        }
-      },
-      {
-        "path": "/users/{userId}/notes/{noteId}",
-        "definition": {
-          "entityName": "Note",
-          "schema": { "$ref": "#/backend/entities/Note" },
-          "description": "Stores user notes."
-        }
-      },
-      {
-        "path": "/memberships/{membershipId}",
-        "definition": {
-          "entityName": "Membership",
-          "schema": { "$ref": "#/backend/entities/Membership" },
-          "description": "Stores public membership plans."
-        }
-      },
-      {
-        "path": "/courses/{courseId}",
-        "definition": {
-          "entityName": "Course",
-          "schema": { "$ref": "#/backend/entities/Course" },
-          "description": "Stores public course information."
-        }
-      },
-      {
-        "path": "/users/{userId}/enrollments/{enrollmentId}",
-        "definition": {
-          "entityName": "Enrollment",
-          "schema": { "$ref": "#/backend/entities/Enrollment" },
-          "description": "Stores a user's enrollment in a course."
-        }
-      },
-      {
-        "path": "/users/{userId}/socialMediaImpacts/{socialMediaImpactId}",
-        "definition": {
-          "entityName": "SocialMediaImpact",
-          "schema": { "$ref": "#/backend/entities/SocialMediaImpact" },
-          "description": "Stores social media impact analyses for a user."
-        }
-      },
-      {
-        "path": "/applications/{applicationId}",
-        "definition": {
-            "entityName": "Application",
-            "schema": { "$ref": "#/backend/entities/Application" },
-            "description": "Stores all user applications for the university."
-        }
-      },
-      {
-        "path": "/referrals/{referralId}",
-        "definition": {
-            "entityName": "Referral",
-            "schema": { "$ref": "#/backend/entities/Referral" },
-            "description": "Tracks referrals sent between users."
-        }
-      },
-      {
-        "path": "/vouchers/{voucherId}",
-        "definition": {
-            "entityName": "Voucher",
-            "schema": { "$ref": "#/backend/entities/Voucher" },
-            "description": "Stores all available vouchers and invite codes."
-        }
+      "collections": {
+          "/users/{userId}": {
+              "schema": "#/entities/User",
+              "description": "Stores public user profile information."
+          },
+          "/users/{userId}/notes/{noteId}": {
+              "schema": "#/entities/Note",
+              "description": "Stores notes created by a specific user. Only the user can read or write their own notes."
+          },
+          "/users/{userId}/enrollments/{enrollmentId}": {
+              "schema": "#/entities/Enrollment",
+              "description": "Tracks a user's enrollment and progress in courses."
+          },
+          "/users/{userId}/socialMediaImpacts/{socialMediaImpactId}": {
+              "schema": "#/entities/SocialMediaImpact",
+              "description": "Stores AI-generated analysis of a user's social media presence."
+          },
+          "/applications/{applicationId}": {
+              "schema": "#/entities/Application",
+              "description": "Stores all user applications for the university. Admins can read all, users can read their own."
+          },
+          "/referrals/{referralId}": {
+              "schema": "#/entities/Referral",
+              "description": "Tracks referrals sent between users."
+          },
+          "/vouchers/{voucherId}": {
+              "schema": "#/entities/Voucher",
+              "description": "Stores all available vouchers and invite codes."
+          },
+          "/courses/{courseId}": {
+              "schema": "#/entities/Course",
+              "description": "Stores public information about all available courses."
+          },
+          "/memberships/{membershipId}": {
+              "schema": "#/entities/Membership",
+              "description": "Stores public information about membership plans."
+          }
       }
-    ]
   }
 }

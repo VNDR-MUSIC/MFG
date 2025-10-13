@@ -31,6 +31,9 @@ import { Loader2, Send } from "lucide-react";
 import { submitApplication } from "./actions";
 import Confetti from "@/components/ui/confetti";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { initiateEmailSignIn } from "@/firebase";
+import { useAuth } from "@/firebase";
+
 
 const applicationSchema = z.object({
   fullName: z.string().min(3, { message: "Full name must be at least 3 characters." }),
@@ -44,6 +47,7 @@ export default function ApplyPage() {
   const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+  const auth = useAuth();
 
   const form = useForm<z.infer<typeof applicationSchema>>({
     resolver: zodResolver(applicationSchema),
@@ -64,6 +68,8 @@ export default function ApplyPage() {
           title: "Application Submitted",
           description: "Thank you! We have received your application and will review it shortly.",
         });
+        // Non-blocking sign-in to get the user into their dashboard immediately
+        initiateEmailSignIn(auth, values.email, values.password);
         setSubmitted(true);
         // We can sign the user in here or redirect them
         router.push("/dashboard");

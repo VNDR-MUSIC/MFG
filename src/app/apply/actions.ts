@@ -3,7 +3,7 @@
 
 import { z } from 'zod';
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { initializeFirebase } from '@/firebase';
 
 // Define the schema for the application form
@@ -44,7 +44,7 @@ export async function submitApplication(values: z.infer<typeof applicationSchema
       userId: user.uid,
       fullName: fullName,
       status: 'pending', // All applications start as pending
-      applicationDate: new Date().toISOString(),
+      applicationDate: serverTimestamp(),
       referralCode: referralCode || null,
     });
     

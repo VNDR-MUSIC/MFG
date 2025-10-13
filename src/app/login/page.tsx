@@ -84,7 +84,7 @@ export default function LoginPage() {
         <Tabs defaultValue="login" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="login">Student Login</TabsTrigger>
-            <TabsTrigger value="signup">Apply Now</TabsTrigger>
+            <TabsTrigger value="signup" onClick={() => router.push('/apply')}>Apply Now</TabsTrigger>
           </TabsList>
           <TabsContent value="login">
             <Card className="bg-card/90 backdrop-blur-sm">
@@ -144,28 +144,6 @@ export default function LoginPage() {
                   </form>
                 </Form>
               </CardContent>
-            </Card>
-          </TabsContent>
-          <TabsContent value="signup">
-            <Card className="bg-card/90 backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle>Submit Your Application</CardTitle>
-                <CardDescription>
-                  Our university has a selective application process to ensure a dedicated student body. Take the first step by visiting our official application page.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Click the button below to be taken to our secure application portal. We look forward to reviewing your submission.
-                </p>
-              </CardContent>
-              <CardFooter>
-                 <Button asChild className="w-full">
-                    <Link href="/apply">
-                        Proceed to Application <ArrowRight className="ml-2" />
-                    </Link>
-                </Button>
-              </CardFooter>
             </Card>
           </TabsContent>
         </Tabs>
