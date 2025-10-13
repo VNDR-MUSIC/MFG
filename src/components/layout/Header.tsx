@@ -46,8 +46,8 @@ const mobileNavLinks = [
 ];
 
 const userTools = [
-  { href: '/tools/social-media-analyzer', label: 'Social Analyzer' },
-  { href: '/tools/contract-analyzer', label: 'Contract Analyzer' },
+  { href: '/tools/social-media-analyzer', label: 'Social Analyzer', auth: 'user' },
+  { href: '/tools/contract-analyzer', label: 'Contract Analyzer', auth: 'user' },
 ];
 
 const Logo = () => (
@@ -84,19 +84,20 @@ export function Header() {
   const userName = user?.displayName || user?.email?.split('@')[0];
   
   const getVisibleMobileLinks = () => {
-    let links = mobileNavLinks.filter(link => {
+    let allLinks = [...mobileNavLinks];
+    if (user) {
+        allLinks = [...allLinks, ...userTools];
+    }
+    
+    const visibleLinks = allLinks.filter(link => {
       if (link.auth === 'any') return true;
       if (link.auth === 'user' && user) return true;
       if (link.auth === 'admin' && isUserAdmin) return true;
       return false;
     });
 
-    // Add user tools to mobile nav if logged in
-    if(user) {
-        links = [...links, ...userTools];
-    }
-    // Remove duplicates
-    return links.filter((link, index, self) => 
+    // Remove duplicates by href
+    return visibleLinks.filter((link, index, self) => 
         index === self.findIndex((t) => (t.href === link.href))
     );
   };
