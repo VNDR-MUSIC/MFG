@@ -143,7 +143,7 @@ export default function DashboardPage() {
                         <p className="text-muted-foreground">Loading your courses...</p>
                     </div>
                 ) : enrolledCourses && enrolledCourses.length > 0 ? (
-                  enrolledCourses.map((course) => (
+                  enrolledCourses.map((course) => course && (
                     <Link href={`/curriculum/${course.id}`} key={course.id}>
                         <Card className="overflow-hidden transition-all hover:border-primary/50 hover:shadow-lg">
                            <div className="flex items-start p-4">
@@ -188,10 +188,10 @@ export default function DashboardPage() {
                      {achievements.length > 0 ? (
                         achievements.map(achievement => {
                              const course = courses.find(c => c.id === achievement.courseId);
-                             return (
+                             return course && (
                                 <div key={achievement.id} className="flex items-center gap-3 p-2 rounded-md bg-card-foreground/5">
                                     <Award className="w-6 h-6 text-accent flex-shrink-0"/>
-                                    <p className="text-sm font-medium truncate">{course?.title}</p>
+                                    <p className="text-sm font-medium truncate">{course.title}</p>
                                 </div>
                              )
                         })
@@ -219,6 +219,10 @@ export default function DashboardPage() {
                         <TooltipContent side="left"><p>Analyze music contracts with AI.</p></TooltipContent>
                      </Tooltip>
                      <Tooltip>
+                        <TooltipTrigger asChild><Button variant="ghost" className="w-full justify-start" asChild><Link href="/tools/social-media-analyzer"><TrendingUp className="mr-2"/> Social Analyzer</Link></Button></TooltipTrigger>
+                        <TooltipContent side="left"><p>Analyze your social media posts with AI.</p></TooltipContent>
+                     </Tooltip>
+                     <Tooltip>
                         <TooltipTrigger asChild><Button variant="ghost" className="w-full justify-start" asChild><Link href="/dashboard/settings"><Settings className="mr-2"/> Profile Settings</Link></Button></TooltipTrigger>
                         <TooltipContent side="left"><p>Manage your account and profile settings.</p></TooltipContent>
                      </Tooltip>
@@ -231,3 +235,5 @@ export default function DashboardPage() {
     </TooltipProvider>
   );
 }
+
+    
