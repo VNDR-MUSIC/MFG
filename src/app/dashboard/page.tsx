@@ -1,17 +1,17 @@
 
 "use client";
 
-import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, query, where, DocumentData } from 'firebase/firestore';
+import { useUser, useFirestore, useCollection, useDoc, useMemoFirebase } from "@/firebase";
+import { collection, query, where, DocumentData, doc } from 'firebase/firestore';
 import Link from "next/link";
 import { courses } from "@/lib/courses";
 import { useState } from "react";
-import type { Enrollment } from "@/lib/types";
+import type { Enrollment, Note, User } from "@/lib/types";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2, Gem, Target, PlusCircle, Settings } from "lucide-react";
+import { ArrowRight, BookOpen, Music, StickyNote, Award, Loader2, Gem, Target, PlusCircle, Settings, TrendingUp } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import Image from "next/image";
 import { Progress } from "@/components/ui/progress";
@@ -23,6 +23,14 @@ export default function DashboardPage() {
   const firestore = useFirestore();
   const userName = user?.displayName || user?.email?.split('@')[0] || "Student";
   const [isTopOffModalOpen, setTopOffModalOpen] = useState(false);
+
+  // Memoize the query for the user document
+  const userDocRef = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return doc(firestore, 'users', user.uid);
+  }, [firestore, user]);
+  
+  const { data: userData, isLoading: loadingUser } = useDoc<User>(userDocRef);
 
   // Memoize the query for enrollments
   const enrollmentsQuery = useMemoFirebase(() => {
@@ -48,8 +56,7 @@ export default function DashboardPage() {
   const completedCoursesCount = achievements.length;
   const overallProgress = totalCourses > 0 ? (completedCoursesCount / totalCourses) * 100 : 0;
   
-  // Placeholder for VSD tokens, in a real app this would come from the user's document
-  const vsdTokens = 500; 
+  const vsdTokens = userData?.vsdtokens ?? 0; 
 
 
   return (
@@ -81,7 +88,11 @@ export default function DashboardPage() {
                   </Tooltip>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">{vsdTokens}</div>
+                  {loadingUser ? (
+                    <Loader2 className="h-6 w-6 animate-spin" />
+                  ) : (
+                    <div className="text-2xl font-bold">{vsdTokens}</div>
+                  )}
                   <Tooltip>
                     <TooltipTrigger asChild>
                         <Button variant="outline" size="sm" className="mt-2 w-full" onClick={() => setTopOffModalOpen(true)}>
@@ -236,4 +247,5 @@ export default function DashboardPage() {
   );
 }
 
+    
     

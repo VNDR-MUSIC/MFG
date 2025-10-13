@@ -118,7 +118,7 @@
           "description": "The duration of the membership (e.g., '1 year', '2 years')."
         },
         "vsdtokens": {
-          "type": "number",.
+          "type": "number",
           "description": "The amount of VSD tokens for the member."
         },
         "freeSoundklixMembership": {
@@ -358,3 +358,5 @@
       }
   }
 }
+
+    

@@ -1,5 +1,16 @@
 
+
 import type { LucideIcon } from "lucide-react";
+
+export type User = {
+    id: string;
+    username: string;
+    email: string;
+    membershipId?: string;
+    vsdtokens?: number;
+    soundklixMembership?: boolean;
+    applicationId?: string;
+}
 
 export type Question = {
   id: string;
@@ -29,11 +40,11 @@ export type Module = {
   title: string;
   description: string;
   lessons: Lesson[];
-  terminalLearningObjective: string;
-  enablingObjectives: string[];
-  requiredReading: { title: string; author: string; url: string }[];
-  practicalApplication: { title: string; description: string; };
-  keyTerminology: { term: string; definition: string; }[];
+  terminalLearningObjective?: string;
+  enablingObjectives?: string[];
+  requiredReading?: { title: string; author: string; url: string }[];
+  practicalApplication?: { title: string; description: string; };
+  keyTerminology?: { term: string; definition: string; }[];
 };
 
 export type Course = {
@@ -75,3 +86,5 @@ export type Enrollment = {
   enrollmentDate: any; // Can be a Timestamp
   progress: number;
 };
+
+    
