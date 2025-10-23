@@ -45,6 +45,7 @@ export function Footer() {
             <div>
               <h6 className="font-headline text-foreground font-semibold mb-3">Company</h6>
               <ul className="space-y-2 text-sm">
+                <li><Link href="/listeners" className="hover:text-primary transition-colors">For Listeners</Link></li>
                 <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
                 <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
                 <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
@@ -61,9 +62,11 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
-          <p>&copy; {currentYear} MusicFocus.Group by IMG. All rights reserved.</p>
+          <p>&copy; {currentYear} MusicFocusGroup by IMG. All rights reserved.</p>
         </div>
       </div>
     </footer>
   );
 }
+
+    

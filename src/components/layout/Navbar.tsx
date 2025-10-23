@@ -118,7 +118,6 @@ export function Navbar() {
 
   const baseNavLinks = [
     { href: '/how-it-works', label: 'For Artists', icon: Users },
-    { href: '/listeners', label: 'For Listeners', icon: Headphones },
     { href: '/pricing', label: 'Pricing', icon: BarChart },
   ];
   
@@ -239,3 +238,5 @@ export function Navbar() {
     </header>
   );
 }
+
+    

@@ -15,18 +15,31 @@ interface Genre {
 // This is a simplified parser. A real implementation would need to handle the full binary format.
 function simpleBundleParser(buffer: Buffer): Genre[] {
     try {
-        const content = buffer.toString('utf-8');
-        // This is a naive parser and assumes a very specific JSON-like structure within the bundle.
-        // A real bundle is a more complex binary format. This is for demonstration.
-        const documents = JSON.parse(content);
-        return documents.map((doc: any) => ({
-            id: doc.id,
+        // Find the start of the JSON-like data within the buffer
+        const bufferString = buffer.toString('utf-8');
+        const jsonStartIndex = bufferString.indexOf('{"documents":');
+        if (jsonStartIndex === -1) {
+            throw new Error("JSON documents not found in bundle.");
+        }
+        
+        // Extract and parse the JSON part. This is still a fragile method.
+        // A proper bundle parser would be required for a production environment.
+        const jsonString = bufferString.substring(jsonStartIndex);
+        const bundleData = JSON.parse(jsonString);
+
+        if (!bundleData.documents || !Array.isArray(bundleData.documents)) {
+            return [];
+        }
+
+        return bundleData.documents.map((doc: any) => ({
+            id: doc.name.split('/').pop(), // Extract ID from resource name
             name: doc.fields.name.stringValue,
         }));
+
     } catch (e) {
         // A more robust parser for the actual bundle format would be needed for production.
         // For this demo, we'll fall back to a hardcoded list if the simple parse fails.
-        console.warn("Failed to parse bundle, falling back to mock data. This is expected in a demo environment if the bundle endpoint isn't fully configured and populated.");
+        console.warn("Failed to parse bundle, falling back to mock data. This is expected in a demo environment if the bundle endpoint isn't fully configured and populated.", e);
         return [
             { id: "pop", name: "Pop" },
             { id: "rock", name: "Rock" },
@@ -54,9 +67,10 @@ export async function getGenresFromBundle(): Promise<Genre[]> {
     // In a real app, you would construct the URL to your deployed Cloud Function.
     // e.g., `https://us-central1-your-project-id.cloudfunctions.net/ext-firestore-bundle-builder-serve/genres`
     // The name 'genres' must match the 'Bundle ID' you create in the extension's admin dashboard.
-    const bundleUrl = `http://localhost:5001/your-project-id/us-central1/ext-firestore-bundle-builder-serve/genres`;
+    const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'musicfocusgroup';
+    const bundleUrl = `http://localhost:5001/${projectId}/us-central1/ext-firestore-bundle-builder-serve/genres`;
     
-    console.log("Attempting to fetch genres from bundle...");
+    console.log(`Attempting to fetch genres from bundle at: ${bundleUrl}`);
 
     // This section is for demonstration purposes. In a real environment,
     // you would fetch the bundle and parse it.
@@ -70,7 +84,7 @@ export async function getGenresFromBundle(): Promise<Genre[]> {
         
         // Mocking the fetch since the endpoint isn't live in this environment.
         console.log("Mocking bundle fetch. Using hardcoded genre data.");
-        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+        await new Promise(resolve => setTimeout(resolve, 500)); // Simulate network delay
         return [
             { id: "pop", name: "Pop" },
             { id: "rock", name: "Rock" },
@@ -85,6 +99,14 @@ export async function getGenresFromBundle(): Promise<Genre[]> {
 
     } catch (error) {
         console.error('Error fetching or parsing genre bundle:', error);
-        throw new Error('Could not load genres.');
+        // Fallback in case of error
+        return [
+            { id: "pop", name: "Pop" },
+            { id: "rock", name: "Rock" },
+            { id: "hip-hop", name: "Hip Hop" },
+            { id: "electronic", name: "Electronic" },
+        ];
     }
 }
+
+    
