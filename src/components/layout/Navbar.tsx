@@ -6,7 +6,6 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck, ChevronDown, UserCircle, Target, ListMusic, MessageSquare, Mic, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
-import { Logo } from './Logo';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
@@ -179,7 +178,7 @@ export function Navbar() {
     return (
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-black backdrop-blur supports-[backdrop-filter]:bg-black/60">
         <div className="container mx-auto flex h-28 items-center justify-between px-2 sm:px-6 lg:px-8">
-          <Logo />
+          <div className="flex-1"></div>
         </div>
       </header>
     );
@@ -188,8 +187,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-black backdrop-blur supports-[backdrop-filter]:bg-black/60">
       <div className="container mx-auto flex h-28 items-center justify-between px-2 sm:px-6 lg:px-8">
-        <div className="md:w-64">
-           <Logo />
+        <div className="md:w-64 flex-1 md:flex-initial">
+           {/* Logo removed as requested */}
         </div>
         <div className="flex items-center gap-2">
           <nav className="hidden md:flex items-center space-x-1">
@@ -223,7 +222,7 @@ export function Navbar() {
                           <SheetHeader className="mb-4 text-left">
                               <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                               <SheetDescription className="sr-only">Navigation links for MusicFocus.Group.</SheetDescription>
-                              <Logo />
+                              {/* No logo here either */}
                           </SheetHeader>
                           <div className="flex flex-col space-y-2 flex-grow">
                               {allNavLinks.map((link) => (
