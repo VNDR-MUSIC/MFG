@@ -12,7 +12,7 @@ export default function HowItWorksHubPage() {
     <AppLayout>
       <div className="space-y-12">
         <section className="text-center">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4">
+          <h1 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4 bg-[length:300%_300%] animate-button-gradient">
             Two Sides of the Same Hit Record
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -45,7 +45,7 @@ export default function HowItWorksHubPage() {
                         <Headphones className="h-8 w-8 text-accent" />
                     </div>
                     <CardTitle className="font-headline text-2xl">For Listeners</CardTitle>
-                    <CardDescription>Your taste has value. Get paid to listen to unreleased music and help artists shape their next masterpiece.</CardDescription>
+                    <CardDescription>Your taste has value. Get paid to discover new music and help artists shape their next masterpiece.</CardDescription>
                 </CardHeader>
                  <CardContent className="flex-grow"></CardContent>
                 <CardFooter>

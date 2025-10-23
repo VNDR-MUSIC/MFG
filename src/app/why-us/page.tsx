@@ -29,7 +29,7 @@ export default function WhyUsPage() {
     <AppLayout>
       <div className="space-y-16">
         <section className="text-center">
-            <h1 className="font-headline text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4">
+            <h1 className="font-headline text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4 bg-[length:300%_300%] animate-button-gradient">
                 The Paradigm Shift for Independent Artists
             </h1>
             <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">

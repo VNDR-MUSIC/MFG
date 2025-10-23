@@ -18,7 +18,7 @@ export default function SignupHubPage() {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h1 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4">
+          <h1 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4 bg-[length:300%_300%] animate-button-gradient">
             Join the New Music Economy
           </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">

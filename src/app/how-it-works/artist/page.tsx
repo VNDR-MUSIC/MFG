@@ -76,7 +76,7 @@ export default function ArtistHowItWorksPage() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="font-headline text-4xl md:text-6xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-6"
+                className="font-headline text-4xl md:text-6xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-6 bg-[length:300%_300%] animate-button-gradient"
             >
                 Stop Guessing. Start Knowing.
             </motion.h1>
@@ -139,7 +139,7 @@ export default function ArtistHowItWorksPage() {
         {/* Data vs. Guesswork Section */}
         <section>
             <div className="text-center mb-12 md:mb-16">
-                <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
+                <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4 bg-[length:300%_300%] animate-button-gradient">
                     Data Trumps Guesswork. Every Time.
                 </h2>
                 <p className="text-base text-muted-foreground max-w-3xl mx-auto">

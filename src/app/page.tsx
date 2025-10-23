@@ -100,7 +100,7 @@ export default function HomePage() {
       <main className="flex-grow relative flex flex-col items-center text-center overflow-x-hidden">
         {/* Hero Section */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-4xl mx-auto pt-20 pb-16 md:pt-32 md:pb-24">
-          <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 text-center bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
+          <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 text-center bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:300%_300%] animate-button-gradient">
             The Secret Weapon of Major Labels <br /> is Now Yours.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl">
@@ -150,7 +150,7 @@ export default function HomePage() {
         <section className="w-full py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                  <div className="text-center mb-12 md:mb-16">
-                    <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4 bg-[length:300%_300%] animate-button-gradient">
                        The Major Label Playbook
                     </h2>
                     <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
@@ -276,7 +276,7 @@ export default function HomePage() {
         <section className="w-full py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-12 md:mb-16">
-                    <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4 bg-[length:300%_300%] animate-button-gradient">
                        Built for the New Music Economy
                     </h2>
                      <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">

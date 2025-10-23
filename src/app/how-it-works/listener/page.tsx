@@ -52,7 +52,7 @@ export default function ListenerHowItWorksPage() {
                 className="flex justify-center items-center gap-4 mb-4"
             >
               <VsdLogo className="h-12 w-12"/>
-              <h1 className="font-headline text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
+              <h1 className="font-headline text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:300%_300%] animate-button-gradient">
                  Get Paid for Your Taste.
               </h1>
           </motion.div>
