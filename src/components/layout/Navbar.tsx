@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck, ChevronDown, UserCircle, Target } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck, ChevronDown, UserCircle, Target, ListMusic, MessageSquare, Mic, PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -123,11 +123,27 @@ export function Navbar() {
     { href: '/pricing', label: 'Pricing', icon: BarChart },
   ];
   
-  const loggedInNavLinks = [
-      { href: '/ai-summary', label: 'Feedback Analysis', icon: BarChart2 }
+  const artistNavLinks = [
+    { href: '/dashboard/artist', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/dashboard/artist/songs', label: 'My Songs', icon: ListMusic },
+    { href: '/dashboard/artist/parties', label: 'My Parties', icon: PartyPopper },
+    { href: '/ai-summary', label: 'Feedback Analysis', icon: BarChart2 }
   ];
 
-  const allNavLinks = currentUser ? loggedInNavLinks : baseNavLinks;
+  const listenerNavLinks = [
+    { href: '/dashboard/listener', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/dashboard/listener/review-queue', label: 'Review Queue', icon: Mic },
+    { href: '/dashboard/listener/my-feedback', label: 'My Feedback', icon: MessageSquare }
+  ];
+
+  const getNavLinks = () => {
+    if (!currentUser) return baseNavLinks;
+    if (userRole === 'artist') return artistNavLinks;
+    if (userRole === 'listener') return listenerNavLinks;
+    return []; // No main nav links for admin/neutral, they use the dropdown
+  };
+
+  const allNavLinks = getNavLinks();
 
 
   useEffect(() => {
@@ -193,7 +209,7 @@ export function Navbar() {
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-full max-w-xs bg-background/95 p-0">
+              <SheetContent side="right" className="w-full max-w-xs bg-background/95 p-0 border-l border-border/50">
                    <div className="relative h-full w-full">
                       <Image
                           src={placeholderImages.menuBackground.src}
