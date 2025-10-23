@@ -123,10 +123,11 @@ export function Navbar() {
     { href: '/pricing', label: 'Pricing', icon: BarChart },
   ];
   
-  const allNavLinks = currentUser ? [
-      ...baseNavLinks,
+  const loggedInNavLinks = [
       { href: '/ai-summary', label: 'Feedback Analysis', icon: BarChart2 }
-  ] : baseNavLinks;
+  ];
+
+  const allNavLinks = currentUser ? loggedInNavLinks : baseNavLinks;
 
 
   useEffect(() => {
