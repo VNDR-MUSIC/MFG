@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { X } from 'lucide-react';
 import { MIULogo } from './MIULogo';
 
-const MIU_LOGO_BK_URL = "/logos/miu-logo-black.png";
+const MIU_LOGO_WT_URL = "https://i.ibb.co/4gJqBfM8/MIU-logo-wt.png";
 const MIU_VIDEO_URL = "https://adilo.bigcommand.com/4fb160c8-0a0d-442f-9de9-c9bed5dbe6d2.mp4";
 
 export function MIUPromo() {
@@ -36,10 +36,10 @@ export function MIUPromo() {
                     }}
                 >
                     <Image
-                        src={MIU_LOGO_BK_URL}
+                        src={MIU_LOGO_WT_URL}
                         alt="Music Industry University Logo"
                         fill
-                        className="object-contain rounded-full"
+                        className="object-contain"
                         sizes="80px"
                     />
                 </motion.div>
