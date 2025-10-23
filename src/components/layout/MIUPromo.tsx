@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -6,8 +7,7 @@ import { Button } from '../ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 import { X } from 'lucide-react';
-
-const MIU_LOGO_URL = "https://i.ibb.co/4gJqBfM/MIU-logo-wt.png";
+import { MIULogo } from './MIULogo';
 
 export function MIUPromo() {
     const [isOpen, setIsOpen] = useState(false);
@@ -56,15 +56,7 @@ export function MIUPromo() {
                                 transition={{ delay: 0.5, duration: 0.5 }}
                                 className="text-center"
                             >
-                                <div className="relative w-48 h-48 md:w-64 md:h-64 mx-auto mb-6">
-                                    <Image
-                                        src={MIU_LOGO_URL}
-                                        alt="Music Industry University Logo"
-                                        fill
-                                        className="object-contain"
-                                        sizes="(max-width: 768px) 50vw, 33vw"
-                                    />
-                                </div>
+                                <MIULogo className="w-48 h-48 md:w-64 md:h-64 mx-auto mb-6"/>
                                 <h2 className="font-headline text-2xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400 mb-4">
                                     Talent Gets You in the Door.<br />Knowledge Opens Every Lock.
                                 </h2>
