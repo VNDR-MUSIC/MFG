@@ -19,7 +19,7 @@ export function MIUPromo() {
         <>
             <motion.div
                 onClick={() => setIsOpen(true)}
-                className="relative w-14 h-14 cursor-pointer"
+                className="fixed bottom-4 right-4 z-40 w-14 h-14 cursor-pointer"
                 whileHover={{ scale: 1.1 }}
                 transition={{ type: 'spring', stiffness: 300 }}
             >
