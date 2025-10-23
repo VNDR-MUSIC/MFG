@@ -6,7 +6,7 @@ interface MIULogoProps {
     className?: string;
 }
 
-const MIU_LOGO_URL = "https://musicindustry.university/wp-content/uploads/2023/12/MIU-logo-wt.png";
+const MIU_LOGO_URL = "/logos/miu-logo-white.png";
 
 export function MIULogo({ className }: MIULogoProps) {
     return (

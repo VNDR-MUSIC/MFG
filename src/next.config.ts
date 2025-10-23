@@ -15,15 +15,11 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    unoptimized: false, // This was the root cause of the issue. Setting to false enables optimization and remotePatterns.
+    unoptimized: false,
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'picsum.photos',
-      },
-      {
-        protocol: 'https',
-        hostname: 'i.ibb.co',
       },
       {
         protocol: 'https',
@@ -34,10 +30,6 @@ const nextConfig: NextConfig = {
         hostname: 'social.indiemusic.group',
       },
        {
-        protocol: 'https',
-        hostname: 'musicindustry.university',
-      },
-      {
         protocol: 'https',
         hostname: 'adilo.bigcommand.com',
       },
