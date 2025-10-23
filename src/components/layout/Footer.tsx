@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Github, Twitter, Linkedin } from 'lucide-react';
+import { Github, Twitter, Linkedin, Phone, MapPin } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import Image from 'next/image';
 import { Logo } from './Logo';
@@ -22,6 +22,16 @@ export function Footer() {
             <p className="mt-2 text-sm">
               Data-Driven Feedback for Better Music.
             </p>
+            <div className="mt-4 space-y-2 text-sm">
+                <div className="flex items-start gap-2">
+                    <Phone className="h-4 w-4 mt-0.5 shrink-0" />
+                    <span>727-777-4316</span>
+                </div>
+                <div className="flex items-start gap-2">
+                    <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
+                    <span>3110 1st Avenue North, Suite 2M, PMB 1122, St. Petersburg, FL 33704</span>
+                </div>
+            </div>
             <div className="mt-4 flex space-x-4">
               <Link href="#" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                 <Github className="h-6 w-6" />
