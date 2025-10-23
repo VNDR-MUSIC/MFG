@@ -118,7 +118,7 @@ export function Navbar() {
   const { toast } = useToast();
 
   const baseNavLinks = [
-    { href: '/how-it-works', label: 'For Artists', icon: Users },
+    { href: '/how-it-works', label: 'How It Works', icon: Users },
     { href: '/why-us', label: 'Why Us?', icon: Target },
     { href: '/pricing', label: 'Pricing', icon: BarChart },
   ];

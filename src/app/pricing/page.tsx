@@ -11,7 +11,7 @@ const songReviewTiers = [
   {
     name: "AI-Generated Critique",
     icon: Sparkles,
-    href: "/signup?role=artist&tier=ai-critique",
+    href: "/signup/artist",
     cta: "Submit a Song",
     price: {
         usd: "2",
@@ -28,7 +28,7 @@ const songReviewTiers = [
   {
     name: "Premium Review",
     icon: Star,
-    href: "/signup?role=artist&tier=premium-review",
+    href: "/signup/artist",
     cta: "Submit a Song",
     price: {
         usd: "10",
@@ -45,7 +45,7 @@ const songReviewTiers = [
   {
     name: "A&R Special",
     icon: Zap,
-    href: "/signup?role=artist&tier=ar-special",
+    href: "/signup/artist",
     cta: "Get Expert Feedback",
     price: {
         usd: "20",
@@ -101,7 +101,7 @@ export default function PricingPage() {
                 All services require a free account. Once you sign up, you can purchase song reviews or book listening parties on-demand.
             </p>
              <Button asChild size="lg" className="mt-6">
-                <Link href="/signup?role=artist">Create Your Artist Account</Link>
+                <Link href="/signup">Create Your Artist Account</Link>
             </Button>
         </section>
         
@@ -215,5 +215,3 @@ export default function PricingPage() {
     </AppLayout>
   );
 }
-
-    
