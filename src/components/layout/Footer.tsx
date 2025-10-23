@@ -18,15 +18,9 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <Link href="/" className="inline-block" aria-label="Independent Media Group Home">
+            <Link href="/" className="inline-block" aria-label="MusicFocus.Group Home">
                 <div className="relative h-12 w-48">
-                    <Image
-                        src={IMG_LOGO_URL}
-                        alt="Independent Media Group Logo"
-                        fill
-                        className="object-contain"
-                        sizes="(max-width: 768px) 50vw, 33vw"
-                    />
+                   {/* Main logo will be the VSD one now */}
                 </div>
             </Link>
             <p className="mt-2 text-sm">
@@ -79,9 +73,24 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm flex justify-between items-center">
-          <p>&copy; {currentYear} MusicFocusGroup by IMG. All rights reserved.</p>
-          <MIUPromo />
+        <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
+            <div className="flex justify-between items-center">
+                <p>&copy; {currentYear} MusicFocus.Group. All rights reserved.</p>
+                <MIUPromo />
+            </div>
+            <div className="mt-6 flex justify-center items-center gap-2">
+                <span className="text-xs">an</span>
+                <a href="https://indieMedia.llc" target="_blank" rel="noopener noreferrer" className="relative h-8 w-32 opacity-70 hover:opacity-100 transition-opacity">
+                    <Image
+                        src={IMG_LOGO_URL}
+                        alt="Independent Media Group Logo"
+                        fill
+                        className="object-contain"
+                        sizes="128px"
+                    />
+                </a>
+                <span className="text-xs">company</span>
+            </div>
         </div>
       </div>
     </footer>
