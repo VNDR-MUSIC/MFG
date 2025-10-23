@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { VideoBackground } from '@/components/layout/VideoBackground';
 import { AuthProvider } from '@/context/AuthContext';
 import { config } from 'dotenv';
+import { MIUPromo } from '@/components/layout/MIUPromo';
 
 config(); // Load environment variables at the very top
 
@@ -33,6 +34,7 @@ export default function RootLayout({
               {children}
             </VideoBackground>
           <Toaster />
+          <MIUPromo />
         </AuthProvider>
       </body>
     </html>

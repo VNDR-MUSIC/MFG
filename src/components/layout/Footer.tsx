@@ -3,7 +3,6 @@
 
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
-import { MIUPromo } from './MIUPromo';
 import { useAuth } from '@/context/AuthContext';
 import Image from 'next/image';
 import { Logo } from './Logo';
@@ -71,13 +70,9 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
-            <div className="flex justify-between items-center">
-                <p>&copy; {currentYear} MusicFocus.Group. All rights reserved.</p>
-                <MIUPromo />
-            </div>
-            <div className="mt-6 flex justify-center items-center gap-2">
+            <div className="flex justify-center items-center gap-2">
                 <span className="text-xs">an</span>
-                <a href="https://indieMedia.llc" target="_blank" rel="noopener noreferrer" className="relative h-8 w-32 opacity-70 hover:opacity-100 transition-opacity">
+                <a href="https://indiemedia.llc" target="_blank" rel="noopener noreferrer" className="relative h-8 w-32 opacity-70 hover:opacity-100 transition-opacity">
                     <Image
                         src={IMG_LOGO_URL}
                         alt="Independent Media Group Logo"
@@ -88,6 +83,7 @@ export function Footer() {
                 </a>
                 <span className="text-xs">company</span>
             </div>
+             <p className="mt-4">&copy; {currentYear} MusicFocus.Group. All rights reserved.</p>
         </div>
       </div>
     </footer>
