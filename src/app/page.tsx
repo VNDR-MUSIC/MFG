@@ -124,11 +124,7 @@ export default function HomePage() {
         {/* What is a Focus Group Section */}
         <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
-                 <div className="text-left p-8 rounded-xl relative bg-transparent border border-transparent 
-                 before:absolute before:inset-0 before:-z-10 before:rounded-xl 
-                 before:bg-gradient-to-br before:from-primary/20 before:via-accent/20 before:to-primary/20 
-                 before:blur-lg before:opacity-50
-                 after:absolute after:inset-0 after:-z-10 after:rounded-xl after:bg-card/50">
+                 <div className="text-left p-8 rounded-xl bg-gradient-to-br from-black to-zinc-900 border border-zinc-800 shadow-2xl">
 
                     <Badge variant="secondary" className="mb-4">The Secret</Badge>
                     <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4">What IS a Music Focus Group?</h2>
