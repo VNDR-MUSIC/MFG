@@ -159,7 +159,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-8 items-center">
-                    <div className="bg-card/80 p-8 rounded-lg border-border/20">
+                    <div className="bg-card/50 backdrop-blur-sm p-8 rounded-lg border-border/20">
                         <h3 className="font-headline text-xl text-left font-semibold mb-4">Chart Success: Data vs. Gut Feeling</h3>
                          <ResponsiveContainer width="100%" height={250}>
                             <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 10 }}>
@@ -179,11 +179,11 @@ export default function HomePage() {
                         <p className="text-xs text-muted-foreground text-center mt-2">Source: Industry Insider Analysis (Illustrative Data)</p>
                     </div>
                     <div className="text-left space-y-4">
-                        <div className="p-4 bg-card/80 rounded-lg">
+                        <div className="bg-card/50 backdrop-blur-sm p-4 rounded-lg">
                             <p className="text-3xl font-bold text-primary">70-80%</p>
                             <p className="text-sm text-muted-foreground">Of major label singles are focus-grouped before release.</p>
                         </div>
-                         <div className="p-4 bg-card/80 rounded-lg">
+                         <div className="bg-card/50 backdrop-blur-sm p-4 rounded-lg">
                             <p className="text-3xl font-bold text-primary">45%</p>
                             <p className="text-sm text-muted-foreground">Increase in streaming performance for tracks refined with audience feedback.</p>
                         </div>
@@ -231,7 +231,7 @@ export default function HomePage() {
         </section>
         
         {/* How It Works Section */}
-        <section className="w-full py-16 md:py-24 bg-card/50">
+        <section className="w-full py-16 md:py-24 bg-card/25 backdrop-blur-sm">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">
@@ -244,7 +244,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {howItWorksSteps.map((step, index) => (
                 <div key={index}>
-                  <Card className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col group h-full hover:-translate-y-2">
+                  <Card className="bg-card/50 backdrop-blur-sm shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col group h-full hover:-translate-y-2">
                     <CardHeader className="pb-4">
                        <div className="aspect-video relative rounded-md overflow-hidden mb-4">
                         <Image 
@@ -286,7 +286,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
                        <div key={index}>
-                        <Card className="bg-card/80 border-border/20 shadow-lg flex flex-col h-full transition-shadow duration-300 hover:shadow-primary/20 hover:-translate-y-2">
+                        <Card className="bg-card/50 backdrop-blur-sm border-border/20 shadow-lg flex flex-col h-full transition-shadow duration-300 hover:shadow-primary/20 hover:-translate-y-2">
                            <CardContent className="pt-6 flex-grow">
                                 <p className="text-muted-foreground text-base">"{testimonial.quote}"</p>
                            </CardContent>
@@ -309,7 +309,7 @@ export default function HomePage() {
         {/* Call to Action 2 */}
          <section className="w-full py-16 md:py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <Card className="bg-card/80 p-8 md:p-12 border-primary/20 shadow-2xl shadow-primary/20">
+                <Card className="bg-card/50 backdrop-blur-sm p-8 md:p-12 border-primary/20 shadow-2xl shadow-primary/20">
                      <h2 className="font-headline text-2xl md:text-3xl font-bold text-foreground mb-4">Ready to Make a Hit?</h2>
                      <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8">
                         Create a free account and submit your first song for analysis today. Your audience is waiting.
