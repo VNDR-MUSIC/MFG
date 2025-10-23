@@ -10,7 +10,7 @@ import { Music, Users, Headphones, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
-import { collection, query, getDocs, orderBy, Timestamp } from 'firebase/firestore';
+import { collection, query, getDocs, orderBy, Timestamp, limit } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
 interface Song {
@@ -21,53 +21,44 @@ interface Song {
   submittedAt: Timestamp;
 }
 
-const placeholderSongs: Song[] = [
-    { id: 'placeholder-1', songTitle: 'Cybernetic Dreams', artistDisplayName: 'Synthwave Rider', genre: 'Electronic', submittedAt: new Timestamp(1672531200, 0) },
-    { id: 'placeholder-2', songTitle: 'Lost in the Echoes', artistDisplayName: 'The Voids', genre: 'Indie Rock', submittedAt: new Timestamp(1672444800, 0) },
-    { id: 'placeholder-3', songTitle: 'Midnight Groove', artistDisplayName: 'Funk Foundation', genre: 'Funk', submittedAt: new Timestamp(1672358400, 0) },
-];
-
 export default function NeutralDashboardPage() {
-  const { currentUser, authLoading } = useAuth();
+  const { authLoading } = useAuth();
   const { toast } = useToast();
   const [songs, setSongs] = useState<Song[]>([]);
   const [isLoadingSongs, setIsLoadingSongs] = useState(true);
 
   useEffect(() => {
-    // Only fetch songs if a user is logged in. Otherwise, we'll show placeholders.
-    if (currentUser) {
+    const fetchSongs = async () => {
       setIsLoadingSongs(true);
-      const fetchSongs = async () => {
-        try {
-          const songsCollectionRef = collection(db, "songs");
-          const q = query(songsCollectionRef, orderBy("submittedAt", "desc"));
-          const querySnapshot = await getDocs(q);
-          const fetchedSongs = querySnapshot.docs.map(doc => {
-            const data = doc.data();
-            return {
-              id: doc.id,
-              songTitle: data.songTitle,
-              artistDisplayName: data.artistDisplayName || 'Unknown Artist',
-              genre: data.genre,
-              submittedAt: data.submittedAt,
-            } as Song;
-          });
-          setSongs(fetchedSongs);
-        } catch (error) {
-          console.error("Error fetching songs:", error);
-          // Don't show a toast for this, as per user request.
-        } finally {
-          setIsLoadingSongs(false);
-        }
-      };
-      fetchSongs();
-    } else {
-        // If no user, stop loading and we will use placeholder data.
+      try {
+        const songsCollectionRef = collection(db, "songs");
+        const q = query(songsCollectionRef, orderBy("submittedAt", "desc"), limit(10));
+        const querySnapshot = await getDocs(q);
+        const fetchedSongs = querySnapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            songTitle: data.songTitle,
+            artistDisplayName: data.artistDisplayName || 'Unknown Artist',
+            genre: data.genre,
+            submittedAt: data.submittedAt,
+          } as Song;
+        });
+        setSongs(fetchedSongs);
+      } catch (error) {
+        console.error("Error fetching songs:", error);
+        // We no longer expect permission errors here, but good to have for other issues.
+        toast({
+          title: "Could not load recent songs",
+          description: "There was a problem fetching song data. Please try refreshing.",
+          variant: "destructive"
+        });
+      } finally {
         setIsLoadingSongs(false);
-    }
-  }, [currentUser, toast]);
-
-  const songsToDisplay = currentUser ? songs : placeholderSongs;
+      }
+    };
+    fetchSongs();
+  }, [toast]);
 
   if (authLoading) {
      return (
@@ -128,9 +119,9 @@ export default function NeutralDashboardPage() {
              <div className="flex justify-center items-center h-40">
               <Loader2 className="h-10 w-10 animate-spin text-primary" />
             </div>
-          ) : songsToDisplay.length > 0 ? (
+          ) : songs.length > 0 ? (
             <div className="space-y-4">
-              {songsToDisplay.map((song) => (
+              {songs.map((song) => (
                 <Card key={song.id} className="bg-card">
                   <CardHeader>
                     <CardTitle className="font-headline text-lg">{song.songTitle}</CardTitle>
