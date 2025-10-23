@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    unoptimized: false, // This was the root cause of the issue. Setting to false enables optimization and remotePatterns.
     remotePatterns: [
       {
         protocol: 'https',
@@ -31,6 +32,22 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'social.indiemusic.group',
+      },
+       {
+        protocol: 'https',
+        hostname: 'musicindustry.university',
+      },
+      {
+        protocol: 'https',
+        hostname: 'adilo.bigcommand.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'videos.pexels.com',
+      },
+       {
+        protocol: 'https',
+        hostname: 'player.viloud.tv',
       },
     ],
   },
