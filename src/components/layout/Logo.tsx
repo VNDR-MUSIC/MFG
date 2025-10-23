@@ -2,12 +2,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-const LOGO_URL = "https://i.ibb.co/b3b2pCq/logo-dark.png";
+const LOGO_URL = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png";
 
 export function Logo() {
   return (
     <Link href="/" className="flex items-center" aria-label="MusicFocus.Group Home">
-      <div className="relative h-16 w-64">
+      <div className="relative h-16 w-16">
         <Image 
           src={LOGO_URL} 
           alt="MusicFocus.Group Logo" 
