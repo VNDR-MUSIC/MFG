@@ -32,6 +32,7 @@ const LoginVideo = () => (
                 allowFullScreen>
             </iframe>
         </div>
+        <div className="absolute inset-0 bg-black/50"></div>
     </div>
 );
 
