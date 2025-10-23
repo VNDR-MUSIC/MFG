@@ -3,9 +3,11 @@
 
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
-import { Logo } from './Logo';
 import { MIUPromo } from './MIUPromo';
 import { useAuth } from '@/context/AuthContext';
+import Image from 'next/image';
+
+const IMG_LOGO_URL = "https://i.ibb.co/3wpP3F4/logo-full-256x.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -16,7 +18,17 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <Logo />
+            <Link href="/" className="inline-block" aria-label="Independent Media Group Home">
+                <div className="relative h-12 w-48">
+                    <Image
+                        src={IMG_LOGO_URL}
+                        alt="Independent Media Group Logo"
+                        fill
+                        className="object-contain"
+                        sizes="(max-width: 768px) 50vw, 33vw"
+                    />
+                </div>
+            </Link>
             <p className="mt-2 text-sm">
               Data-Driven Feedback for Better Music.
             </p>
