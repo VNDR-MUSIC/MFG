@@ -18,7 +18,8 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: typeof pla
     const [currentTime, setCurrentTime] = useState(0);
     const [volume, setVolume] = useState(0.75);
     const [isMuted, setIsMuted] = useState(false);
-    const [colors, setColors] = useState({ primary: '#E0007F', accent: '#7C00F3'});
+    const [colors, setColors] = useState({ primary: '255 255 255', accent: '255 255 255' });
+
 
     const audioContextRef = useRef<AudioContext | null>(null);
     const analyserRef = useRef<AnalyserNode | null>(null);
@@ -30,16 +31,7 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: typeof pla
             const computedStyle = getComputedStyle(document.documentElement);
             const primaryColor = computedStyle.getPropertyValue('--primary').trim();
             const accentColor = computedStyle.getPropertyValue('--accent').trim();
-
-            const resolveColor = (colorStr: string) => {
-                if (colorStr.includes('var')) return '#FFFFFF'; 
-                return `hsl(${colorStr})`
-            }
-            
-            setColors({
-                primary: primaryColor.startsWith('hsl') ? primaryColor : resolveColor(primaryColor),
-                accent: accentColor.startsWith('hsl') ? accentColor : resolveColor(accentColor)
-            });
+            setColors({ primary: primaryColor, accent: accentColor });
         }
     }, []);
 
@@ -109,6 +101,11 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: typeof pla
 
         const bufferLength = analyser.frequencyBinCount;
         const dataArray = new Uint8Array(bufferLength);
+        
+        const gradient = canvasCtx.createLinearGradient(0, 0, 0, canvas.height);
+        gradient.addColorStop(0, `hsla(${colors.primary}, 1)`);
+        gradient.addColorStop(0.5, `hsla(${colors.accent}, 1)`);
+        gradient.addColorStop(1, `hsla(${colors.primary}, 1)`);
 
         const draw = () => {
             animationFrameRef.current = requestAnimationFrame(draw);
@@ -116,18 +113,18 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: typeof pla
 
             canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
             
-            canvasCtx.shadowColor = 'rgba(255, 255, 255, 1)';
-            canvasCtx.shadowBlur = 25; 
-            canvasCtx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            canvasCtx.shadowColor = 'rgba(255, 255, 255, 0.5)';
+            canvasCtx.shadowBlur = 10; 
+            canvasCtx.fillStyle = gradient;
 
             const barWidth = (canvas.width / bufferLength) * 1.5;
             let barHeight;
             let x = 0;
 
             for (let i = 0; i < bufferLength; i++) {
-                barHeight = dataArray[i];
+                barHeight = dataArray[i] / 2;
                 
-                canvasCtx.fillRect(x, canvas.height - barHeight / 2, barWidth, barHeight / 2);
+                canvasCtx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
                 
                 x += barWidth + 1;
             }
@@ -217,7 +214,7 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: typeof pla
                             onChange={handleProgressChange}
                             className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer range-lg accent-primary"
                             style={{
-                                 background: `linear-gradient(to right, ${colors.primary} 0%, ${colors.primary} ${(currentTime / duration) * 100}%, #ffffff33 ${(currentTime / duration) * 100}%, #ffffff33 100%)`
+                                 background: `linear-gradient(to right, hsl(${colors.primary}) 0%, hsl(${colors.primary}) ${(currentTime / duration) * 100}%, #ffffff33 ${(currentTime / duration) * 100}%, #ffffff33 100%)`
                             }}
                         />
                         <div className="flex justify-between text-xs font-mono text-white/70">
