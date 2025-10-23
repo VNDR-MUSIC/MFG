@@ -13,6 +13,7 @@ import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import placeholderImages from "@/app/lib/placeholder-images.json";
 
 export default function ContactPage() {
   const [name, setName] = useState('');
@@ -21,6 +22,7 @@ export default function ContactPage() {
   const [subject, setSubject] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { officeContact } = placeholderImages;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,16 +78,16 @@ export default function ContactPage() {
           </p>
           <div className="space-y-3 text-muted-foreground text-sm">
             <p><strong>Support Hours:</strong> Monday - Friday, 9 AM - 5 PM (EST)</p>
-            <p><strong>Email:</strong> <a href="mailto:support@audiofocus.group" className="text-primary hover:underline">support@audiofocus.group</a></p>
+            <p><strong>Email:</strong> <a href="mailto:support@musicfocus.group" className="text-primary hover:underline">support@musicfocus.group</a></p>
             <p>For frequently asked questions, please visit our <a href="/faq" className="text-primary hover:underline">FAQ page</a>.</p>
           </div>
            <div className="aspect-video relative rounded-lg overflow-hidden shadow-lg">
             <Image 
-                src="https://picsum.photos/seed/office/600/400" 
-                alt="Contact us illustration" 
-                data-ai-hint="office contact"
+                src={officeContact.src}
+                alt={officeContact.alt}
+                data-ai-hint={officeContact.hint}
                 fill
-                objectFit="cover"
+                className="object-cover"
             />
           </div>
         </div>

@@ -9,35 +9,37 @@ import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, Bar
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import placeholderImages from "@/app/lib/placeholder-images.json";
+
 
 const howItWorksSteps = [
   {
     icon: UploadCloud,
     title: "1. Upload Your Song",
     description: "Securely upload your track (MP3/WAV). You're now doing what A&R teams at major labels do every day.",
-    image: "https://picsum.photos/seed/music-producer/600/400",
-    aiHint: "music producer"
+    image: placeholderImages.musicProducer.src,
+    aiHint: placeholderImages.musicProducer.hint,
   },
   {
     icon: Users,
     title: "2. Reach a Real Audience",
     description: "Your song is sent to a curated panel of listeners—a real focus group—whose tastes match your genre.",
-    image: "https://picsum.photos/seed/listening/600/400",
-    aiHint: "people listening"
+    image: placeholderImages.peopleListening.src,
+    aiHint: placeholderImages.peopleListening.hint,
   },
   {
     icon: MessageSquareText,
     title: "3. Gather Actionable Data",
     description: "Receive detailed, structured feedback on everything from the mix to marketability, just like an industry report.",
-    image: "https://picsum.photos/seed/analytics/600/400",
-    aiHint: "analytics data"
+    image: placeholderImages.analyticsData.src,
+    aiHint: placeholderImages.analyticsData.hint,
   },
   {
     icon: Sparkles,
     title: "4. Unlock Key Insights",
     description: "Our analysis engine reviews every comment to give you a clear, executive-level summary. Find your 'it' factor in seconds.",
-    image: "https://picsum.photos/seed/dashboard/600/400",
-    aiHint: "data dashboard"
+    image: placeholderImages.dataDashboard.src,
+    aiHint: placeholderImages.dataDashboard.hint,
   },
 ];
 
@@ -109,22 +111,22 @@ const testimonials = [
     quote: "I always thought real focus groups were just for major label artists. MusicFocus.Group balanced the scales. The feedback was brutally honest and exactly what I needed to hear.",
     name: "INDIE ROCKER",
     role: "Independent Artist",
-    avatar: "https://picsum.photos/seed/musician/100/100",
-    aiHint: "musician portrait"
+    avatar: placeholderImages.musicianPortrait.src,
+    aiHint: placeholderImages.musicianPortrait.hint,
   },
   {
     quote: "The analysis pinpointed that my chorus wasn't landing. I rewrote it based on the constructive themes, and the track is now my most popular release. It's like having an A&R team in my pocket.",
     name: "Chloe M.",
     role: "Singer-Songwriter",
-    avatar: "https://picsum.photos/seed/singer/100/100",
-    aiHint: "singer portrait"
+    avatar: placeholderImages.singerPortrait.src,
+    aiHint: placeholderImages.singerPortrait.hint,
   },
   {
     quote: "This is the disruption the music industry needed. We use MFG to validate tracks for our entire roster. It's faster and more effective than any other method we've tried.",
     name: "David Lee",
     role: "Artist Manager, IMG",
-    avatar: "https://picsum.photos/seed/manager/100/100",
-    aiHint: "manager portrait"
+    avatar: placeholderImages.managerPortrait.src,
+    aiHint: placeholderImages.managerPortrait.hint,
   },
 ];
 
@@ -196,8 +198,7 @@ export default function HomePage() {
                           alt={step.title}
                           data-ai-hint={step.aiHint}
                           fill
-                          objectFit="cover"
-                          className="group-hover:scale-105 transition-transform duration-500"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
                       <div className="flex items-center gap-4">

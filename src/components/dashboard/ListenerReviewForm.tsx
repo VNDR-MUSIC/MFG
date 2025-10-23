@@ -14,9 +14,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 
 const feedbackSchema = z.object({
-  overallRating: z.number().min(1).max(5),
-  productionQualityRating: z.number().min(1).max(5),
-  commercialPotentialRating: z.number().min(1).max(5),
+  overallRating: z.coerce.number().min(1).max(5),
+  productionQualityRating: z.coerce.number().min(1).max(5),
+  commercialPotentialRating: z.coerce.number().min(1).max(5),
   pros: z.string().min(10, { message: "Please provide a bit more detail on what you liked (min 10 characters)." }).max(1000),
   cons: z.string().min(10, { message: "Please provide a bit more detail on potential improvements (min 10 characters)." }).max(1000),
 });

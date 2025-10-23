@@ -6,7 +6,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Music, Users, Headphones, Loader2, ShoppingCart, Edit3 } from "lucide-react";
+import { Music, Users, Headphones, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
@@ -28,7 +28,7 @@ const placeholderSongs: Song[] = [
 ];
 
 export default function NeutralDashboardPage() {
-  const { currentUser, userRole, loading: authLoading } = useAuth();
+  const { currentUser, authLoading } = useAuth();
   const { toast } = useToast();
   const [songs, setSongs] = useState<Song[]>([]);
   const [isLoadingSongs, setIsLoadingSongs] = useState(true);

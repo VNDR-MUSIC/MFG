@@ -2,12 +2,9 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Star, Zap, Users, UserPlus, PartyPopper, Music, Sparkles } from "lucide-react";
+import { CheckCircle, Star, Zap, PartyPopper, Music, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-// import { VsdLogo } from "@/components/layout/VsdLogo";
-
-const VSD_PURCHASE_URL = "https://vsd.network";
 
 const songReviewTiers = [
   {
@@ -17,7 +14,6 @@ const songReviewTiers = [
     cta: "Submit a Song",
     price: {
         usd: "2",
-        vsd: "10"
     },
     description: "Get an instant, detailed technical analysis of your song powered by our advanced audio analysis engine.",
     features: [
@@ -35,7 +31,6 @@ const songReviewTiers = [
     cta: "Submit a Song",
     price: {
         usd: "10",
-        vsd: "99"
     },
     description: "In-depth analysis from real listeners to perfect your track. The industry standard.",
     features: [
@@ -53,7 +48,6 @@ const songReviewTiers = [
     cta: "Get Expert Feedback",
     price: {
         usd: "20",
-        vsd: "199"
     },
     description: "Put your song directly in front of industry professionals for an expert assessment.",
     features: [
@@ -71,7 +65,6 @@ const listeningPartyTiers = [
         description: "You pay a smaller upfront fee. Each guest pays a small entry fee to join.",
         price: {
             usd: "99",
-            vsd: "990"
         },
         priceSuffix: "Artist Fee",
         features: [
@@ -85,7 +78,6 @@ const listeningPartyTiers = [
         description: "You cover the entire cost with a single flat fee, so your guests can attend for free.",
         price: {
             usd: "199",
-            vsd: "1990"
         },
         priceSuffix: "Flat Fee",
         features: [
@@ -139,13 +131,6 @@ export default function PricingPage() {
                             <span className="text-4xl font-extrabold text-foreground">${tier.price.usd}</span>
                             <span className="text-sm font-semibold text-muted-foreground ml-1">/ song</span>
                         </div>
-                        {/* <p className="text-center text-xs text-muted-foreground">OR</p>
-                        <div className="flex justify-center items-center text-center">
-                            <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
-                                <VsdLogo className="h-5 w-5 group-hover:opacity-80 transition-opacity"/>
-                                <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
-                            </Link>
-                        </div> */}
                      </div>
                   </CardContent>
                   <CardContent className="flex-grow">
@@ -195,13 +180,6 @@ export default function PricingPage() {
                             <span className="text-4xl font-extrabold text-foreground">${tier.price.usd}</span>
                             <span className="text-sm font-semibold text-muted-foreground ml-1">/ event</span>
                         </div>
-                         {/* <p className="text-center text-xs text-muted-foreground">OR</p>
-                        <div className="flex justify-center items-center text-center">
-                            <Link href={VSD_PURCHASE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 group">
-                                <VsdLogo className="h-5 w-5 group-hover:opacity-80 transition-opacity"/>
-                                <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">{tier.price.vsd} VSD</span>
-                            </Link>
-                        </div> */}
                      </div>
                   </CardContent>
                   <CardContent className="flex-grow">

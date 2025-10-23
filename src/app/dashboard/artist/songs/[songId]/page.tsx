@@ -15,7 +15,7 @@ import Link from 'next/link';
 import type { SongFeedback } from '@/components/dashboard/ListenerReviewForm';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { summarizeFocusGroupFeedback, SummarizeFocusGroupFeedbackOutput } from '@/ai/flows/summarize-focus-group-feedback';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';

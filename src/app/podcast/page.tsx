@@ -6,12 +6,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Podcast, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import { useState, useRef, useEffect } from 'react';
+import placeholderImages from "@/app/lib/placeholder-images.json";
 
 const PODCAST_AUDIO_URL = "https://stream.adilo.com/adilo-encoding/e2XTsDTKHxJfxI45/RrlsRnQA/mp3_256k.mp3";
-const PODCAST_COVER_ART = "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png";
 
-
-const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) => {
+const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: typeof placeholderImages.podcastCoverArt }) => {
     const audioRef = useRef<HTMLAudioElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
@@ -191,10 +190,11 @@ const FancyAudioPlayer = ({ src, coverArt }: { src: string; coverArt: string }) 
             <div className="relative h-full w-full grid grid-rows-3">
                 <div className="absolute inset-0 -z-10">
                     <Image 
-                        src={coverArt} 
-                        alt="Podcast cover art" 
-                        data-ai-hint="abstract music"
-                        fill
+                        src={coverArt.src}
+                        alt={coverArt.alt}
+                        data-ai-hint={coverArt.hint}
+                        width={coverArt.width}
+                        height={coverArt.height}
                         className="w-full h-full object-cover opacity-30 scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent"></div>
@@ -267,7 +267,7 @@ export default function PodcastPage() {
           </p>
         </section>
         
-        <FancyAudioPlayer src={PODCAST_AUDIO_URL} coverArt={PODCAST_COVER_ART} />
+        <FancyAudioPlayer src={PODCAST_AUDIO_URL} coverArt={placeholderImages.podcastCoverArt} />
         
         <Card className="bg-card/80">
             <CardHeader>

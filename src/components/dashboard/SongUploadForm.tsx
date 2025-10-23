@@ -14,14 +14,12 @@ import { useToast } from '@/hooks/use-toast';
 import { storage, db } from '@/lib/firebase';
 import { ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc, serverTimestamp, doc, updateDoc, writeBatch } from 'firebase/firestore';
-// import { VsdLogo } from "@/components/layout/VsdLogo";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { critiqueSong } from '@/ai/flows/critique-song-flow';
 import { getGenresFromBundle } from '@/lib/actions';
 
-const VSD_PURCHASE_URL = "https://vsd.network";
 
 const feedbackTiers = [
   { id: "ai-critique", name: "AI-Generated Critique ($2)" },
