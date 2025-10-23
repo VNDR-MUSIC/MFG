@@ -266,7 +266,7 @@ export default function ArtistDashboardPage() {
                                         </Button>
                                     ) : (
                                          <Button asChild variant="outline" size="sm">
-                                            <Link href={`/dashboard/artist/listening-party/analytics/${party.id}`}>
+                                            <Link href={`/dashboard/artist/listening-party/analytics?partyId=${party.id}`}>
                                                 <BarChart2 className="mr-2 h-4 w-4" /> View Analytics
                                             </Link>
                                         </Button>

@@ -15,6 +15,7 @@ import { Loader2, PartyPopper, Calendar, Clock, User, Mail, AlertTriangle, Credi
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import Link from 'next/link';
+import placeholderImages from "@/app/lib/placeholder-images.json";
 
 interface PartyDetails {
     id: string;
@@ -164,12 +165,11 @@ export default function PartyLobbyPage() {
 
                 <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl shadow-primary/20">
                     <Image 
-                        src="https://picsum.photos/seed/event/800/450"
-                        alt="Listening party promo"
-                        data-ai-hint="music event"
+                        src={placeholderImages.eventPromo.src}
+                        alt={placeholderImages.eventPromo.alt}
+                        data-ai-hint={placeholderImages.eventPromo.hint}
                         fill
-                        objectFit="cover"
-                        className="opacity-50"
+                        className="object-cover opacity-50"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent"></div>
                 </div>

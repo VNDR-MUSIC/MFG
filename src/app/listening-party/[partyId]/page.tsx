@@ -15,6 +15,7 @@ import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import placeholderImages from "@/app/lib/placeholder-images.json";
 
 interface PartyDetails {
     id: string;
@@ -237,7 +238,7 @@ export default function ListeningPartyRoom() {
                         </CardHeader>
                         <CardContent className="flex flex-col items-center justify-center space-y-6 p-8">
                              <div className="relative w-64 h-64">
-                                <Image src="https://picsum.photos/seed/album-art/256/256" alt="Album Art" className="rounded-lg shadow-2xl shadow-black" width={256} height={256} data-ai-hint="album cover" />
+                                <Image src={placeholderImages.albumCoverArt.src} alt="Album Art" className="rounded-lg shadow-2xl shadow-black" width={256} height={256} data-ai-hint={placeholderImages.albumCoverArt.hint} />
                                 <div className="absolute inset-0 bg-black/20 rounded-lg"></div>
                             </div>
                             {isHost && (

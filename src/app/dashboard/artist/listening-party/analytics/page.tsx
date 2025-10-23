@@ -1,7 +1,9 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { doc, getDoc, collection, getDocs, query, orderBy, Timestamp } from 'firebase/firestore';
@@ -39,9 +41,9 @@ interface ChatMessage {
 
 
 export default function ListeningPartyAnalyticsPage() {
-    const params = useParams();
+    const searchParams = useSearchParams();
     const router = useRouter();
-    const partyId = params.partyId as string;
+    const partyId = searchParams.get('partyId');
     const { currentUser, userRole, loading: authLoading } = useAuth();
     
     const [party, setParty] = useState<PartyDetails | null>(null);
