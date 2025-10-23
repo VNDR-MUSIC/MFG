@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { useAuth } from '@/context/AuthContext';
-import { Loader2, AlertTriangle, Users, MoreHorizontal, UserCheck, UserX, Trash2 } from 'lucide-react';
+import { Loader2, AlertTriangle, Users, MoreHorizontal, UserCheck, UserX, Trash2, Image as ImageIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -130,10 +130,26 @@ export default function AdminDashboardPage() {
           <p className="text-muted-foreground text-base">Manage users, content, and platform settings.</p>
         </section>
 
+        <div className="grid md:grid-cols-2 gap-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Users /> User Management</CardTitle>
+                    <CardDescription>View, suspend, or delete user accounts.</CardDescription>
+                </CardHeader>
+            </Card>
+             <Link href="/dashboard/admin/images">
+                <Card className="hover:bg-card/90 hover:border-accent transition-all">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><ImageIcon /> Image Management</CardTitle>
+                        <CardDescription>Manage sitewide placeholder images.</CardDescription>
+                    </CardHeader>
+                </Card>
+            </Link>
+        </div>
+
         <Card>
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Users /> User Management</CardTitle>
-                <CardDescription>View, suspend, or delete user accounts.</CardDescription>
+                <CardTitle>All Users</CardTitle>
             </CardHeader>
             <CardContent>
                 <Table>

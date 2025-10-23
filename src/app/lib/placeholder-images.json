@@ -1,94 +1,94 @@
 
 {
     "officeContact": {
-        "src": "https://picsum.photos/seed/music-studio/600/400",
+        "src": "https://picsum.photos/seed/mixing-desk/600/400",
         "width": 600,
         "height": 400,
-        "alt": "A modern office or studio space",
-        "hint": "studio desk"
+        "alt": "A modern music studio mixing desk",
+        "hint": "studio console"
     },
     "musicProducer": {
-        "src": "https://picsum.photos/seed/producer-desk/600/400",
+        "src": "https://picsum.photos/seed/producer-panel/600/400",
         "width": 600,
         "height": 400,
         "alt": "A music producer at their mixing desk.",
         "hint": "music producer"
     },
     "peopleListening": {
-        "src": "https://picsum.photos/seed/headphones-joy/600/400",
+        "src": "https://picsum.photos/seed/concert-crowd/600/400",
         "width": 600,
         "height": 400,
-        "alt": "People enjoying music with headphones.",
-        "hint": "listening headphones"
+        "alt": "A crowd of people enjoying a live concert.",
+        "hint": "concert crowd"
     },
     "analyticsData": {
-        "src": "https://picsum.photos/seed/music-chart/600/400",
+        "src": "https://picsum.photos/seed/vinyl-record/600/400",
         "width": 600,
         "height": 400,
-        "alt": "A chart showing music data analytics.",
-        "hint": "analytics data"
+        "alt": "A close-up of a vinyl record playing on a turntable.",
+        "hint": "vinyl record"
     },
     "dataDashboard": {
-        "src": "https://picsum.photos/seed/sound-waves/600/400",
+        "src": "https://picsum.photos/seed/sound-waves-dark/600/400",
         "width": 600,
         "height": 400,
         "alt": "An executive summary dashboard with audio waveforms.",
         "hint": "audio dashboard"
     },
     "musicianPortrait": {
-        "src": "https://picsum.photos/seed/guitarist/100/100",
+        "src": "https://picsum.photos/seed/guitar-player/100/100",
         "width": 100,
         "height": 100,
-        "alt": "Portrait of a musician.",
-        "hint": "musician portrait"
+        "alt": "Portrait of a musician with a guitar.",
+        "hint": "guitar player"
     },
     "singerPortrait": {
-        "src": "https://picsum.photos/seed/singer-mic/100/100",
+        "src": "https://picsum.photos/seed/female-singer/100/100",
         "width": 100,
         "height": 100,
-        "alt": "Portrait of a singer.",
+        "alt": "Portrait of a singer at a microphone.",
         "hint": "singer microphone"
     },
     "managerPortrait": {
-        "src": "https://picsum.photos/seed/music-manager/100/100",
+        "src": "https://picsum.photos/seed/music-exec/100/100",
         "width": 100,
         "height": 100,
-        "alt": "Portrait of a music manager.",
+        "alt": "Portrait of a music manager or executive.",
         "hint": "manager portrait"
     },
     "profileAvatar": {
-        "src": "https://picsum.photos/seed/user-avatar/128/128",
+        "src": "https://picsum.photos/seed/listener-profile/128/128",
         "width": 128,
         "height": 128,
         "alt": "User profile picture.",
         "hint": "profile picture"
     },
     "albumCoverArt": {
-        "src": "https://picsum.photos/seed/abstract-art/256/256",
+        "src": "https://picsum.photos/seed/abstract-album/256/256",
         "width": 256,
         "height": 256,
         "alt": "Abstract Album Art",
         "hint": "abstract art"
     },
     "eventPromo": {
-        "src": "https://picsum.photos/seed/concert-lights/800/450",
+        "src": "https://picsum.photos/seed/stage-lights/800/450",
         "width": 800,
         "height": 450,
-        "alt": "Promotional image for a music event.",
-        "hint": "concert lights"
+        "alt": "Promotional image for a music event with stage lights.",
+        "hint": "stage lights"
     },
     "podcastCoverArt": {
-        "src": "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png",
+        "src": "https://picsum.photos/seed/podcast-mic/600/600",
         "width": 600,
         "height": 600,
-        "alt": "Podcast cover art",
-        "hint": "abstract music"
+        "alt": "Podcast cover art with a microphone",
+        "hint": "podcast microphone"
     },
     "menuBackground": {
-        "src": "https://picsum.photos/seed/dark-texture/400/800",
+        "src": "https://picsum.photos/seed/dark-vinyl/400/800",
         "width": 400,
         "height": 800,
-        "alt": "Abstract menu background",
+        "alt": "Abstract background with a dark texture, like a vinyl record.",
         "hint": "dark texture"
     }
 }
