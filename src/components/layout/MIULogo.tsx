@@ -6,7 +6,7 @@ interface MIULogoProps {
     className?: string;
 }
 
-const MIU_LOGO_URL = "/logos/miu-logo-white.png";
+const MIU_LOGO_URL = "https://i.ibb.co/4gJqBfM8/MIU-logo-wt.png";
 
 export function MIULogo({ className }: MIULogoProps) {
     return (
