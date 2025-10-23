@@ -5,12 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import Link from "next/link";
-import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, BarChart3, CheckCircle, Star, Zap, UserPlus, Music, PartyPopper } from "lucide-react";
+import { ArrowRight, UploadCloud, Users, MessageSquareText, Sparkles, Award, BarChart3, CheckCircle, Star, Zap, UserPlus, Music, PartyPopper, Target, TrendingUp, Lightbulb } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import placeholderImages from "@/app/lib/placeholder-images.json";
+import { ResponsiveContainer, BarChart, XAxis, YAxis, Tooltip as RechartsTooltip, Bar } from 'recharts';
+import { Badge } from "@/components/ui/badge";
 
+
+const chartData = [
+  { name: 'Gut Feeling', value: 25, fill: 'hsl(var(--muted))' },
+  { name: 'Focus Group Data', value: 85, fill: 'hsl(var(--primary))' },
+];
 
 const howItWorksSteps = [
   {
@@ -45,66 +52,21 @@ const howItWorksSteps = [
 
 const benefits = [
     {
-        icon: Award,
+        icon: Target,
         title: "Know It's a Hit—Before You Release",
         description: "Why guess? Test your tracks with a real audience to find out what works and fix what doesn’t before the official release.",
     },
     {
-        icon: BarChart3,
+        icon: TrendingUp,
         title: "Major Label Insights. Indie Budget.",
         description: "Access the same data-driven feedback process used by top A&R executives, for a fraction of the cost. Level the playing field.",
     },
     {
-        icon: Sparkles,
+        icon: Lightbulb,
         title: "Clear, Actionable Summaries",
         description: "Don't spend hours trying to decipher comments. Our analysis engine reviews all feedback and gives you a clear, actionable summary in seconds.",
     }
 ]
-
-const pricingTiers = [
-  {
-    name: "Free Account",
-    description: "Your starting point to access all our services.",
-    features: [
-      "Create a Free Artist Account",
-      "Explore Artist & Listener Dashboards",
-      "Ability to Purchase Song Reviews",
-      "Ability to Book Listening Parties",
-    ],
-    cta: "Sign Up for Free",
-    href: "/signup",
-    icon: UserPlus,
-    recommended: true,
-  },
-  {
-    name: "Song Reviews",
-    description: "Get detailed feedback reports from our listener panel.",
-     features: [
-      "Starting at $2 per song",
-      "AI-Powered and Human-Led Reviews",
-      "AI-Powered Analysis Reports",
-      "A&R Professional Review Options",
-    ],
-    cta: "Learn More",
-    href: "/pricing",
-    icon: Music,
-    recommended: false,
-  },
-  {
-    name: "Listening Parties",
-    description: "Host live, interactive events with your fans.",
-    features: [
-      "Starting at $99 per event",
-      "Real-time chat and feedback",
-      "Host Q&A sessions",
-      "Flexible pricing models",
-    ],
-    cta: "Learn More",
-    href: "/pricing",
-    icon: PartyPopper,
-    recommended: false,
-  },
-];
 
 const testimonials = [
   {
@@ -126,7 +88,7 @@ const testimonials = [
     name: "David Lee",
     role: "Artist Manager, IMG",
     avatar: placeholderImages.managerPortrait.src,
-    aiHint: placeholderImages.managerPortrait.hint,
+aiHint: placeholderImages.managerPortrait.hint,
   },
 ];
 
@@ -158,10 +120,102 @@ export default function HomePage() {
             </Button>
           </div>
         </div>
+        
+        {/* What is a Focus Group Section */}
+        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+                 <div className="text-left">
+                    <Badge variant="secondary" className="mb-4">The Secret</Badge>
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4">What IS a Music Focus Group?</h2>
+                    <p className="text-base text-muted-foreground mb-4">
+                        Think of it as a private screening for your song. Before a movie hits theaters, studios show it to a test audience to see what works. Major record labels do the same with music.
+                    </p>
+                    <p className="text-base text-muted-foreground">
+                        They play unreleased tracks for a carefully selected group of listeners to gather raw, honest opinions. This data helps them decide which songs to release, what to change, and how to market them. It's how they turn potential songs into guaranteed hits.
+                    </p>
+                </div>
+                 <div className="aspect-video relative rounded-lg overflow-hidden shadow-lg">
+                    <Image 
+                        src={placeholderImages.peopleListening.src}
+                        alt="People listening to music intently"
+                        data-ai-hint={placeholderImages.peopleListening.hint}
+                        fill
+                        className="object-cover"
+                    />
+                  </div>
+            </div>
+        </section>
+
+        {/* The Major Label Playbook Section */}
+        <section className="w-full py-16 md:py-24">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                 <div className="text-center mb-12 md:mb-16">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent mb-4">
+                       The Major Label Playbook
+                    </h2>
+                    <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
+                        Labels don't guess, they test. Data drives decisions and mitigates the risk of a failed release.
+                    </p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                    <div className="bg-card/80 p-8 rounded-lg border-border/20">
+                        <h3 className="font-headline text-xl text-left font-semibold mb-4">Chart Success: Data vs. Gut Feeling</h3>
+                         <ResponsiveContainer width="100%" height={250}>
+                            <BarChart data={chartData} layout="vertical" margin={{ left: 10, right: 10 }}>
+                                <XAxis type="number" hide />
+                                <YAxis type="category" dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} width={120} />
+                                <RechartsTooltip
+                                    cursor={{fill: 'hsl(var(--muted))'}}
+                                    contentStyle={{
+                                        backgroundColor: 'hsl(var(--background))',
+                                        borderColor: 'hsl(var(--border))',
+                                        borderRadius: 'var(--radius)',
+                                    }}
+                                />
+                                <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={35} />
+                            </BarChart>
+                        </ResponsiveContainer>
+                        <p className="text-xs text-muted-foreground text-center mt-2">Source: Industry Insider Analysis (Illustrative Data)</p>
+                    </div>
+                    <div className="text-left space-y-4">
+                        <div className="p-4 bg-card/80 rounded-lg">
+                            <p className="text-3xl font-bold text-primary">70-80%</p>
+                            <p className="text-sm text-muted-foreground">Of major label singles are focus-grouped before release.</p>
+                        </div>
+                         <div className="p-4 bg-card/80 rounded-lg">
+                            <p className="text-3xl font-bold text-primary">45%</p>
+                            <p className="text-sm text-muted-foreground">Increase in streaming performance for tracks refined with audience feedback.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        {/* Call to Action 1 */}
+         <section className="w-full py-16 md:py-20 bg-background/90 backdrop-blur-sm">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                 <h2 className="font-headline text-2xl md:text-3xl font-bold text-foreground mb-4">Stop Guessing. Start Knowing.</h2>
+                 <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8">
+                    Your music deserves more than just a shot in the dark. Give it the data-driven advantage it needs to succeed.
+                </p>
+                <Button asChild size="lg" className="group">
+                    <Link href="/pricing" className="text-base px-8 py-3">
+                        View Pricing & Submit Your Song
+                        <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                </Button>
+            </div>
+        </section>
 
         {/* Benefits Section */}
-        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
+        <section className="w-full py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-12 md:mb-16">
+                     <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4">
+                       The Indie Artist's Unfair Advantage
+                     </h2>
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
                     {benefits.map((benefit, index) => (
                         <div key={index} className="flex flex-col items-start text-left">
@@ -177,14 +231,14 @@ export default function HomePage() {
         </section>
         
         {/* How It Works Section */}
-        <section className="w-full py-16 md:py-24">
+        <section className="w-full py-16 md:py-24 bg-card/50">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 md:mb-16">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">
-                 MusicFocus<span className="text-primary">.</span>Group
+                 From Your Studio to a Guaranteed Hit
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto mt-4">
-                Our four-step process transforms your raw talent into a market-tested hit. This is how the pros do it.
+                Our four-step process transforms your raw talent into a market-tested song. This is how the pros do it.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -213,59 +267,6 @@ export default function HomePage() {
                     </CardContent>
                   </Card>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Pricing Preview Section */}
-        <section className="w-full py-16 md:py-24 bg-background/90 backdrop-blur-sm shadow-2xl my-12 md:my-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-accent to-primary bg-clip-text text-transparent mb-4">
-                Pricing that Empowers
-              </h2>
-              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                Start with a free account, then choose the services that fit your needs. Your first hit is closer than you think.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
-              {pricingTiers.map((tier) => (
-                <Card
-                  key={tier.name}
-                  className={cn(
-                    "flex flex-col bg-card/80 shadow-2xl shadow-primary/10 border-border/20 transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2",
-                    tier.recommended ? "border-2 border-primary ring-4 ring-primary/10 relative" : "hover:border-primary/50"
-                  )}
-                >
-                  {tier.recommended && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold shadow-lg shadow-primary/30">
-                      Recommended
-                    </div>
-                  )}
-                  <CardHeader className="pb-4 text-center">
-                    <div className="flex items-center justify-center mb-4">
-                      <tier.icon className={`h-10 w-10 ${tier.recommended ? 'text-primary' : 'text-accent'}`} />
-                    </div>
-                    <CardTitle className="font-headline text-2xl">{tier.name}</CardTitle>
-                    <CardDescription className="text-muted-foreground h-10 text-sm">{tier.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-grow mt-4">
-                    <ul className="space-y-3 text-sm text-left">
-                      {tier.features.map((feature) => (
-                        <li key={feature} className="flex items-start">
-                          <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-0.5 shrink-0" />
-                          <span className="text-muted-foreground">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                  <CardContent>
-                     <Button asChild className="w-full text-base py-5 mt-4" variant={tier.recommended ? "default" : "outline"}>
-                        <Link href={tier.href}>{tier.cta}</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
               ))}
             </div>
           </div>
@@ -302,6 +303,24 @@ export default function HomePage() {
                         </div>
                     ))}
                 </div>
+            </div>
+        </section>
+        
+        {/* Call to Action 2 */}
+         <section className="w-full py-16 md:py-20">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <Card className="bg-card/80 p-8 md:p-12 border-primary/20 shadow-2xl shadow-primary/20">
+                     <h2 className="font-headline text-2xl md:text-3xl font-bold text-foreground mb-4">Ready to Make a Hit?</h2>
+                     <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-8">
+                        Create a free account and submit your first song for analysis today. Your audience is waiting.
+                    </p>
+                    <Button asChild size="lg" className="group">
+                        <Link href="/signup" className="text-base px-8 py-3">
+                            Start for Free
+                            <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                    </Button>
+                </Card>
             </div>
         </section>
 

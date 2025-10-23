@@ -38,8 +38,8 @@ export function Footer() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/pricing" className="hover:text-primary transition-colors">Pricing</Link></li>
                 <li><Link href="/how-it-works" className="hover:text-primary transition-colors">How It Works</Link></li>
+                <li><Link href="/why-us" className="hover:text-primary transition-colors">Why Us?</Link></li>
                 <li><Link href="/faq" className="hover:text-primary transition-colors">FAQ</Link></li>
-                <li><Link href="/podcast" className="hover:text-primary transition-colors">Podcast</Link></li>
               </ul>
             </div>
             <div>
@@ -57,6 +57,7 @@ export function Footer() {
                 <li><Link href="/dashboard/artist" className="hover:text-primary transition-colors">Artist Dashboard</Link></li>
                 <li><Link href="/dashboard/listener" className="hover:text-primary transition-colors">Listener Dashboard</Link></li>
                 <li><Link href="/dashboard/admin" className="hover:text-primary transition-colors">Admin Dashboard</Link></li>
+                 <li><Link href="/podcast" className="hover:text-primary transition-colors">Podcast</Link></li>
               </ul>
             </div>
           </div>
@@ -68,5 +69,3 @@ export function Footer() {
     </footer>
   );
 }
-
-    

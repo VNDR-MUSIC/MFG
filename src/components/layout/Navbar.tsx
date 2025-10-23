@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck, ChevronDown, UserCircle } from 'lucide-react';
+import { Menu, X, Music, Users, BarChart, UserPlus, LogOut, LayoutDashboard, BarChart2, Headphones, ShieldCheck, ChevronDown, UserCircle, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './Logo';
@@ -118,6 +118,7 @@ export function Navbar() {
 
   const baseNavLinks = [
     { href: '/how-it-works', label: 'For Artists', icon: Users },
+    { href: '/why-us', label: 'Why Us?', icon: Target },
     { href: '/pricing', label: 'Pricing', icon: BarChart },
   ];
   
@@ -193,9 +194,9 @@ export function Navbar() {
               <SheetContent side="right" className="w-full max-w-xs bg-background/95 p-0">
                    <div className="relative h-full w-full">
                       <Image
-                          src="https://picsum.photos/seed/menu-bg/400/800"
-                          alt="Menu background"
-                          data-ai-hint="abstract texture"
+                          src={placeholderImages.menuBackground.src}
+                          alt={placeholderImages.menuBackground.alt}
+                          data-ai-hint={placeholderImages.menuBackground.hint}
                           fill
                           objectFit="cover"
                           className="opacity-10 z-0"
@@ -238,5 +239,3 @@ export function Navbar() {
     </header>
   );
 }
-
-    
