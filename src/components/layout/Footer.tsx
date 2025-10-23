@@ -6,6 +6,7 @@ import { Github, Twitter, Linkedin } from 'lucide-react';
 import { MIUPromo } from './MIUPromo';
 import { useAuth } from '@/context/AuthContext';
 import Image from 'next/image';
+import { Logo } from './Logo';
 
 const IMG_LOGO_URL = "https://i.ibb.co/3wpP3F4/logo-full-256x.png";
 
@@ -18,11 +19,7 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <Link href="/" className="inline-block" aria-label="MusicFocus.Group Home">
-                <div className="relative h-12 w-48">
-                   {/* Main logo will be the VSD one now */}
-                </div>
-            </Link>
+            <Logo />
             <p className="mt-2 text-sm">
               Data-Driven Feedback for Better Music.
             </p>
