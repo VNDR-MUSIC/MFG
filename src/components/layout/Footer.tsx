@@ -1,9 +1,9 @@
-
 'use client';
 
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Logo } from './Logo';
+import { MIUPromo } from './MIUPromo';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -62,8 +62,9 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm">
+        <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm flex justify-between items-center">
           <p>&copy; {currentYear} MusicFocusGroup by IMG. All rights reserved.</p>
+          <MIUPromo />
         </div>
       </div>
     </footer>
