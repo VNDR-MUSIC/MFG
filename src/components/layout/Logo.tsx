@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-const LOGO_URL = "/logos/mfg-logo.png";
+const LOGO_URL = "https://i.ibb.co/xSHwWYT3/MFG-flat.png";
 
 export function Logo() {
   return (
