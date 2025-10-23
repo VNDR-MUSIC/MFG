@@ -9,6 +9,8 @@ import Image from 'next/image';
 import { X } from 'lucide-react';
 import { MIULogo } from './MIULogo';
 
+const MIU_LOGO_BK_URL = "https://i.ibb.co/PvKwxGFB/MIU-logo-bk.png";
+
 export function MIUPromo() {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -16,23 +18,30 @@ export function MIUPromo() {
         <>
             <motion.div
                 onClick={() => setIsOpen(true)}
-                className="relative w-10 h-10 cursor-pointer"
-                whileHover={{ scale: 1.2 }}
+                className="relative w-20 h-20 cursor-pointer"
+                whileHover={{ scale: 1.1 }}
                 transition={{ type: 'spring', stiffness: 300 }}
             >
                 <motion.div
-                    className="absolute inset-0 rounded-full bg-gradient-to-br from-primary via-accent to-primary"
+                    className="absolute inset-0 rounded-full"
                     animate={{
-                        scale: [1, 1.1, 1],
-                        opacity: [0.7, 1, 0.7],
+                        scale: [1, 1.05, 1],
+                        filter: ['drop-shadow(0 0 2px hsl(var(--primary)))', 'drop-shadow(0 0 5px hsl(var(--primary)))', 'drop-shadow(0 0 2px hsl(var(--primary)))'],
                     }}
                     transition={{
                         duration: 3,
                         ease: "easeInOut",
                         repeat: Infinity,
                     }}
-                />
-                <div className="absolute inset-0 rounded-full blur-sm bg-gradient-to-br from-primary via-accent to-primary opacity-50" />
+                >
+                    <Image
+                        src={MIU_LOGO_BK_URL}
+                        alt="Music Industry University Logo"
+                        fill
+                        className="object-contain rounded-full"
+                        sizes="80px"
+                    />
+                </motion.div>
             </motion.div>
 
             <AnimatePresence>
@@ -44,9 +53,9 @@ export function MIUPromo() {
                         className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xl"
                     >
                         <motion.div
-                            initial={{ scale: 0, borderRadius: "50%" }}
-                            animate={{ scale: 1, borderRadius: "0%" }}
-                            exit={{ scale: 0, borderRadius: "50%" }}
+                            initial={{ scale: 0.5, opacity: 0, borderRadius: "50%" }}
+                            animate={{ scale: 1, opacity: 1, borderRadius: "var(--radius)" }}
+                            exit={{ scale: 0.5, opacity: 0, borderRadius: "50%" }}
                             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                             className="relative w-full h-full bg-gradient-to-br from-background via-[#1a0c24] to-background flex flex-col items-center justify-center p-4"
                         >
