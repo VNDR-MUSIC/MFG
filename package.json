@@ -1,3 +1,4 @@
+
 {
   "name": "musicfocusgroup",
   "version": "0.1.0",
@@ -10,7 +11,11 @@
     "build": "NODE_OPTIONS='--max_old_space_size=4096' next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dedupe": "npm dedupe",
+    "audit:fix": "npm audit fix",
+    "install:legacy": "npm install --legacy-peer-deps",
+    "postinstall": "patch-package"
   },
   "engines": {
     "node": "18.x"
@@ -64,9 +69,11 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@types/recharts": "^1.8.29",
+    "firebase-tools": "^13.13.2",
     "genkit-cli": "^1.8.0",
     "patch-package": "^8.0.0",
     "postcss": "^8",
+    "react-firebase-hooks": "^5.1.1",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }

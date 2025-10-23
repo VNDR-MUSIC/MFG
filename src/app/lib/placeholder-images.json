@@ -1,0 +1,94 @@
+
+{
+    "officeContact": {
+        "src": "https://picsum.photos/seed/office/600/400",
+        "width": 600,
+        "height": 400,
+        "alt": "Contact us illustration",
+        "hint": "office contact"
+    },
+    "musicProducer": {
+        "src": "https://picsum.photos/seed/music-producer/600/400",
+        "width": 600,
+        "height": 400,
+        "alt": "A music producer in their studio.",
+        "hint": "music producer"
+    },
+    "peopleListening": {
+        "src": "https://picsum.photos/seed/listening/600/400",
+        "width": 600,
+        "height": 400,
+        "alt": "People listening to music with headphones.",
+        "hint": "people listening"
+    },
+    "analyticsData": {
+        "src": "https://picsum.photos/seed/analytics/600/400",
+        "width": 600,
+        "height": 400,
+        "alt": "A chart showing data analytics.",
+        "hint": "analytics data"
+    },
+    "dataDashboard": {
+        "src": "https://picsum.photos/seed/dashboard/600/400",
+        "width": 600,
+        "height": 400,
+        "alt": "An executive summary dashboard.",
+        "hint": "data dashboard"
+    },
+    "musicianPortrait": {
+        "src": "https://picsum.photos/seed/musician/100/100",
+        "width": 100,
+        "height": 100,
+        "alt": "Portrait of a musician.",
+        "hint": "musician portrait"
+    },
+    "singerPortrait": {
+        "src": "https://picsum.photos/seed/singer/100/100",
+        "width": 100,
+        "height": 100,
+        "alt": "Portrait of a singer.",
+        "hint": "singer portrait"
+    },
+    "managerPortrait": {
+        "src": "https://picsum.photos/seed/manager/100/100",
+        "width": 100,
+        "height": 100,
+        "alt": "Portrait of a music manager.",
+        "hint": "manager portrait"
+    },
+    "profileAvatar": {
+        "src": "https://picsum.photos/seed/avatar/128/128",
+        "width": 128,
+        "height": 128,
+        "alt": "User profile picture.",
+        "hint": "profile picture"
+    },
+    "albumCoverArt": {
+        "src": "https://picsum.photos/seed/album-art/256/256",
+        "width": 256,
+        "height": 256,
+        "alt": "Album Art",
+        "hint": "album cover"
+    },
+    "eventPromo": {
+        "src": "https://picsum.photos/seed/event/800/450",
+        "width": 800,
+        "height": 450,
+        "alt": "Listening party promo image.",
+        "hint": "music event"
+    },
+    "podcastCoverArt": {
+        "src": "https://i.ibb.co/tPDWyjWd/Screenshot-2025-07-25-at-10-01-10-AM.png",
+        "width": 600,
+        "height": 600,
+        "alt": "Podcast cover art",
+        "hint": "abstract music"
+    },
+    "menuBackground": {
+        "src": "https://picsum.photos/seed/menu-bg/400/800",
+        "width": 400,
+        "height": 800,
+        "alt": "Abstract menu background",
+        "hint": "abstract texture"
+    }
+}

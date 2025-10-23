@@ -1,101 +1,78 @@
+
 rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Helper functions to make rules more readable.
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-
-    function getUserRole(userId) {
-      return get(/databases/$(database)/documents/users/$(userId)).data.role;
-    }
-
-    function isUserRole(role) {
-        return isSignedIn() && getUserRole(request.auth.uid) == role;
-    }
-
-    // All users can read genres. Writing is disabled (console only).
-    match /genres/{genreId} {
-      allow read: if true;
-      allow write: if false;
+    
+    // Helper function to check if a user has a specific role
+    function isRole(role) {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
     }
     
-    // Contact submissions are write-only for any user.
-    match /contactSubmissions/{submissionId} {
-      allow read: if isUserRole('admin');
-      allow create: if true;
-      allow update, delete: if false;
+    // Helper function to check if the user is an admin
+    function isAdmin() {
+      return isRole('admin');
     }
 
-    // Rules for user-specific data.
+    // users collection
     match /users/{userId} {
-      // Any authenticated user can read a user's public profile.
-      allow read: if true;
-      // A user can only create their own document, and only if it doesn't exist yet.
-      allow create: if isOwner(userId) && !exists(/databases/$(database)/documents/users/$(userId));
-      // A user can only update their own document. An admin can update any document.
-      allow update: if isOwner(userId) || isUserRole('admin');
-      // Only admins can delete user documents.
-      allow delete: if isUserRole('admin');
-    }
-
-    match /userPreferences/{userId} {
-      // Users can only read and write to their own preferences.
-      allow read, write: if isOwner(userId);
+      // Anyone can create their own user document (on signup)
+      allow create: if request.auth.uid == userId;
+      // Anyone can read any user's public profile
+      allow read: if request.auth != null;
+      // Users can only update their own document
+      allow update: if request.auth.uid == userId;
+      // Only admins can delete users
+      allow delete: if isAdmin();
     }
     
-    // Rules for songs and their subcollections (feedbacks).
-    match /songs/{songId} {
-      // Any authenticated user can read song details.
-      allow read: if isSignedIn();
-      // Only artists can create songs.
-      allow create: if isUserRole('artist');
-      // An artist can update their own song, or an admin can update any song.
-      allow update: if isUserRole('admin') || (isUserRole('artist') && resource.data.artistId == request.auth.uid);
-      // Only admins can delete songs.
-      allow delete: if isUserRole('admin');
-
-      // Rules for feedback on a song.
-      match /feedbacks/{feedbackId} {
-        allow read: if isSignedIn();
-        // A listener can create feedback on a song only if they haven't submitted one for this song before.
-        allow create: if isUserRole('listener') && !exists(/databases/$(database)/documents/songs/$(songId)/feedbacks/$(request.auth.uid));
-        // No one can update or delete feedback.
-        allow update, delete: if false;
-      }
+    // focus_groups collection
+    match /focus_groups/{focusGroupId} {
+      // Authenticated users can read public focus groups or groups they are part of
+      allow read: if request.auth != null && (resource.data.isPublic == true || request.auth.uid in resource.data.participants);
+      // Only artists can create focus groups (assuming this is the intent)
+      allow create: if isRole('artist') && request.resource.data.createdBy == request.auth.uid;
+      // Only the creator or an admin can update/delete
+      allow update, delete: if resource.data.createdBy == request.auth.uid || isAdmin();
     }
     
-    // Rules for listening parties and their subcollections.
-    match /listeningParties/{partyId} {
-        allow read: if isSignedIn();
-        // Only artists can create listening parties.
-        allow create: if isUserRole('artist');
-        // Only the host artist or an admin can update (e.g., change status) a party.
-        allow update: if isUserRole('admin') || (isUserRole('artist') && resource.data.artistId == request.auth.uid);
-        allow delete: if isUserRole('admin');
-        
-        match /registrations/{userId} {
-            // A user can only create their own registration.
-            allow create: if isOwner(userId);
-            // Any signed-in user can read who is registered (for attendee lists).
-            allow read: if isSignedIn();
-            // No one can update or delete registrations.
-            allow update, delete: if false;
-        }
+    // tracks collection
+    match /tracks/{trackId} {
+        // Authenticated users can read tracks
+        allow read: if request.auth != null;
+        // Artists can upload tracks
+        allow create: if isRole('artist') && request.resource.data.artistId == request.auth.uid;
+        // Only the artist who owns the track or an admin can update/delete
+        allow update, delete: if resource.data.artistId == request.auth.uid || isAdmin();
+    }
 
-        match /messages/{messageId} {
-            // Any signed-in user can read messages.
-            allow read: if isSignedIn();
-             // Any signed-in user can write messages (if they are registered, which is checked by app logic).
-            allow create: if isSignedIn();
-            allow update, delete: if false;
-        }
+    // feedback_sessions collection
+    match /feedback_sessions/{sessionId} {
+      // Authenticated users can read feedback
+      allow read: if request.auth != null;
+      // Listeners can create feedback sessions
+      allow create: if isRole('listener') && request.resource.data.userId == request.auth.uid;
+      // Users can only update/delete their own feedback
+      allow update, delete: if resource.data.userId == request.auth.uid || isAdmin();
+    }
+    
+    // analytics collection
+    match /analytics/{analyticsId} {
+        // Only admins and the artist who owns the track can read analytics
+        allow read: if isAdmin() || get(/databases/$(database)/documents/tracks/$(resource.data.trackId)).data.artistId == request.auth.uid;
+        // Writes should be handled by a trusted server environment (e.g., Cloud Functions)
+        allow write: if false; // Or check for admin/service role
+    }
+
+    // notifications collection
+    match /notifications/{notificationId} {
+        // Users can only read/write their own notifications
+        allow read, write: if request.auth.uid == resource.data.userId;
+    }
+    
+    // Default deny all other access
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
