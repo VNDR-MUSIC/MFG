@@ -9,7 +9,8 @@ import Image from 'next/image';
 import { X } from 'lucide-react';
 import { MIULogo } from './MIULogo';
 
-const MIU_LOGO_BK_URL = "https://i.ibb.co/PvKwxGFB/MIU-logo-bk.png";
+const MIU_LOGO_BK_URL = "https://i.ibb.co/PvKwxGF/MIU-logo-bk.png";
+const MIU_VIDEO_URL = "https://adilo.bigcommand.com/4fb160c8-0a0d-442f-9de9-c9bed5dbe6d2.mp4";
 
 export function MIUPromo() {
     const [isOpen, setIsOpen] = useState(false);
@@ -50,25 +51,38 @@ export function MIUPromo() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xl"
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
                     >
                         <motion.div
                             initial={{ scale: 0.5, opacity: 0, borderRadius: "50%" }}
                             animate={{ scale: 1, opacity: 1, borderRadius: "var(--radius)" }}
                             exit={{ scale: 0.5, opacity: 0, borderRadius: "50%" }}
                             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                            className="relative w-full h-full bg-gradient-to-br from-background via-[#1a0c24] to-background flex flex-col items-center justify-center p-4"
+                            className="relative w-full h-full overflow-hidden flex flex-col items-center justify-center p-4"
                         >
+                             <video
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                                className="absolute top-0 left-0 w-full h-full object-cover z-0"
+                                src={MIU_VIDEO_URL}
+                            />
+                             <div className="absolute inset-0 bg-black/70 z-10"></div>
+                            
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.5, duration: 0.5 }}
-                                className="text-center"
+                                className="relative z-20 text-center max-w-3xl"
                             >
                                 <MIULogo className="w-48 h-48 md:w-64 md:h-64 mx-auto mb-6"/>
                                 <h2 className="font-headline text-2xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-400 mb-4">
                                     Talent Gets You in the Door.<br />Knowledge Opens Every Lock.
                                 </h2>
+                                <p className="text-base md:text-lg text-gray-300 max-w-xl mx-auto mb-8">
+                                    MIU is a digital-first platform for artists and producers, focusing on real-world application. We provide hands-on feedback, industry-ready courses, and community networking—no massive tuition required.
+                                </p>
                                 <Button asChild size="lg" variant="secondary" className="bg-white/10 hover:bg-white/20 text-white border border-white/20">
                                     <Link href="https://vsd.network" target="_blank">Learn More</Link>
                                 </Button>
@@ -79,7 +93,7 @@ export function MIUPromo() {
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.8 }}
                                 onClick={() => setIsOpen(false)}
-                                className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors"
+                                className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors z-20"
                             >
                                 <X className="w-8 h-8" />
                             </motion.button>
