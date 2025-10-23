@@ -1,58 +1,61 @@
 
+'use client';
+
 import { AppLayout } from "@/components/layout/AppLayout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Music, Send, Mic, Headphones, ListChecks, Award, UserPlus } from "lucide-react";
-import Link from "next/link";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { ArrowRight, Headphones, Mic } from "lucide-react";
+import Link from "next/link";
 
-const artistSteps = [
-  { id: 1, title: "Sign Up & Create Profile", description: "Join the movement. Set up your artist profile and prepare to make data-driven music.", icon: UserPlus },
-  { id: 2, title: "Submit Your Song", description: "Upload your track and choose a feedback package. This is where you level the playing field.", icon: Music },
-  { id: 3, title: "Target Your Audience", description: "Optionally, specify listener demographics for focused feedback, just like a major label would.", icon: Users },
-  { id: 4, title: "Receive Your Report", description: "Our focus group listens and provides feedback. Get raw comments and a powerful AI-powered summary.", icon: Send },
-  { id: 5, title: "Refine Your Hit", description: "Use the insights to refine your music, connect with your audience, and release with confidence.", icon: Award },
-];
-
-export default function HowItWorksPage() {
+export default function HowItWorksHubPage() {
   return (
     <AppLayout>
       <div className="space-y-12">
         <section className="text-center">
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-4">How It Works for Artists</h1>
+          <h1 className="font-headline text-3xl md:text-4xl font-bold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4">
+            Two Sides of the Same Hit Record
+          </h1>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            We're democratizing the music industry. Here’s how you can leverage our platform to create your next hit.
+            Whether you're creating the music or shaping it with your feedback, you're part of the new music economy. Choose your path to get started.
           </p>
         </section>
 
-        <section>
-          <h2 className="font-headline text-2xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
-            <Music className="h-7 w-7 text-accent" /> The Path to a Market-Tested Hit
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {artistSteps.map((step) => (
-              <Card key={step.id} className="bg-card shadow-lg hover:shadow-primary/20 transition-shadow duration-300">
-                <CardHeader>
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-primary/10 rounded-full">
-                      <step.icon className="h-7 w-7 text-primary" />
+        <section className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card className="bg-card/80 shadow-2xl shadow-primary/10 border-border/20 hover:border-primary/50 hover:shadow-primary/20 transition-all duration-300 flex flex-col group hover:-translate-y-2">
+                <CardHeader className="text-center">
+                    <div className="mx-auto p-4 bg-primary/10 rounded-full w-fit mb-4">
+                        <Mic className="h-8 w-8 text-primary" />
                     </div>
-                    <CardTitle className="font-headline text-lg">{step.title}</CardTitle>
-                  </div>
+                    <CardTitle className="font-headline text-2xl">For Artists</CardTitle>
+                    <CardDescription>Turn your raw talent into a market-tested hit. Get the data and insights you need to release with confidence.</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground text-sm">{step.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
+                <CardContent className="flex-grow"></CardContent>
+                <CardFooter>
+                    <Button asChild className="w-full group-hover:scale-105 transition-transform">
+                        <Link href="/how-it-works/artist">
+                            See How It Works for Artists <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                    </Button>
+                </CardFooter>
+            </Card>
 
-        <section className="text-center bg-card p-10 rounded-lg">
-            <h2 className="font-headline text-2xl font-semibold mb-3">Curious about the other side?</h2>
-            <p className="text-muted-foreground mb-6 max-w-lg mx-auto text-sm">Learn how we recruit and reward the listeners who provide valuable feedback on your tracks.</p>
-            <Button asChild variant="outline">
-                <Link href="/listeners">Learn About Our Listeners</Link>
-            </Button>
+            <Card className="bg-card/80 shadow-2xl shadow-accent/10 border-border/20 hover:border-accent/50 hover:shadow-accent/20 transition-all duration-300 flex flex-col group hover:-translate-y-2">
+                <CardHeader className="text-center">
+                    <div className="mx-auto p-4 bg-accent/10 rounded-full w-fit mb-4">
+                        <Headphones className="h-8 w-8 text-accent" />
+                    </div>
+                    <CardTitle className="font-headline text-2xl">For Listeners</CardTitle>
+                    <CardDescription>Your taste has value. Get paid to listen to unreleased music and help artists shape their next masterpiece.</CardDescription>
+                </CardHeader>
+                 <CardContent className="flex-grow"></CardContent>
+                <CardFooter>
+                     <Button asChild variant="secondary" className="w-full group-hover:scale-105 transition-transform">
+                        <Link href="/how-it-works/listener">
+                            See How It Works for Listeners <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                    </Button>
+                </CardFooter>
+            </Card>
         </section>
       </div>
     </AppLayout>
