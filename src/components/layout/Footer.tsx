@@ -5,9 +5,11 @@ import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Logo } from './Logo';
 import { MIUPromo } from './MIUPromo';
+import { useAuth } from '@/context/AuthContext';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { userRole } = useAuth();
 
   return (
     <footer className="bg-black border-t border-border/40 text-muted-foreground">
@@ -57,7 +59,9 @@ export function Footer() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/dashboard/artist" className="hover:text-primary transition-colors">Artist Dashboard</Link></li>
                 <li><Link href="/dashboard/listener" className="hover:text-primary transition-colors">Listener Dashboard</Link></li>
-                <li><Link href="/dashboard/admin" className="hover:text-primary transition-colors">Admin Dashboard</Link></li>
+                {userRole === 'admin' && (
+                  <li><Link href="/dashboard/admin" className="hover:text-primary transition-colors">Admin Dashboard</Link></li>
+                )}
                  <li><Link href="/podcast" className="hover:text-primary transition-colors">Podcast</Link></li>
               </ul>
             </div>
