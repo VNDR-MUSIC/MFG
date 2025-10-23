@@ -6,7 +6,7 @@ interface VsdLogoProps {
     className?: string;
 }
 
-const VSD_LOGO_URL = "/logos/vsd-logo.png";
+const VSD_LOGO_URL = "https://i.ibb.co/Kpg55CcY/Adobe-Express-20250422-1254090-1.png";
 
 export function VsdLogo({ className }: VsdLogoProps) {
     return (
