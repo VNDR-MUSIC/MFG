@@ -9,7 +9,7 @@ import { UserPlus, Wallet, CheckCircle, Headphones, Mic, BarChart, ArrowRight } 
 import Link from "next/link";
 import Image from "next/image";
 import placeholderImages from "@/app/lib/placeholder-images.json";
-import { MIULogo } from "@/components/layout/MIULogo";
+import { VsdLogo } from "@/components/layout/VsdLogo";
 import { motion } from "framer-motion";
 
 const carouselItems = [
@@ -27,7 +27,7 @@ const carouselItems = [
   },
   {
     icon: Wallet,
-    title: "Earn VSD Tokens for Your Taste",
+    title: "Earn for Your Taste",
     description: "Receive VSD tokens as a reward for every qualified review you submit. Your passion for music is now a valuable asset.",
     image: placeholderImages.analyticsData
   }
@@ -36,7 +36,7 @@ const carouselItems = [
 const howItWorksSteps = [
   { id: 1, title: "Create Your Listener Profile", description: "Sign up for free and detail your music tastes. This helps us match you with music you'll love.", icon: UserPlus },
   { id: 2, title: "Review New Music", description: "Receive invites to listen to exclusive, unreleased tracks and provide your honest, constructive feedback.", icon: Headphones },
-  { id: 3, title: "Get Paid in VSD", description: "For every completed review, your account is credited with VSD tokens, the official currency of the VSD Network.", icon: Wallet },
+  { id: 3, title: "Get Paid", description: "For every completed review, your account is credited with VSD tokens, the official currency of the VSD Network.", icon: Wallet },
 ];
 
 export default function ListenerHowItWorksPage() {
@@ -51,7 +51,7 @@ export default function ListenerHowItWorksPage() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="flex justify-center items-center gap-4 mb-4"
             >
-              <MIULogo className="h-12 w-12"/>
+              <VsdLogo className="h-12 w-12"/>
               <h1 className="font-headline text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:300%_300%] animate-button-gradient">
                  Get Paid for Your Taste.
               </h1>
@@ -145,7 +145,7 @@ export default function ListenerHowItWorksPage() {
                   </div>
                   <CardTitle className="font-headline text-lg">{step.title}</CardTitle>
                   <CardContent className="p-0 pt-2">
-                    <p className="text-muted-foreground text-sm">{step.description}</p>
+                    <p className="text-muted-foreground text-sm">{step.description.replace('VSD tokens', '')}<VsdLogo className="h-4 w-4 mx-1" /></p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -156,8 +156,8 @@ export default function ListenerHowItWorksPage() {
         {/* VSD Tokens Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center bg-card p-8 rounded-lg">
             <div>
-                <h2 className="font-headline text-2xl font-semibold mb-4 text-primary flex items-center gap-3"><MIULogo className="h-8 w-8"/>What Are VSD Tokens?</h2>
-                <p className="text-muted-foreground mb-4 text-sm">VSD is the native token of the VSD Network, an ecosystem built for music creators and fans. When you earn VSD tokens on MusicFocus.Group, you're not just getting paid—you're gaining a stake in a growing music economy.</p>
+                <h2 className="font-headline text-2xl font-semibold mb-4 text-primary flex items-center gap-3"><VsdLogo className="h-8 w-8"/>What Is VSD?</h2>
+                <p className="text-muted-foreground mb-4 text-sm">VSD is the native token of the VSD Network, an ecosystem built for music creators and fans. When you earn VSD on MusicFocus.Group, you're not just getting paid—you're gaining a stake in a growing music economy.</p>
                 <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">Utility & Governance:</span> Use VSD to access exclusive features, vote on platform proposals, and more.</div></li>
                     <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">Tradable Asset:</span> VSD tokens can be held, traded, or used across the expanding VSD Network of partner apps.</div></li>
@@ -173,7 +173,7 @@ export default function ListenerHowItWorksPage() {
                     <CardContent>
                         <p className="text-muted-foreground text-sm">This model ensures that better feedback leads to better music and more opportunities for everyone in the ecosystem. Your contribution directly fuels the next wave of great music.</p>
                          <Button asChild variant="secondary" className="mt-4">
-                            <Link href="https://vsd.network" target="_blank">Learn More</Link>
+                            <Link href="https://vsd.network" target="_blank">Learn about VSD Network</Link>
                         </Button>
                     </CardContent>
                  </Card>

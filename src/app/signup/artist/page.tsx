@@ -17,6 +17,7 @@ import { createUserWithEmailAndPassword, updateProfile, type User as FirebaseUse
 import { doc, setDoc, serverTimestamp, getDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Checkbox } from '@/components/ui/checkbox';
+import { VsdLogo } from '@/components/layout/VsdLogo';
 
 const signupSchema = z.object({
   artistName: z.string().min(2, "Artist name must be at least 2 characters."),
@@ -74,7 +75,7 @@ export default function ArtistSignupPage() {
             if(data.starterTokens) {
                 // Here you would integrate with your VSD token logic, e.g., an API call.
                 console.log(`User ${userCredential.user.uid} purchased starter tokens.`);
-                toast({ title: "Tokens Added!", description: "100 VSD tokens have been added to your account." });
+                toast({ title: "Tokens Added!", description: "100 VSD have been added to your account." });
             }
 
             toast({ title: "Welcome!", description: "Your artist account has been created." });
@@ -121,8 +122,8 @@ export default function ArtistSignupPage() {
                                     <div className="items-top flex space-x-2 rounded-md border border-border p-3 hover:border-primary/50 transition-colors">
                                         <Checkbox id="starterTokens" {...register('starterTokens')} />
                                         <div className="grid gap-1.5 leading-none">
-                                            <label htmlFor="starterTokens" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                                                Get 100 VSD Starter Tokens for $5
+                                            <label htmlFor="starterTokens" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-center">
+                                                Get 100 <VsdLogo className="h-4 w-4 mx-1" /> Starter Tokens for $5
                                             </label>
                                             <p className="text-xs text-muted-foreground">
                                                 Jumpstart your journey. Use tokens to purchase premium reviews and access advanced features.

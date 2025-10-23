@@ -6,14 +6,14 @@ interface VsdLogoProps {
     className?: string;
 }
 
-const VSD_LOGO_URL = "https://social.indiemusic.group/upload/photos/2025/07/rHeFSVOMofMVW9RNypXb_27_82c55d910bad9e8786c8243616eb2e42_image.png";
+const VSD_LOGO_URL = "https://i.ibb.co/wF9xXrg/Adobe-Express-20250422-1253050-1.png";
 
 export function VsdLogo({ className }: VsdLogoProps) {
     return (
-        <div className={cn("relative", className)}>
+        <div className={cn("relative inline-block", className)}>
             <Image 
                 src={VSD_LOGO_URL}
-                alt="VSD Network Logo"
+                alt="VSD Token Symbol"
                 fill
                 className="object-contain"
                 sizes="(max-width: 768px) 10vw, 5vw"
