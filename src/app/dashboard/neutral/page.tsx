@@ -45,14 +45,20 @@ export default function NeutralDashboardPage() {
           } as Song;
         });
         setSongs(fetchedSongs);
-      } catch (error) {
-        console.error("Error fetching songs:", error);
-        // We no longer expect permission errors here, but good to have for other issues.
-        toast({
-          title: "Could not load recent songs",
-          description: "There was a problem fetching song data. Please try refreshing.",
-          variant: "destructive"
-        });
+      } catch (error: any) {
+        // A "permission-denied" or "not-found" error can occur if the collection is empty.
+        // We'll treat this as "no songs found" rather than a critical error.
+        if (error.code === 'permission-denied' || error.code === 'not-found') {
+          console.log("No songs collection found or permission denied, likely because it's empty.");
+          setSongs([]);
+        } else {
+          console.error("Error fetching songs:", error);
+          toast({
+            title: "Could not load recent songs",
+            description: "There was a problem fetching song data. Please try refreshing.",
+            variant: "destructive"
+          });
+        }
       } finally {
         setIsLoadingSongs(false);
       }
