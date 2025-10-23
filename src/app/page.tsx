@@ -101,7 +101,7 @@ export default function HomePage() {
         {/* Hero Section */}
         <div className="relative z-10 flex flex-col items-center justify-center h-full p-4 md:p-8 max-w-4xl mx-auto pt-20 pb-16 md:pt-32 md:pb-24">
           <h1 className="font-headline text-4xl md:text-6xl font-extrabold text-foreground mb-6 text-center bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:300%_300%] animate-button-gradient">
-            The Secret Weapon of Major Labels <br /> is Now Yours.
+            The Secret Weapon of Major Labels, Unleashed.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl">
              For the first time, anyone can have a hit song. We've unlocked the music industry's most powerful tool—the focus group—and made it available to every artist, everywhere.
