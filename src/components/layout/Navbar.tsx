@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import placeholderImages from "@/app/lib/placeholder-images.json";
 
 
 const LoggedOutLinks = ({ mobile }: { mobile?: boolean }) => (
