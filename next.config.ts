@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'social.indiemusic.group',
       },
+      {
+        protocol: 'https',
+        hostname: 'musicindustry.university'
+      }
     ],
   },
   async headers() {

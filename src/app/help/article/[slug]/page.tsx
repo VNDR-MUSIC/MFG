@@ -3,6 +3,7 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { articles } from "@/lib/kb-articles"; // Assuming articles are defined here
+import { MIULogo } from "@/components/layout/MIULogo";
 
 type PageProps = {
   params: {
@@ -41,11 +42,15 @@ export default function ArticlePage({ params }: PageProps) {
           {article.content}
         </div>
         
-         <div className="border-t border-border/50 pt-8 mt-12 text-center">
+         <div className="border-t border-border/50 pt-8 mt-12 flex flex-col items-center gap-4">
             <h3 className="font-headline text-lg font-semibold">Was this article helpful?</h3>
-            <div className="flex gap-4 justify-center mt-4">
+            <div className="flex gap-4 justify-center">
                 <Button variant="outline">Yes</Button>
                 <Button variant="outline">No</Button>
+            </div>
+             <div className="flex items-center justify-center gap-2 mt-4 text-xs text-muted-foreground">
+                <span>Article provided by</span>
+                <MIULogo className="w-16 h-8" />
             </div>
         </div>
       </div>

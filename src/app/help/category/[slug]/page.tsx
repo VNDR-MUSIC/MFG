@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileText, Mic, Headphones, BarChart3, Settings, HelpCircle, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { MIULogo } from "@/components/layout/MIULogo";
 
 const allArticles = {
   "for-artists": {
@@ -84,7 +85,10 @@ export default function CategoryPage({ params }: PageProps) {
             <CategoryIcon className="h-8 w-8 text-accent" />
             {category.name}
           </h1>
-          <p className="text-muted-foreground">Browse all articles in this category.</p>
+          <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
+            <span>Powered by</span>
+            <MIULogo className="w-20 h-10" />
+          </div>
         </section>
 
         <section className="space-y-4">

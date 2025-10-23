@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { BookOpen, Mic, Headphones, Search, BarChart3, Settings, HelpCircle } from "lucide-react";
 import Link from "next/link";
+import { MIULogo } from "@/components/layout/MIULogo";
 
 const categories = [
   {
@@ -54,6 +55,10 @@ export default function HelpCenterPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input placeholder="Search for articles..." className="w-full text-base py-6 pl-12 rounded-full" />
             </div>
+          </div>
+          <div className="flex items-center justify-center gap-2 mt-6 text-sm text-muted-foreground">
+            <span>Powered by</span>
+            <MIULogo className="w-24 h-12" />
           </div>
         </section>
 

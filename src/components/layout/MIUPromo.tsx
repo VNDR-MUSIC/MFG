@@ -84,7 +84,7 @@ export function MIUPromo() {
                                     MIU is a digital-first platform for artists and producers, focusing on real-world application. We provide hands-on feedback, industry-ready courses, and community networking—no massive tuition required.
                                 </p>
                                 <Button asChild size="lg" variant="secondary" className="bg-white/10 hover:bg-white/20 text-white border border-white/20">
-                                    <Link href="https://vsd.network" target="_blank">Learn More</Link>
+                                    <Link href="https://musicindustry.university" target="_blank">Learn More</Link>
                                 </Button>
                             </motion.div>
                             
