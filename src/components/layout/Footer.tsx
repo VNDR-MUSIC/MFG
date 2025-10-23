@@ -11,7 +11,20 @@ const IMG_LOGO_URL = "https://i.ibb.co/3wpP3F4/logo-full-256x.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const { userRole } = useAuth();
+  const { currentUser, userRole } = useAuth();
+
+  const getDashboardUrl = () => {
+    switch (userRole) {
+      case 'artist':
+        return '/dashboard/artist';
+      case 'listener':
+        return '/dashboard/listener';
+      case 'admin':
+        return '/dashboard/admin';
+      default:
+        return '/dashboard/neutral';
+    }
+  }
 
   return (
     <footer className="bg-black/50 border-t border-border/40 text-muted-foreground backdrop-blur-sm flex-shrink-0">
@@ -47,7 +60,7 @@ export function Footer() {
               </Link>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-8 md:col-span-2 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 md:col-span-2">
             <div>
               <h6 className="font-headline text-foreground font-semibold mb-3">Product</h6>
               <ul className="space-y-2 text-sm">
@@ -62,19 +75,12 @@ export function Footer() {
               <ul className="space-y-2 text-sm">
                 <li><Link href="/listeners" className="hover:text-primary transition-colors">For Listeners</Link></li>
                 <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
+                 <li><Link href="/podcast" className="hover:text-primary transition-colors">Podcast</Link></li>
                 <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
                 <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
-              </ul>
-            </div>
-             <div>
-              <h6 className="font-headline text-foreground font-semibold mb-3">Dashboards</h6>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="/dashboard/artist" className="hover:text-primary transition-colors">Artist Dashboard</Link></li>
-                <li><Link href="/dashboard/listener" className="hover:text-primary transition-colors">Listener Dashboard</Link></li>
-                {userRole === 'admin' && (
-                  <li><Link href="/dashboard/admin" className="hover:text-primary transition-colors">Admin Dashboard</Link></li>
+                {currentUser && (
+                  <li><Link href={getDashboardUrl()} className="font-bold text-primary hover:underline">My Dashboard</Link></li>
                 )}
-                 <li><Link href="/podcast" className="hover:text-primary transition-colors">Podcast</Link></li>
               </ul>
             </div>
           </div>
