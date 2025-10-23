@@ -12,6 +12,7 @@ import { useAuth } from '@/context/AuthContext';
 import { db } from '@/lib/firebase';
 import { collection, query, getDocs, orderBy, Timestamp, where, collectionGroup } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
+import { WelcomeTour } from '@/components/dashboard/WelcomeTour';
 
 interface SongInvite {
   id: string;
@@ -138,6 +139,13 @@ export default function ListenerDashboardPage() {
   return (
     <AppLayout>
       <div className="space-y-8">
+        <WelcomeTour
+          userRole="listener"
+          title="Welcome to the Listener Dashboard"
+          description="Your opinion has power. Discover new music, provide valuable feedback, and help shape the next generation of hits—all while earning rewards."
+          knowledgeBaseLink="/help/category/for-listeners"
+        />
+
         <section>
           <h1 className="font-headline text-3xl font-bold text-primary mb-2">Listener Dashboard</h1>
           <p className="text-muted-foreground text-base">Review new music and track your feedback history.</p>

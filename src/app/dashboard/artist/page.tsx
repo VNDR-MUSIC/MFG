@@ -14,6 +14,7 @@ import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/
 import { useToast } from '@/hooks/use-toast';
 import Image from "next/image";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { WelcomeTour } from '@/components/dashboard/WelcomeTour';
 
 const VSD_LOGO_URL = "https://indiemedia.llc/vsdlogo.jpg";
 const VSD_PURCHASE_URL = "https://vsd.network";
@@ -161,6 +162,13 @@ export default function ArtistDashboardPage() {
     <TooltipProvider>
     <AppLayout>
       <div className="space-y-8">
+        <WelcomeTour
+            userRole="artist"
+            title="Welcome to Your Artist Dashboard"
+            description="This is your command center for transforming your music. Submit songs for feedback, manage listening parties, and analyze results—all in one place."
+            knowledgeBaseLink="/help/category/for-artists"
+        />
+
         <section>
           <h1 className="font-headline text-3xl font-bold text-primary mb-2">Artist Dashboard</h1>
           <p className="text-muted-foreground text-base">Manage your song submissions and view feedback.</p>
