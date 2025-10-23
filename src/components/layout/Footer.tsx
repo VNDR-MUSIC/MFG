@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthContext';
 import Image from 'next/image';
 import { Logo } from './Logo';
 
-const IMG_LOGO_URL = "/logos/img-logo.png";
+const IMG_LOGO_URL = "https://i.ibb.co/3wpP3F4/logo-full-256x.png";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
