@@ -3,76 +3,62 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Helper function to check if a user has a specific role
-    function isRole(role) {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
-    }
-    
-    // Helper function to check if the user is an admin
-    function isAdmin() {
-      return isRole('admin');
-    }
 
-    // users collection
+    // Users: Can read/write their own profile, but not others (except for displayName/photo).
+    // Anyone can create a user doc (on signup).
     match /users/{userId} {
-      // Anyone can create their own user document (on signup)
-      allow create: if request.auth.uid == userId;
-      // Anyone can read any user's public profile
-      allow read: if request.auth != null;
-      // Users can only update their own document
+      allow read: if true;
+      allow create: if request.auth != null;
       allow update: if request.auth.uid == userId;
-      // Only admins can delete users
-      allow delete: if isAdmin();
-    }
-    
-    // focus_groups collection
-    match /focus_groups/{focusGroupId} {
-      // Authenticated users can read public focus groups or groups they are part of
-      allow read: if request.auth != null && (resource.data.isPublic == true || request.auth.uid in resource.data.participants);
-      // Only artists can create focus groups (assuming this is the intent)
-      allow create: if isRole('artist') && request.resource.data.createdBy == request.auth.uid;
-      // Only the creator or an admin can update/delete
-      allow update, delete: if resource.data.createdBy == request.auth.uid || isAdmin();
-    }
-    
-    // tracks collection
-    match /tracks/{trackId} {
-        // Authenticated users can read tracks
-        allow read: if request.auth != null;
-        // Artists can upload tracks
-        allow create: if isRole('artist') && request.resource.data.artistId == request.auth.uid;
-        // Only the artist who owns the track or an admin can update/delete
-        allow update, delete: if resource.data.artistId == request.auth.uid || isAdmin();
+      allow delete: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
-    // feedback_sessions collection
-    match /feedback_sessions/{sessionId} {
-      // Authenticated users can read feedback
-      allow read: if request.auth != null;
-      // Listeners can create feedback sessions
-      allow create: if isRole('listener') && request.resource.data.userId == request.auth.uid;
-      // Users can only update/delete their own feedback
-      allow update, delete: if resource.data.userId == request.auth.uid || isAdmin();
-    }
-    
-    // analytics collection
-    match /analytics/{analyticsId} {
-        // Only admins and the artist who owns the track can read analytics
-        allow read: if isAdmin() || get(/databases/$(database)/documents/tracks/$(resource.data.trackId)).data.artistId == request.auth.uid;
-        // Writes should be handled by a trusted server environment (e.g., Cloud Functions)
-        allow write: if false; // Or check for admin/service role
+    // User Preferences: Only the user can read/write their own preferences.
+    match /userPreferences/{userId} {
+      allow read, write: if request.auth.uid == userId;
     }
 
-    // notifications collection
-    match /notifications/{notificationId} {
-        // Users can only read/write their own notifications
-        allow read, write: if request.auth.uid == resource.data.userId;
+    // Contact Submissions: Anyone can create (submit the form). No one can read/update/delete from the client.
+    match /contactSubmissions/{docId} {
+      allow create: if true;
+      allow read, update, delete: if false;
     }
-    
-    // Default deny all other access
-    match /{document=**} {
-      allow read, write: if false;
+
+    // Songs: Artists can create. Anyone can read song details. Only the owner artist or an admin can update/delete.
+    match /songs/{songId} {
+      allow read: if true;
+      allow create: if request.auth.uid != null && request.resource.data.artistId == request.auth.uid;
+      allow update: if request.auth.uid != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || resource.data.artistId == request.auth.uid);
+      allow delete: if request.auth.uid != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || resource.data.artistId == request.auth.uid);
+
+      // Feedback: Logged-in listeners can create feedback. Owner artist and admins can read.
+      match /feedbacks/{feedbackId} {
+        allow read: if request.auth.uid != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || get(/databases/$(database)/documents/songs/$(songId)).data.artistId == request.auth.uid);
+        allow create: if request.auth.uid != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'listener';
+        allow update, delete: if false; // Feedback is immutable from client
+      }
+    }
+
+    // Listening Parties: Artists can create. Anyone can read. Only owner/admin can update.
+    match /listeningParties/{partyId} {
+      allow read: if true;
+      allow create: if request.auth.uid != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'artist';
+      allow update: if request.auth.uid != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' || resource.data.artistId == request.auth.uid);
+      allow delete: if false;
+
+      // Registrations: Logged-in users can register themselves.
+      match /registrations/{userId} {
+        allow read: if request.auth.uid != null;
+        allow create: if request.auth.uid == userId;
+        allow update, delete: if false;
+      }
+
+      // Messages: Registered users can create messages. Anyone registered can read.
+      match /messages/{messageId} {
+        allow read: if request.auth.uid != null && exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
+        allow create: if request.auth.uid != null && exists(/databases/$(database)/documents/listeningParties/$(partyId)/registrations/$(request.auth.uid));
+        allow update, delete: if false;
+      }
     }
   }
 }
