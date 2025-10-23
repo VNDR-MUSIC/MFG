@@ -1,4 +1,5 @@
 
+
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +11,7 @@ const songReviewTiers = [
   {
     name: "AI-Generated Critique",
     icon: Sparkles,
-    href: "/signup?tier=ai-critique",
+    href: "/signup?role=artist&tier=ai-critique",
     cta: "Submit a Song",
     price: {
         usd: "2",
@@ -27,7 +28,7 @@ const songReviewTiers = [
   {
     name: "Premium Review",
     icon: Star,
-    href: "/signup?tier=premium-review",
+    href: "/signup?role=artist&tier=premium-review",
     cta: "Submit a Song",
     price: {
         usd: "10",
@@ -44,7 +45,7 @@ const songReviewTiers = [
   {
     name: "A&R Special",
     icon: Zap,
-    href: "/signup?tier=ar-special",
+    href: "/signup?role=artist&tier=ar-special",
     cta: "Get Expert Feedback",
     price: {
         usd: "20",
@@ -100,7 +101,7 @@ export default function PricingPage() {
                 All services require a free account. Once you sign up, you can purchase song reviews or book listening parties on-demand.
             </p>
              <Button asChild size="lg" className="mt-6">
-                <Link href="/signup">Create Your Free Account</Link>
+                <Link href="/signup?role=artist">Create Your Artist Account</Link>
             </Button>
         </section>
         
@@ -214,3 +215,5 @@ export default function PricingPage() {
     </AppLayout>
   );
 }
+
+    

@@ -1,73 +1,117 @@
 
+'use client';
+
 import { AppLayout } from "@/components/layout/AppLayout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, Music, Send, Mic, Headphones, ListChecks, Award, UserPlus, Wallet, BarChart, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { UserPlus, Wallet, BarChart, CheckCircle, Headphones, Mic } from "lucide-react";
 import Link from "next/link";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import Image from "next/image";
+import placeholderImages from "@/app/lib/placeholder-images.json";
+import { VsdLogo } from "@/components/layout/VsdLogo";
 
-const listenerSteps = [
-  { id: 1, title: "1. Build Your Profile", description: "Sign up for free and tell us what you love to listen to. Your taste profile is your key to getting matched with the right music.", icon: UserPlus },
-  { id: 2, title: "2. Receive Exclusive Invites", description: "Get notified when new, unreleased music matching your profile is available for review. These are exclusive opportunities.", icon: Mic },
-  { id: 3, title: "3. Give Quality Feedback", description: "Listen carefully and provide honest, constructive feedback. Artists rely on your insights, from the mix to the melody.", icon: Headphones },
-  { id: 4, title: "4. Get Paid for Your Time", description: "Once your review is complete, you get paid. It's that simple. Your expert opinion has real value here.", icon: Wallet },
+const carouselItems = [
+  {
+    icon: Headphones,
+    title: "Discover Exclusive Music",
+    description: "Get early access to unreleased tracks from emerging artists across the globe. Be the first to hear the next big hit.",
+    image: placeholderImages.peopleListening
+  },
+  {
+    icon: Mic,
+    title: "Shape the Future of Music",
+    description: "Your detailed, constructive feedback directly influences artists' creative decisions. Your opinion matters and helps create better music.",
+    image: placeholderImages.musicProducer
+  },
+  {
+    icon: Wallet,
+    title: "Earn VSD Tokens for Your Taste",
+    description: "Receive VSD tokens as a reward for every qualified review you submit. Your passion for music is now a valuable asset.",
+    image: placeholderImages.analyticsData
+  }
 ];
 
-const faqs = [
-  {
-    question: "How much can I earn per review?",
-    answer: "Payment varies depending on the review tier selected by the artist. More in-depth reviews for 'A&R Special' tiers will command a higher payment than 'Premium Reviews'. Our goal is to make payments competitive and fair for your time and expertise.",
-  },
-  {
-    question: "How do I get paid?",
-    answer: "Currently, payments are processed via traditional methods. We are exploring crypto payment options for the future.",
-  },
-  {
-    question: "What makes a good review?",
-    answer: "A good review is detailed, specific, and constructive. Instead of just saying 'I liked it,' explain why. Did the chorus hook you? Was the bassline compelling? Could the vocals be more prominent in the mix? Actionable insights are what artists are looking for.",
-  },
-    {
-    question: "How many songs can I review?",
-    answer: "There's no limit! As long as your listener score remains high (based on the quality and consistency of your feedback), you'll continue to receive invites for new music that matches your profile.",
-  },
+const howItWorksSteps = [
+  { id: 1, title: "Create Your Listener Profile", description: "Sign up for free and detail your music tastes. This helps us match you with music you'll love.", icon: UserPlus },
+  { id: 2, title: "Review New Music", description: "Receive invites to listen to exclusive, unreleased tracks and provide your honest, constructive feedback.", icon: Headphones },
+  { id: 3, title: "Get Paid in VSD", description: "For every completed review, your account is credited with VSD tokens, the official currency of the VSD Network.", icon: Wallet },
 ];
-
 
 export default function ListenersPage() {
   return (
     <AppLayout>
       <div className="space-y-16">
-        <section className="text-center">
-          <h1 className="font-headline text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent mb-4">
-             Your Taste Has Value.
-          </h1>
+        <section className="text-center pt-8 pb-12">
+          <div className="flex justify-center items-center gap-4 mb-4">
+              <VsdLogo className="h-12 w-12"/>
+              <h1 className="font-headline text-4xl md:text-5xl font-extrabold bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-transparent">
+                 Get Paid for Your Taste.
+              </h1>
+          </div>
           <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-            Stop just listening to music—start shaping it. At MusicFocus.Group, you're not a passive consumer; you're a paid tastemaker. We connect you with emerging artists who will pay for your expert opinion on their unreleased tracks.
+            At MusicFocus.Group, your opinion is a currency. We connect you with artists who will pay you in VSD tokens for your expert feedback on their unreleased music.
           </p>
            <Button asChild size="lg" className="mt-8">
-                <Link href="/signup?role=listener">Become a Listener & Get Paid</Link>
+                <Link href="/signup?role=listener">Become a Paid Listener</Link>
             </Button>
         </section>
 
         <section>
-          <h2 className="font-headline text-2xl font-semibold mb-8 text-center flex items-center justify-center gap-3">
-            <ListChecks className="h-7 w-7 text-accent" /> From Your Ears to Your Wallet
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {listenerSteps.map((step) => (
-              <Card key={step.id} className="bg-card shadow-lg hover:shadow-primary/20 transition-shadow duration-300 text-center">
-                <CardHeader>
-                   <div className="mx-auto p-4 bg-primary/10 rounded-full w-fit mb-4">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full max-w-5xl mx-auto"
+          >
+            <CarouselContent>
+              {carouselItems.map((item, index) => (
+                <CarouselItem key={index}>
+                  <div className="p-1">
+                    <Card className="bg-card/80 overflow-hidden">
+                      <div className="grid md:grid-cols-2 items-center">
+                        <div className="p-8 md:p-12 order-2 md:order-1">
+                          <div className="p-3 bg-primary/10 rounded-full w-fit mb-4">
+                            <item.icon className="h-7 w-7 text-primary" />
+                          </div>
+                          <h3 className="font-headline text-2xl font-bold text-foreground mb-3">{item.title}</h3>
+                          <p className="text-muted-foreground">{item.description}</p>
+                        </div>
+                        <div className="order-1 md:order-2 aspect-video md:aspect-square relative">
+                          <Image
+                              src={item.image.src}
+                              alt={item.image.alt}
+                              data-ai-hint={item.image.hint}
+                              fill
+                              className="object-cover"
+                          />
+                           <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-l from-card via-card/50 to-transparent"></div>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex"/>
+            <CarouselNext className="hidden md:flex"/>
+          </Carousel>
+        </section>
+
+         <section>
+          <div className="text-center mb-10">
+              <h2 className="font-headline text-2xl md:text-3xl font-bold mb-3">How It Works</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-sm">A simple, three-step process to turn your passion for music into rewards.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {howItWorksSteps.map((step) => (
+              <Card key={step.id} className="bg-card shadow-lg text-center p-6">
+                 <div className="mx-auto p-4 bg-primary/10 rounded-full w-fit mb-4">
                       <step.icon className="h-8 w-8 text-primary" />
-                    </div>
-                  <CardTitle className="font-headline text-lg">{step.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
+                </div>
+                <CardTitle className="font-headline text-lg">{step.title}</CardTitle>
+                <CardContent className="p-0 pt-2">
                   <p className="text-muted-foreground text-sm">{step.description}</p>
                 </CardContent>
               </Card>
@@ -77,44 +121,30 @@ export default function ListenersPage() {
 
         <section className="grid md:grid-cols-2 gap-8 items-center bg-card p-8 rounded-lg">
             <div>
-                <h2 className="font-headline text-2xl font-semibold mb-4 text-primary">The Economics of Influence</h2>
-                <p className="text-muted-foreground mb-4 text-sm">We believe in transparency. When an artist pays for a 'Premium Review' or 'A&R Special,' they are funding a pool to reward our listener panel. A significant portion of that fee is allocated directly to the listeners who provide quality feedback. The remainder supports the platform, technology, and operations that make it all possible.</p>
+                <h2 className="font-headline text-2xl font-semibold mb-4 text-primary flex items-center gap-3"><VsdLogo className="h-8 w-8"/>What Are VSD Tokens?</h2>
+                <p className="text-muted-foreground mb-4 text-sm">VSD is the native token of the VSD Network, an ecosystem built for music creators and fans. When you earn VSD tokens on MusicFocus.Group, you're not just getting paid—you're gaining a stake in a growing music economy.</p>
                 <ul className="space-y-2 text-sm">
-                    <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">Artist Pays for Feedback:</span> An artist submits their song and purchases a review package.</div></li>
-                    <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">Listener Pool is Funded:</span> A percentage of the fee is immediately designated for listener rewards.</div></li>
-                    <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">You Get Paid for Your Review:</span> You accept an invite, provide your valuable feedback, and the funds are released to you.</div></li>
+                    <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">Utility & Governance:</span> Use VSD to access exclusive features, vote on platform proposals, and more.</div></li>
+                    <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">Tradable Asset:</span> VSD tokens can be held, traded, or used across the expanding VSD Network of partner apps.</div></li>
+                    <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-green-500 mt-1"/> <div><span className="font-semibold text-foreground">Fair Compensation:</span> Our model ensures you are fairly rewarded for your valuable insights, creating a sustainable system for artists and listeners.</div></li>
                 </ul>
             </div>
             <div>
                  <Card className="bg-background">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2"><BarChart className="text-accent"/>A Virtuous Cycle</CardTitle>
+                        <CardDescription>Artists get the feedback they need, and you get compensated for your valuable time and taste.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <p className="text-muted-foreground text-sm">This model ensures that artists get the high-quality feedback they need to succeed, and you get fairly compensated for providing it. Better feedback leads to better music and more opportunities for everyone.</p>
+                        <p className="text-muted-foreground text-sm">This model ensures that better feedback leads to better music and more opportunities for everyone in the ecosystem. Your contribution directly fuels the next wave of great music.</p>
+                         <Button asChild variant="secondary" className="mt-4">
+                            <Link href="https://vsd.network" target="_blank">Learn about VSD Network</Link>
+                        </Button>
                     </CardContent>
                  </Card>
             </div>
         </section>
         
-        <section>
-          <h2 className="font-headline text-2xl font-semibold mb-6 text-center">
-            Frequently Asked Questions
-          </h2>
-          <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border-b-border/50">
-                <AccordionTrigger className="text-left font-headline text-base hover:no-underline hover:text-primary py-4">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-4 text-sm">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </section>
-
         <section className="text-center bg-card p-10 rounded-lg shadow-2xl shadow-primary/20">
              <h2 className="font-headline text-2xl font-bold text-primary mb-4">Ready to Influence the Next Hit?</h2>
              <p className="text-muted-foreground mb-6 max-w-xl mx-auto text-sm">Your journey as a paid music tastemaker starts now. Create your free profile and start getting paid for your passion.</p>
@@ -122,8 +152,9 @@ export default function ListenersPage() {
                 <Link href="/signup?role=listener">Create Your Listener Account</Link>
             </Button>
         </section>
-
       </div>
     </AppLayout>
   );
 }
+
+    
