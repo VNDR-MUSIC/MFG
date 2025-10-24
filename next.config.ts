@@ -2,15 +2,20 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
-  output: 'export',
+  output: 'standalone',
   typescript: {
     ignoreBuildErrors: false,
   },
   eslint: {
     ignoreDuringBuilds: false,
   },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '10mb',
+    },
+  },
   images: {
-    unoptimized: true,
+    unoptimized: false,
     remotePatterns: [
       {
         protocol: 'https',
@@ -31,7 +36,19 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'musicindustry.university'
-      }
+      },
+       {
+        protocol: 'https',
+        hostname: 'adilo.bigcommand.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'videos.pexels.com',
+      },
+       {
+        protocol: 'https',
+        hostname: 'player.viloud.tv',
+      },
     ],
   },
   async headers() {
