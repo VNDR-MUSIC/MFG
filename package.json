@@ -47,6 +47,8 @@
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
     "dotenv": "^16.5.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
     "firebase": "^12.4.0",
     "firebase-admin": "^12.1.0",
     "framer-motion": "^11.3.11",
@@ -75,6 +77,8 @@
     "postcss": "^8",
     "react-firebase-hooks": "^5.1.1",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "webpack": "^5.93.0",
+    "webpack-cli": "^5.1.4"
   }
 }
