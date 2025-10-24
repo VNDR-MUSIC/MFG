@@ -309,6 +309,21 @@
         "claimedBy": { "type": "array", "items": { "type": "string" }, "description": "List of user IDs who have claimed this voucher." }
       },
       "required": ["id", "type", "usesLeft"]
+    },
+    "AccountDeletionRequest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AccountDeletionRequest",
+      "type": "object",
+      "description": "Represents a user's request to delete their account.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the request." },
+        "userId": { "type": "string", "description": "The ID of the user requesting deletion." },
+        "email": { "type": "string", "format": "email", "description": "The user's email at the time of request." },
+        "reason": { "type": "string", "description": "The reason provided by the user for leaving." },
+        "status": { "type": "string", "enum": ["pending", "processed"], "description": "The status of the deletion request." },
+        "requestedAt": { "type": "string", "format": "date-time", "description": "The date the request was submitted." }
+      },
+      "required": ["id", "userId", "email", "status", "requestedAt"]
     }
   },
   "auth": {
