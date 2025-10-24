@@ -5,13 +5,7 @@ import Link from "next/link";
 import { articles } from "@/lib/kb-articles"; // Assuming articles are defined here
 import { MIULogo } from "@/components/layout/MIULogo";
 
-type PageProps = {
-  params: {
-    slug: string;
-  };
-};
-
-export default function ArticlePage({ params }: PageProps) {
+export default function ArticlePage({ params }: { params: { slug: string } }) {
   const { slug } = params;
   const article = articles[slug];
 

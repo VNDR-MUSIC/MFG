@@ -67,46 +67,20 @@ export async function getGenresFromBundle(): Promise<Genre[]> {
     // In a real app, you would construct the URL to your deployed Cloud Function.
     // e.g., `https://us-central1-your-project-id.cloudfunctions.net/ext-firestore-bundle-builder-serve/genres`
     // The name 'genres' must match the 'Bundle ID' you create in the extension's admin dashboard.
-    const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'musicfocusgroup';
-    const bundleUrl = `http://localhost:5001/${projectId}/us-central1/ext-firestore-bundle-builder-serve/genres`;
     
-    console.log(`Attempting to fetch genres from bundle at: ${bundleUrl}`);
+    // Using mock data directly to prevent server errors in development when the bundle endpoint isn't available.
+    console.log("Using hardcoded genre data to avoid server errors.");
+    await new Promise(resolve => setTimeout(resolve, 50)); // Simulate a tiny delay
 
-    // This section is for demonstration purposes. In a real environment,
-    // you would fetch the bundle and parse it.
-    try {
-        // const response = await fetch(bundleUrl, { next: { revalidate: 3600 } }); // Revalidate every hour
-        // if (!response.ok) {
-        //   throw new Error(`Failed to fetch bundle: ${response.statusText}`);
-        // }
-        // const bundleBuffer = Buffer.from(await response.arrayBuffer());
-        // return simpleBundleParser(bundleBuffer);
-        
-        // Mocking the fetch since the endpoint isn't live in this environment.
-        console.log("Mocking bundle fetch. Using hardcoded genre data.");
-        await new Promise(resolve => setTimeout(resolve, 500)); // Simulate network delay
-        return [
-            { id: "pop", name: "Pop" },
-            { id: "rock", name: "Rock" },
-            { id: "hip-hop", name: "Hip Hop" },
-            { id: "electronic", name: "Electronic" },
-            { id: "r-and-b", name: "R&B" },
-            { id: "country", name: "Country" },
-            { id: "jazz", name: "Jazz" },
-            { id: "classical", name: "Classical" },
-            { id: "other", name: "Other" },
-        ];
-
-    } catch (error) {
-        console.error('Error fetching or parsing genre bundle:', error);
-        // Fallback in case of error
-        return [
-            { id: "pop", name: "Pop" },
-            { id: "rock", name: "Rock" },
-            { id: "hip-hop", name: "Hip Hop" },
-            { id: "electronic", name: "Electronic" },
-        ];
-    }
+    return [
+        { id: "pop", name: "Pop" },
+        { id: "rock", name: "Rock" },
+        { id: "hip-hop", name: "Hip Hop" },
+        { id: "electronic", name: "Electronic" },
+        { id: "r-and-b", name: "R&B" },
+        { id: "country", name: "Country" },
+        { id: "jazz", name: "Jazz" },
+        { id: "classical", name: "Classical" },
+        { id: "other", name: "Other" },
+    ];
 }
-
-    
